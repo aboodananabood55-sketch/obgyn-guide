@@ -108,6 +108,8 @@ main{max-width:1060px;margin:0 auto;padding:28px 20px 90px}
 .wsdoc{border:1px solid #e2c6d6;border-radius:12px;padding:8px 10px;background:#fbf5f8}
 .wsdoc>b{display:block;color:var(--plum);font-size:14px;margin-bottom:4px}
 .wsdoc>b small{font-weight:400;color:var(--mute);font-size:12px}
+.wsdl{float:left;font:inherit;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--plum);background:var(--plum);color:#fff;cursor:pointer}
+.wsdl:disabled{opacity:.7;cursor:wait}
 .wsdoc a{display:inline-block;font-size:12.5px;padding:3px 9px;margin:2px 0 2px 4px;border-radius:999px;background:#fff;border:1px solid #e2c6d6;color:var(--plum)!important;text-decoration:none;direction:ltr}
 .p-ws{background:#f3e6ee;color:var(--plum);border-color:#e2c6d6}
 .lec .wsb{display:inline-block;font-size:11px;background:#f3e6ee;color:var(--plum);border:1px solid #e2c6d6;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:1px}
@@ -1180,7 +1182,32 @@ document.getElementById('qbars').innerHTML=QB.map((q,i)=>`<div class="barrow ${i
 
 /* ---------- notifications ----------
    Add newest first: {d:'2026-11-20T14:30', t:'العنوان', x:'تفاصيل اختيارية', go:'resources', a:'r-q'} (go = الصفحة، a = عنصر داخلها، اختياريين) */
-function renderWS(){document.getElementById('wslist').innerHTML='<div class="wsgrid">'+Object.keys(docs).map(k=>{const ix=L.map((l,i)=>i).filter(i=>L[i].d===k&&WS[i]);return ix.length?`<div class="wsdoc"><b>${docs[k].n} <small>${ix.length}/${L.filter(l=>l.d===k).length}</small></b><div>${ix.map(i=>`<a target="_blank" href="${WS[i]}">${L[i].t}</a>`).join('')}</div></div>`:''}).join('')+'</div>';}
+/* download all site sheets of one doctor: folder picker where supported, otherwise one zip */
+async function dlDoc(k,btn){
+  const ix=L.map((l,i)=>i).filter(i=>L[i].d===k&&WS[i]); if(!ix.length) return;
+  const files=ix.map(i=>({u:WS[i],n:WS[i].split('/').pop()}));
+  const lab=btn.textContent, set=t=>btn.textContent=t; btn.disabled=true;
+  const get=async f=>{const r=await fetch(f.u,{cache:'no-cache'}); if(!r.ok) throw new Error(f.n); return r.blob()};
+  try{
+    if(window.showDirectoryPicker){
+      let dir; try{dir=await showDirectoryPicker({mode:'readwrite'})}catch(e){if(e.name==='AbortError'){return} throw e}
+      const sub=await dir.getDirectoryHandle('OBGYN-sheets-'+k,{create:true});
+      for(let j=0;j<files.length;j++){set(`⏳ ${j+1}/${files.length}`); const b=await get(files[j]);
+        const w=await (await sub.getFileHandle(files[j].n,{create:true})).createWritable(); await w.write(b); await w.close();}
+      set('✓ نزلوا'); return;
+    }
+    if(!window.JSZip){ set('⏳ ...'); await new Promise((ok,no)=>{const sc=document.createElement('script');
+      sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc)}); }
+    const z=new JSZip();
+    for(let j=0;j<files.length;j++){set(`⏳ ${j+1}/${files.length}`); z.file(files[j].n,await get(files[j]))}
+    set('⏳ zip'); const blob=await z.generateAsync({type:'blob',compression:'STORE'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='OBGYN-sheets-'+k+'.zip';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    set('✓ نزلوا');
+  }catch(e){ console.log('dlDoc',e); set('✗ صار خطأ، جرّب كمان مرة'); }
+  finally{ btn.disabled=false; setTimeout(()=>set(lab),4000); }
+}
+function renderWS(){document.getElementById('wslist').innerHTML='<div class="wsgrid">'+Object.keys(docs).map(k=>{const ix=L.map((l,i)=>i).filter(i=>L[i].d===k&&WS[i]);return ix.length?`<div class="wsdoc"><b>${docs[k].n} <small>${ix.length}/${L.filter(l=>l.d===k).length}</small><button class="wsdl" onclick="dlDoc('${k}',this)" title="تنزيل كل شيتات الدكتور مرة وحدة">⬇ تنزيل الكل</button></b><div>${ix.map(i=>`<a target="_blank" href="${WS[i]}">${L[i].t}</a>`).join('')}</div></div>`:''}).join('')+'</div>';}
 renderWS();
 const NOTIFS=[{d:'2026-11-23T19:10',t:'ورقة للهيستوري بالدوام 📋',x:'ورقتين، وحدة للتوليد ووحدة للنسائية، بترتيب محاضرتين الهيستوري. اطبعها وعبّي عليها وانت بتاخد الهيستوري من المريضة.',go:'resources',a:'r-clin'},{d:'2026-11-16T14:50',t:'انضافت تفاريغ عبد الرحمن العموش 📝',x:'تفريغ لكل محاضرة تقريباً، مرتّب حسب الدكتور. بتلاقيه جوا كل محاضرة بالفهرس جنب تفريغ رند وبتول، والفولدر كامل بصفحة المصادر.',go:'resources',a:'r-tr'},{d:'2026-11-15T13:00',t:'بلشنا نعمل شيتات للمادة من الموقع 📘',x:'شيت لكل محاضرة: السلايدات وجنبها كلام الدكتور وكل المصادر بملف واحد، والمهم معلّم بالأحمر. أول شيت جاهز: Obs History &amp; Exam. بدك تعرف كيف انعملت وليش بتعتبر شاملة؟ اكبس افتح.',go:'resources',a:'r-ws'},{d:'2026-11-15T00:55',t:'بنك أسئلة النسائية صار جاهز 🎉',x:'كل سنوات اللجنة مشروحة ومقسمة على المحاضرات، ومعها مجرّبات ميني حياة. موجود بفرع السنوات، وجوا كل محاضرة بالفهرس.',go:'soon',a:'obgbank'}];
 const fmtD=s=>{try{return new Date(s+'+03:00').toLocaleString('ar-JO',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Amman'})}catch(e){return s}};
