@@ -18,7 +18,7 @@ header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;fo
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}#zoom img{max-width:96vw;max-height:94vh}
 .hide{display:none!important}.score{font-size:13px;color:var(--plum)}
 </style></head><body>
-<header><h1>بنك صور النسائية <small>· نسخة تجريبية — د. معاذ (0–6) ود. هديل (7–14)</small></h1></header>
+<header><h1>بنك صور النسائية <small>· بنك صور النسائية والتوليد</small></h1></header>
 <div class="bar">
 <button data-m="read" class="on">قراءة</button><button data-m="flash">فلاش كارد</button><button data-m="quiz">أسئلة</button>
 <select id="fl"><option value="">كل المحاضرات</option></select>
@@ -26,10 +26,10 @@ header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;fo
 <label><input type="checkbox" id="fs"> ركّزت عليها الدكتورة بس</label>
 <span id="cnt" class="score"></span></div>
 <div id="grid"></div><div id="one" class="hide"></div><div id="zoom" onclick="this.style.display='none'"><img></div>
-<script>
-let C=[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};let mode='read',list=[],pos=0,score=[0,0];
-const $=s=>document.querySelector(s);window.addEventListener('DOMContentLoaded',()=>{});
-function init(){[...new Set(C.map(c=>c.lec))].forEach(l=>{const c=C.find(x=>x.lec==l);$('#fl').insertAdjacentHTML('beforeend',`<option value="${l}">${l} · ${c.lt}</option>`)});render()}
+<script src="d1.js?v=20261209"></script><script src="d2.js?v=20261209"></script><script src="d3.js?v=20261209"></script><script src="d4.js?v=20261209"></script><script src="d5.js?v=20261209"></script><script src="d6.js?v=20261209"></script><script src="d7.js?v=20261209"></script><script src="d8.js?v=20261209"></script><script src="d9.js?v=20261209"></script><script src="d10.js?v=20261209"></script><script src="d11.js?v=20261209"></script><script src="d12.js?v=20261209"></script><script src="d13.js?v=20261209"></script><script src="d14.js?v=20261209"></script><script src="d15.js?v=20261209"></script><script>
+const C=window.D||[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};let mode='read',list=[],pos=0,score=[0,0];
+const $=s=>document.querySelector(s);
+[...new Set(C.map(c=>c.lec))].forEach(l=>{const c=C.find(x=>x.lec==l);$('#fl').insertAdjacentHTML('beforeend',`<option value="${l}">${l} · ${c.lt}</option>`)});
 function filt(){const l=$('#fl').value,t=$('#ft').value,s=$('#fs').checked;return C.filter(c=>(!l||c.lec==l)&&(!t||c.tier==t)&&(!s||c.st))}
 function tags(c){return `<span class="tag">${c.lec} · ${c.lt}</span><span class="tag">${TN[c.tier]}</span><span class="tag">${c.mod}</span>${c.st?'<span class="tag st">Stressed</span>':''}`}
 function links(c){return `<div class="lnk">${c.sheet?`<a target="_blank" href="${c.sheet}">Sheet</a>`:''}${c.slides?`<a target="_blank" href="${c.slides}">Slides</a>`:''}</div>`}
@@ -50,5 +50,5 @@ function show(){const c=list[pos];if(!c){$('#one').innerHTML='<p>ما في صو�
   document.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===c.dx)x.classList.add('ok')});if(!ok)b.classList.add('no');document.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=c.img;document.querySelector('.nav .score').textContent=`${pos+1} / ${list.length} · ✓ ${score[0]} من ${score[1]}`})}
 function go(d){pos=Math.max(0,Math.min(list.length-1,pos+d));show()}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;render()});
-['#fl','#ft','#fs'].forEach(s=>$(s).onchange=render);
-</script><script src="d1.js?v=1"></script><script src="d2.js?v=1"></script><script src="d3.js?v=1"></script><script>C.push(...window.D);init();</script></body></html>
+['#fl','#ft','#fs'].forEach(s=>$(s).onchange=render);render();
+</script></body></html>
