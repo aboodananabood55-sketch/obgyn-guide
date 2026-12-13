@@ -38,13 +38,22 @@ textarea{width:100%;min-height:60px;font:inherit;font-size:14px;padding:8px;bord
 .pager{display:flex;justify-content:space-between;gap:8px;margin:14px 0}
 .hide{display:none!important}.muted{color:var(--mute)}footer{text-align:center;font-size:12px;color:var(--mute);padding:20px}
 .pl label{display:flex;gap:8px;padding:4px 0;font-size:14px}
+.fig{margin:6px 0;max-width:260px}.fig img{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff}.fig figcaption{font-size:12px;color:var(--mute)}.fig.sm{max-width:100%}
+.figs{display:flex;flex-wrap:wrap;gap:10px}.say{background:var(--soft);border:1px dashed var(--p2);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}.say b{color:var(--p);font-size:11px;letter-spacing:.1em;margin-right:4px}
+.say.close{border-style:solid}.chip{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;margin:3px 4px 0 0;background:var(--blues);color:var(--blue)}.openrow{margin:6px 0 12px}.openrow>b{font-size:11px;letter-spacing:.1em;color:var(--p);margin-right:6px}
+.dostep{display:flex;gap:10px;margin:14px 0}.dn{flex:0 0 30px;height:30px;border-radius:8px;background:var(--p);color:var(--bg);font-weight:700;text-align:center;line-height:30px}.dostep>div:last-child{flex:1}
+.why b{color:var(--warn);font-size:11px;letter-spacing:.1em;margin-right:4px}.kick{font-size:11px;letter-spacing:.14em;color:var(--p);font-weight:700}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.tabs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px}.tabs a.on{background:var(--p);color:var(--bg);border-color:var(--p)}
+.card.fv{border-style:dashed;background:var(--warns)}.card.fv table{background:var(--card)}td.mean{color:var(--bad);font-weight:600}
+.inst{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.inst .ci{cursor:default}.inst small.q{color:var(--p)}.noimg{height:80px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:8px;margin-bottom:6px}
+.drill details{margin:4px 0}.chk label span{display:block}
 @media print{nav,.noprint{display:none!important}}
 </style></head><body>
-<header><h1>OB/GYN Case Approaches</h1><p>How to think about any obstetric or gynaecological case in the oral exam</p></header>
-<nav id="nav"><a href="#home" data-r="home">Home</a><a href="#think" data-r="think">How to think</a><a href="#cases" data-r="cases">Cases</a><a href="#practice" data-r="practice">Practice</a><a href="#print" data-r="print">Print / PDF</a></nav>
+<header><h1>OB/GYN Case Approaches</h1><p>Oral cases, history taking and physical examination for the OB/GYN exam</p></header>
+<nav id="nav"><a href="#home" data-r="home">Home</a><a href="#think" data-r="think">How to think</a><a href="#history" data-r="history">History</a><a href="#exam" data-r="exam">Examination</a><a href="#cases" data-r="cases">Cases</a><a href="#practice" data-r="practice">Practice</a><a href="#print" data-r="print">Print / PDF</a></nav>
 <main id="app"></main>
 <footer>Built from the lecture slides, the site sheets and past oral questions. References: sheet · printed page · slide number.</footer>
-<script src="data.js?v=202612131927"></script>
+<script src="data.js?v=202612132303"></script>
 <script>
 const D=window.AP,C=D.cases,F=D.frame,$=s=>document.querySelector(s),app=$('#app');
 const KEY='obg-appr';let S={done:{},sel:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -73,6 +82,8 @@ function wireFilters(re){app.querySelectorAll('[data-k]').forEach(el=>{const k=e
 function home(){setNav('home');const n=C.length,d=Object.keys(S.done).filter(k=>byId[k]).length;
  app.innerHTML=`<div class="card"><h2>Start here</h2><p>Each case here is a typical oral station. It is answered the way the examiners expect: what you say first, what you ask and why, what you look for, what you order, and what you do.</p>
  <ol><li><b>How to think</b> — the fixed order for any obstetric case and any gynaecological case, plus how the oral station works. Read this first.</li>
+ <li><b>History</b> — the obstetric and gynaecological history in order, what to ask and why, how to present it, and a focused history for every complaint.</li>
+ <li><b>Examination</b> — OSCE stations: the routine you are marked on, what you may find, what the examiner asks, with pictures; plus a one-page checklist.</li>
  <li><b>Cases</b> — ${n} cases, from the most common to the less common. Each one links back to the steps of the general approach.</li>
  <li><b>Practice</b> — an oral simulation: read the stem, say your answer, reveal the model answer and tick what you said.</li>
  <li><b>Print / PDF</b> — one case, a selection, or everything in one PDF.</li></ol>
@@ -108,7 +119,7 @@ function casePage(id){setNav('cases');const c=byId[id];if(!c){cases();return}con
 const STG=[['hx','History','What would you ask in the history, and why?'],['ex','Examination','What would you look for on examination?'],['inv','Investigations','Which investigations would you order?'],['mx','Management','How would you manage her?']];
 function practiceHome(){setNav('practice');const f=filtered();
  app.innerHTML=`<div class="card"><h2>Practice: oral simulation</h2><p class="sub">Read the case and say your answer out loud (or type it). Then reveal the model answer and tick what you covered. Your score per case is saved on this device.</p>${filterBar()}
- <div class="bar"><button class="btn pri" id="rnd" ${f.length?'':'disabled'}>Random case from this filter</button><span class="sub">${f.length} cases</span></div></div><div class="list">${f.map(ci).join('').replace(/href="#c:/g,'href="#p:')}</div>`;
+ <div class="bar"><button class="btn pri" id="rnd" ${f.length?'':'disabled'}>Random case from this filter</button><span class="sub">${f.length} cases</span></div></div><div class="card"><h3>Full oral case</h3><div class="list">${f.map(ci).join('').replace(/href="#c:/g,'href="#p:')}</div></div><div class="card"><h3>History drill</h3><p class="sub">Stem → you take a focused history → reveal and tick.</p><div class="chips">${f.map(c=>`<a href="#hd:${c.id}">${esc(c.t)}${S.done['h:'+c.id]?' ✓':''}</a>`).join('')}</div></div><div class="card"><h3>Examination self-test</h3><div class="chips">${X.stations.filter(x=>x.do.length).map(x=>`<a href="#xs:${x.id}">${esc(x.t)}${S.done['x:'+x.id]?' ✓':''}</a>`).join('')}</div></div>`;
  wireFilters(practiceHome);$('#rnd').onclick=()=>{const g=filtered();location.hash='#p:'+g[Math.random()*g.length|0].id}}
 function practice(id){setNav('practice');const c=byId[id];if(!c){practiceHome();return}let k=0;
  const items=st=>st==='mx'?c.mx.flatMap(m=>m.s.map(s=>m.h+': '+s)):c[st].map(r=>r[0]+' — '+r[1]);
@@ -123,6 +134,7 @@ function practice(id){setNav('practice');const c=byId[id];if(!c){practiceHome();
 function printPage(){setNav('print');
  app.innerHTML=`<div class="card"><h2>Print / PDF</h2><p class="sub">Every PDF uses the sheet layout (A4, framed). Tick cases to make one PDF of your selection, or download everything at once.</p>
  <div class="bar"><a class="btn pri" target="_blank" href="pdf/OBGYN-Case-Approaches-ALL.pdf">Download everything (one PDF)</a><a class="btn" target="_blank" href="pdf/00-General-Approach.pdf">General approach only</a></div>
+ <div class="bar"><a class="btn pri" target="_blank" href="pdf/OBGYN-Physical-Examination-Guide.pdf">Physical Examination Guide (PDF)</a><a class="btn pri" target="_blank" href="pdf/OBGYN-History-Taking-Guide.pdf">History Taking Guide (PDF)</a></div>
  <div class="bar"><button class="btn" id="sa">Select all</button><button class="btn" id="sn">Clear</button><button class="btn pri" id="mk">Make PDF of selected</button><span id="pm" class="sub"></span></div>
  <div class="pl"><label><input type="checkbox" data-f="00-General-Approach.pdf" ${S.sel.gen!==false?'checked':''}> <b>How to think about any case (general approach)</b></label>
  ${['obs','gyn'].map(s=>`<h3>${SN[s]}</h3>`+C.filter(c=>c.side===s).map(c=>`<label><input type="checkbox" data-f="${c.pdf}" ${S.sel[c.id]?'checked':''}> ${esc(c.t)} <a target="_blank" href="pdf/${c.pdf}" style="margin-left:auto">PDF</a></label>`).join('')).join('')}</div></div>`;
@@ -131,6 +143,52 @@ function printPage(){setNav('print');
   try{if(!window.PDFLib)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)});
    const out=await PDFLib.PDFDocument.create();for(const f of fs){const b=await (await fetch('pdf/'+f)).arrayBuffer();const d=await PDFLib.PDFDocument.load(b);(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}
    const u=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=u;a.download='OBGYN-Case-Approaches-selected.pdf';a.click();$('#pm').textContent='Done.'}catch(e){$('#pm').textContent='Could not build the PDF here. Use the single PDFs instead.'}}}
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('c:'))casePage(h.slice(2));else if(h.startsWith('p:'))practice(h.slice(2));else if(h.startsWith('think'))think();else({cases,practice:practiceHome,print:printPage}[h]||home)()}
+// ---------- history ----------
+const H=D.hist,X=D.exam,SD={gen:'General',obs:'Obstetric',gyn:'Gynaecological'};
+let HF=S.hf||'';
+const fig=(id,cls)=>id?`<figure class="fig ${cls||''}"><img loading="lazy" src="img/${id}.jpg" alt="${esc(D.imgm[id]||'')}"><figcaption>${esc(D.imgm[id]||'')}</figcaption></figure>`:'';
+const say=t=>t?`<div class="say"><b>SAY</b> ${esc(t)}</div>`:'';
+const chips=a=>(a||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+const drill=a=>a?`<h3>Test yourself</h3><div class="drill">${a.map(d=>`<details><summary>${esc(d[0])}</summary><b>${esc(d[1])}</b></details>`).join('')}</div>`:'';
+function histPage(){setNav('history');const ps=H.parts.filter(p=>!HF||p.side===HF||p.side==='gen');
+ app.innerHTML=`<div class="card"><h2>History taking</h2><p class="sub">${esc(H.intro)}</p><div class="bar"><span class="seg">${[['','All'],['obs','Obstetric'],['gyn','Gynaecological']].map(([v,n])=>`<button data-h="${v}" class="${HF===v?'on':''}">${n}</button>`).join('')}</span><a class="btn" href="#hfocus">Focused history by complaint →</a><a class="btn" target="_blank" href="pdf/OBGYN-History-Taking-Guide.pdf">PDF</a></div>
+ <div class="chips">${ps.map(p=>`<a href="#history" onclick="document.getElementById('${p.id}').scrollIntoView();return false">${esc(p.t)}</a>`).join('')}</div></div>
+ ${ps.map((p,i)=>`<div class="card" id="${p.id}"><span class="tag">${SD[p.side]}</span><h2>${esc(p.t)}</h2>${p.sub?`<div class="sub">${esc(p.sub)}</div>`:''}${p.pts?'<ul>'+p.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}${p.rows?tbl(p.rows,'Ask / item','Why / detail'):''}${p.rows2?tbl(p.rows2,'Term','Meaning'):''}${p.tip?box('st','Tip',[p.tip]):''}${say(p.say)}${say(p.say2)}${drill(p.drill)}${p.ref?`<div class="refs sub">Read more: ${refLink(p.ref)}</div>`:''}</div>`).join('')}`;
+ app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{HF=b.dataset.h;S.hf=HF;save();histPage()});scrollTo(0,0)}
+function hfocus(){setNav('history');
+ app.innerHTML=`<div class="card"><div class="sub"><a href="#history">← History</a></div><h2>Focused history by complaint</h2><p class="sub">The questions to ask for each oral case, and why. Open one, or drill it in Practice → History drill.</p></div>
+ ${['obs','gyn'].map(s=>`<h3>${SN[s]}</h3>`+C.filter(c=>c.side===s).map(c=>`<details class="card"><summary>${esc(c.t)}</summary><div class="box open" style="margin-top:8px">${esc(c.stem)}</div>${tbl(c.hx,'Ask','Why')}<div class="bar"><a class="btn" href="#c:${c.id}">Full case</a><a class="btn" href="#hd:${c.id}">History drill</a></div></details>`).join('')).join('')}`;scrollTo(0,0)}
+// ---------- examination ----------
+function examHome(){setNav('exam');
+ app.innerHTML=`<div class="card"><h2>Physical examination</h2><p class="sub">Every station has two parts, like the OSCE guide: <b>DO</b> — the routine you are marked on, in order; and <b>Findings & viva</b> — what you may find, what it means, and what the examiner asks. Narrate as you go and say normal findings aloud.</p>
+ <div class="bar"><a class="btn pri" href="#checklist">One-page checklist</a><a class="btn" target="_blank" href="pdf/OBGYN-Physical-Examination-Guide.pdf">PDF guide</a></div></div>
+ <div class="list">${X.stations.map((s,i)=>`<a class="ci" href="#x:${s.id}"><b>Station ${i} · ${esc(s.t)}</b><small>${esc(s.sub)}</small><span class="tag">${SD[s.side]}</span></a>`).join('')}</div>`;scrollTo(0,0)}
+function station(id,tab){setNav('exam');const s=X.stations.find(x=>x.id===id);if(!s){examHome();return}const i=X.stations.indexOf(s);
+ const doTab=()=>s.inst?`<div class="inst">${s.inst.map(x=>`<div class="ci">${x[3]?fig(x[3],'sm'):'<div class="noimg">No free image</div>'}<b>${esc(x[0])}</b><small>${esc(x[1])}</small>${x[2]?`<small class="q">${esc(x[2])}</small>`:''}</div>`).join('')}</div>`:
+  `${s.open.length?`<div class="openrow"><b>OPENING</b> ${chips(s.open)}</div>`:''}${s.do.map((d,k)=>`<div class="dostep"><div class="dn">${k+1}</div><div><b>${esc(d.t)}</b>${d.case&&byId[d.case]?` <a class="tag" href="#c:${d.case}">Case →</a>`:''}<ul>${d.pts.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>${say(d.say)}${d.why?`<div class="why"><b>WHY</b> ${esc(d.why)}</div>`:''}${d.tip?`<div class="why"><b>TIP</b> ${esc(d.tip)}</div>`:''}${(d.img||[]).length?`<div class="figs">${d.img.map(m=>fig(m)).join('')}</div>`:''}</div></div>`).join('')}
+  ${box('red','Common mistakes — examiners deduct for these',s.mistakes)}${s.close?`<div class="say close"><b>CLOSE</b> ${esc(s.close)}</div>`:''}`;
+ const fTab=()=>`${s.find.map(f=>`<h3>${esc(f.h)}</h3><table><tr><th>You find</th><th>It means</th><th>Note</th></tr>${f.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mean">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>${(f.img||[]).length?`<div class="figs">${f.img.map(m=>fig(m)).join('')}</div>`:''}`).join('')}
+  ${s.viva.length?`<h3>Viva — examiner asks, you answer</h3>${s.viva.map(v=>`<details><summary>${esc(v[0])}</summary>${esc(v[1])}</details>`).join('')}`:''}<div class="refs"><h3>Read more</h3>${s.more.map(refLink).join('')}</div>`;
+ const t=tab||'do';
+ app.innerHTML=`<div class="card"><div class="sub"><a href="#exam">← Examination</a></div><div class="kick">STATION ${i}</div><h2>${esc(s.t)}</h2><div class="sub">${esc(s.sub)}</div>
+ <div class="tabs"><a href="#x:${s.id}" class="${t==='do'?'on':''}">${s.inst?'Instruments':'DO — routine'}</a>${s.find.length||s.viva.length?`<a href="#x:${s.id}:f" class="${t==='f'?'on':''}">Findings & viva</a>`:''}${s.do.length?`<a href="#xs:${s.id}">Self-test</a>`:''}</div></div>
+ <div class="card ${t==='f'?'fv':''}">${t==='f'?fTab():doTab()}</div>
+ <div class="pager">${i>0?`<a class="btn" href="#x:${X.stations[i-1].id}">← Previous station</a>`:'<span></span>'}${i<X.stations.length-1?`<a class="btn" href="#x:${X.stations[i+1].id}">Next station →</a>`:''}</div>`;scrollTo(0,0)}
+function selftest(id){setNav('practice');const s=X.stations.find(x=>x.id===id);if(!s){examHome();return}
+ app.innerHTML=`<div class="card"><div class="sub"><a href="#x:${s.id}">← Station</a></div><h2>Self-test: ${esc(s.t)}</h2><p class="sub">Say each step out loud, then reveal it and tick if you said it.</p>
+ ${s.do.map((d,k)=>`<div class="stage"><div class="q">Step ${k+1}?</div><button class="btn rv">Reveal</button><div class="ans"><b>${esc(d.t)}</b><div class="chk">${d.pts.map(x=>`<label><input type="checkbox">${esc(x)}</label>`).join('')}</div></div></div>`).join('')}
+ ${s.viva.length?`<h3>Viva</h3>`+s.viva.map(v=>`<div class="stage"><div class="q">${esc(v[0])}</div><button class="btn rv">Reveal</button><div class="ans"><div class="sub">${esc(v[1])}</div><div class="chk"><label><input type="checkbox">I had this</label></div></div></div>`).join(''):''}
+ <div class="bar"><button class="btn pri" id="fin">Finish and save score</button><span id="sc" class="sub"></span></div></div>`;
+ app.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.add('show');b.remove()});
+ $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['x:'+s.id]={s:sc,t:Date.now()};save();$('#sc').textContent=`Score ${sc}% — saved.`};scrollTo(0,0)}
+function checklist(){setNav('exam');const k=X.checklist;
+ app.innerHTML=`<div class="card"><div class="sub"><a href="#exam">← Examination</a></div><div class="kick">LAST 15 MINUTES</div><h2>One-page checklist</h2>${tbl(k.seq,'Station','Sequence')}<h3>If everything is normal — say it like this</h3>${k.normal.map(n=>`<div class="say"><b>${esc(n[0])}</b> ${esc(n[1])}</div>`).join('')}</div>`;scrollTo(0,0)}
+function hdrill(id){setNav('practice');const c=byId[id];if(!c){practiceHome();return}
+ app.innerHTML=`<div class="card"><div class="sub"><a href="#practice">← Practice</a> · <a href="#c:${c.id}">Full case</a></div><h2>History drill: ${esc(c.t)}</h2><div class="box open"><b class="h">Examiner</b>${esc(c.stem)} Take a focused history.</div>
+ <textarea placeholder="Optional: list your questions"></textarea><button class="btn rv">Reveal</button><div class="ans"><div class="chk">${c.hx.map(r=>`<label><input type="checkbox"><span><b>${esc(r[0])}</b> — ${esc(r[1])}</span></label>`).join('')}</div></div>
+ <div class="bar"><button class="btn pri" id="fin">Finish and save score</button><span id="sc" class="sub"></span></div></div>`;
+ app.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.add('show');b.remove()});
+ $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['h:'+c.id]={s:sc,t:Date.now()};save();$('#sc').textContent=`Score ${sc}% — saved.`};scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('c:'))casePage(h.slice(2));else if(h.startsWith('p:'))practice(h.slice(2));else if(h.startsWith('hd:'))hdrill(h.slice(3));else if(h.startsWith('xs:'))selftest(h.slice(3));else if(h.startsWith('x:')){const[a,b]=h.slice(2).split(':');station(a,b)}else if(h.startsWith('think'))think();else({cases,practice:practiceHome,print:printPage,history:histPage,hfocus,exam:examHome,checklist}[h]||home)()}
 addEventListener('hashchange',route);route();
 </script></body></html>
