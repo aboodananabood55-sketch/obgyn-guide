@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بنك صور النسائية والتوليد</title><style>
-:root{--plum:#7a2a5c;--bg:#faf6f8;--mute:#777}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:var(--bg);color:#222}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OB/GYN Image Bank</title><style>
+:root{--plum:#7a2a5c;--bg:#faf6f8;--mute:#777;color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:var(--bg);color:#222}
 header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
 .bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid #e6d3de;position:sticky;top:0;z-index:5}
 .bar select,.bar button,.bar label{font:inherit;font-size:13px;padding:5px 9px;border-radius:999px;border:1px solid #d9bccd;background:#fff;color:var(--plum)}
@@ -14,18 +14,44 @@ header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;fo
 #one{max-width:720px;margin:14px auto;padding:0 12px;direction:ltr;text-align:left}
 #one .card img{max-height:420px}.opts button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid #d9bccd;background:#fff;cursor:pointer}
 .opts button.ok{background:#e3f4e8;border-color:#3c9a5f}.opts button.no{background:#fbe3e1;border-color:#c0392b}
-.nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0;direction:rtl}.nav button{font:inherit;padding:7px 16px;border-radius:999px;border:0;background:var(--plum);color:#fff;cursor:pointer}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.nav button{font:inherit;padding:7px 16px;border-radius:999px;border:0;background:var(--plum);color:#fff;cursor:pointer}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}#zoom img{max-width:96vw;max-height:94vh}
 .hide{display:none!important}.score{font-size:13px;color:var(--plum)}
+
+#pdfp{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10}
+#pdfp .box{background:#fff;border-radius:14px;padding:16px 18px;max-width:440px;width:92vw;font-size:14px;line-height:1.5}
+#pdfp h3{margin:0 0 8px;color:var(--plum)}#pdfp label{display:block;margin:5px 0;cursor:pointer}#pdfp .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#pdfp button{font:inherit;padding:7px 14px;border-radius:999px;border:1px solid var(--plum);background:#fff;color:var(--plum);cursor:pointer}#pdfp button.pri{background:var(--plum);color:#fff}
+#pr{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}header,.bar,#grid,#one,#zoom,#pdfp{display:none!important}#pr{display:block}
+ #pr .ph{border-bottom:2px solid #7a2a5c;margin-bottom:6mm;padding-bottom:2mm}#pr .ph b{color:#7a2a5c;font-size:15pt}#pr .ph div{font-size:9pt;color:#555}
+ #pr .g{display:grid;gap:5mm}#pr .g.c1{grid-template-columns:1fr}#pr .g.c2{grid-template-columns:1fr 1fr}#pr .g.c3{grid-template-columns:1fr 1fr 1fr}
+ #pr .it{break-inside:avoid;border:1px solid #e6d3de;border-radius:3mm;padding:3mm;font-size:8.6pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pr .it img{width:100%;object-fit:contain;background:#fff;display:block;margin-bottom:2mm}#pr .g.c1 img{max-height:150mm}#pr .g.c2 img{max-height:72mm}#pr .g.c3 img{max-height:48mm}
+ #pr .num{font-weight:700;color:#7a2a5c}#pr .it h4{margin:1mm 0;color:#7a2a5c;font-size:10pt}#pr .ln{border-bottom:1px solid #bbb;height:7mm}
+ #pr .key{break-before:page}#pr .key table{width:100%;border-collapse:collapse;font-size:9pt}#pr .key td{border-bottom:1px solid #eee;padding:1.5mm 2mm;vertical-align:top}#pr .key td:first-child{width:12mm;font-weight:700;color:#7a2a5c}
+ #pr .tg{font-size:7.5pt;color:#6b3a59}
+}
 </style></head><body>
-<header><h1>بنك صور النسائية <small>· بنك صور النسائية والتوليد</small></h1></header>
+<header><h1>OB/GYN Image Bank <small>· every exam-relevant image, by lecture</small></h1></header>
 <div class="bar">
-<button data-m="read" class="on">قراءة</button><button data-m="flash">فلاش كارد</button><button data-m="quiz">أسئلة</button>
-<select id="fl"><option value="">كل المحاضرات</option></select>
-<select id="ft"><option value="">كل المصادر</option><option value="1">من السلايدات</option><option value="2">انحكت بالمحاضرة</option><option value="3">من برّا</option></select>
-<label><input type="checkbox" id="fs"> ركّزت عليها الدكتورة بس</label>
+<button data-m="read" class="on">Read</button><button data-m="flash">Flashcards</button><button data-m="quiz">Questions</button>
+<select id="fl"><option value="">All lectures</option></select>
+<select id="ft"><option value="">All sources</option><option value="1">From the slides</option><option value="2">Said in the lecture</option><option value="3">From outside</option></select>
+<label><input type="checkbox" id="fs"> Stressed in the lecture only</label><button id="pdfb" title="Print or save the filtered images as a PDF">PDF ⤓</button>
 <span id="cnt" class="score"></span></div>
-<div id="grid"></div><div id="one" class="hide"></div><div id="zoom" onclick="this.style.display='none'"><img></div>
+<div id="grid"></div><div id="one" class="hide"></div><div id="pdfp"><div class="box"><h3>Make a PDF of these images</h3><div id="pcount" style="color:#555;font-size:13px"></div>
+<b>Type</b>
+<label><input type="radio" name="pt" value="study" checked> Study sheet — image + diagnosis, what you see and key point</label>
+<label><input type="radio" name="pt" value="quiz"> Quiz — unlabelled images with an answer line, answer key at the end</label>
+<label><input type="radio" name="pt" value="both"> Quiz, then the same images solved</label>
+<b>Images per page</b>
+<label><input type="radio" name="pl" value="1"> 1 (large)</label><label><input type="radio" name="pl" value="2" checked> 4 (2 × 2)</label><label><input type="radio" name="pl" value="3"> 9 (3 × 3)</label>
+<label><input type="checkbox" id="pshuf"> Shuffle the order (quiz)</label>
+<div style="font-size:12px;color:#777;margin-top:6px">Opens the print window: choose "Save as PDF" as the printer. Uses the filters you set (lecture, source, stressed).</div>
+<div class="row"><button onclick="document.getElementById('pdfp').style.display='none'">Cancel</button><button class="pri" id="pgo">Make PDF</button></div></div></div><div id="pr"></div><div id="zoom" onclick="this.style.display='none'"><img></div>
 <script src="d1.js?v=20261210"></script><script src="d2.js?v=20261210"></script><script src="d3.js?v=20261210"></script><script src="d4.js?v=20261210"></script><script src="d5.js?v=20261210"></script><script src="d6.js?v=20261210"></script><script src="d7.js?v=20261210"></script><script src="d8.js?v=20261210"></script><script src="d9.js?v=20261210"></script><script src="d10.js?v=20261210"></script><script src="d11.js?v=20261210"></script><script src="d12.js?v=20261210"></script><script src="d13.js?v=20261210"></script><script src="d14.js?v=20261210"></script><script>
 const C=window.D||[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};let mode='read',list=[],pos=0,score=[0,0];
 const $=s=>document.querySelector(s);
@@ -36,19 +62,32 @@ function links(c){return `<div class="lnk">${c.sheet?`<a target="_blank" href="$
 function back(c){return `<h3>${c.dx}</h3><div><b>See:</b> ${c.see}</div><div class="k"><b>Key:</b> ${c.key}</div>${c.pp.length?`<div class="pp">Past papers: ${c.pp.join(', ')}</div>`:''}${links(c)}`}
 function zoom(src){$('#zoom img').src=src;$('#zoom').style.display='flex'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function render(){const f=filt();$('#cnt').textContent=f.length+' صورة';
+function render(){const f=filt();$('#cnt').textContent=f.length+' images';
  if(mode==='read'){$('#grid').classList.remove('hide');$('#one').classList.add('hide');
   $('#grid').innerHTML=f.map((c,i)=>`<div class="card"><img loading="lazy" src="${c.img}" onclick="zoom(this.src)"><div class="b">${tags(c)}${back(c)}</div></div>`).join('');return}
  $('#grid').classList.add('hide');$('#one').classList.remove('hide');list=shuffle(f.filter(c=>mode!=='quiz'||c.quiz));pos=0;score=[0,0];show()}
 function front(c){return c.leak&&c.qimg?c.qimg:c.img}
-function show(){const c=list[pos];if(!c){$('#one').innerHTML='<p>ما في صور بهالفلتر.</p>';return}
- const nav=`<div class="nav"><button onclick="go(1)">التالي ←</button><span class="score">${pos+1} / ${list.length}${mode==='quiz'?` · ✓ ${score[0]} من ${score[1]}`:''}</span><button onclick="go(-1)">→ السابق</button></div>`;
+function show(){const c=list[pos];if(!c){$('#one').innerHTML='<p>No images for this filter.</p>';return}
+ const nav=`<div class="nav"><button onclick="go(-1)">← Previous</button><span class="score">${pos+1} / ${list.length}${mode==='quiz'?` · ✓ ${score[0]} of ${score[1]}`:''}</span><button onclick="go(1)">Next →</button></div>`;
  if(mode==='flash'){$('#one').innerHTML=nav+`<div class="card"><img src="${front(c)}" onclick="zoom(this.src)"><div class="b">${tags(c)}<p style="margin:6px 0">What is this?</p><button onclick="this.parentElement.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=list[pos].img;this.remove()" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--plum);background:#fff;color:var(--plum)">Show answer</button><div class="ans hide">${back(c)}</div></div></div>`;return}
  const others=shuffle(C.filter(x=>x.dx.slice(0,14)!==c.dx.slice(0,14)));const same=others.filter(x=>x.mod===c.mod);const pool=[...same,...others.filter(x=>x.lec===c.lec),...others];const opts=[c.dx];for(const x of pool){if(opts.length>=4)break;if(!opts.includes(x.dx))opts.push(x.dx)}
  $('#one').innerHTML=nav+`<div class="card"><img src="${front(c)}" onclick="zoom(this.src)"><div class="b">${tags(c)}<p style="margin:6px 0"><b>What is the diagnosis / name of what is shown?</b></p><div class="opts">${shuffle(opts).map(o=>`<button>${o}</button>`).join('')}</div><div class="ans hide">${back(c)}</div></div></div>`;
  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.done)return;b.parentElement.dataset.done=1;const ok=b.textContent===c.dx;score[1]++;if(ok)score[0]++;
-  document.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===c.dx)x.classList.add('ok')});if(!ok)b.classList.add('no');document.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=c.img;document.querySelector('.nav .score').textContent=`${pos+1} / ${list.length} · ✓ ${score[0]} من ${score[1]}`})}
+  document.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===c.dx)x.classList.add('ok')});if(!ok)b.classList.add('no');document.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=c.img;document.querySelector('.nav .score').textContent=`${pos+1} / ${list.length} · ✓ ${score[0]} of ${score[1]}`})}
 function go(d){pos=Math.max(0,Math.min(list.length-1,pos+d));show()}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;render()});
+
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('#pdfb').onclick=()=>{const f=filt();$('#pcount').textContent=f.length+' images with the current filters'+(f.length>120?' — that is a lot; filter by lecture for a smaller file.':'.');$('#pdfp').style.display='flex'};
+$('#pgo').onclick=()=>{let f=filt();const t=document.querySelector('[name=pt]:checked').value,cols=+document.querySelector('[name=pl]:checked').value;if(!f.length)return;
+ if(t!=='study'&&$('#pshuf').checked)f=shuffle(f.slice());
+ const l=$('#fl'),src=$('#ft');const sub=[l.value?l.options[l.selectedIndex].text:'All lectures',src.value?src.options[src.selectedIndex].text:'All sources',$('#fs').checked?'Stressed only':''].filter(Boolean).join(' · ');
+ const head=(x)=>`<div class="ph"><b>OB/GYN Image Bank — ${x}</b><div>${esc(sub)} · ${f.length} images</div></div>`;
+ const study=()=>head('Study sheet')+`<div class="g c${cols}">`+f.map((c,i)=>`<div class="it"><img src="${c.img}"><div class="tg">${c.lec} · ${esc(c.lt)} · ${esc(TN[c.tier])}${c.st?' · Stressed':''}</div><h4>${i+1}. ${esc(c.dx)}</h4><div><b>See:</b> ${esc(c.see)}</div><div><b>Key:</b> ${esc(c.key)}</div></div>`).join('')+'</div>';
+ const quiz=()=>head('Quiz')+`<div class="g c${cols}">`+f.map((c,i)=>`<div class="it"><img src="${front(c)}"><div><span class="num">Q${i+1}.</span> What is shown? ${cols<3?'What is the next step / key point?':''}</div><div class="ln"></div>${cols<3?'<div class="ln"></div>':''}</div>`).join('')+'</div>';
+ const key=()=>`<div class="key">${head('Answer key')}<table>`+f.map((c,i)=>`<tr><td>Q${i+1}</td><td><b>${esc(c.dx)}</b> — ${esc(c.key)}</td></tr>`).join('')+'</table></div>';
+ $('#pr').innerHTML=t==='study'?study():t==='quiz'?quiz()+key():quiz()+'<div class="key"></div>'+study();
+ $('#pdfp').style.display='none';
+ const imgs=[...$('#pr').querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>window.print(),200))};
 ['#fl','#ft','#fs'].forEach(s=>$(s).onchange=render);render();
 </script></body></html>
