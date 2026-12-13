@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل النسائية والتوليد · دفعة حياة</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7b3f61">
+<meta name="description" content="خريطة طريق كاملة لميجر النسائية والتوليد: الدوام، المادة، المحاضرات، المصادر وعلاقتها ببعض، وخطة الدراسة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe6; --paper2:#efe7db; --card:#fffaf3; --ink:#2c2833; --ink2:#5d5664; --mute:#716a77;
+  --plum:#7b3f61; --plum2:#a2587f; --sage:#5f7f6a; --sage2:#89a68f; --rose:#d7a095; --gold:#c49a5a; --sky:#5b7c99;
+  --line:#e2d7c8; --shadow:0 1px 2px rgba(60,40,50,.06),0 8px 24px -10px rgba(60,40,50,.18);
+  --shadow2:0 2px 4px rgba(60,40,50,.08),0 18px 40px -16px rgba(60,40,50,.28);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.85;font-size:16.5px;
+  background-image:radial-gradient(circle at 15% 10%,rgba(123,63,97,.06),transparent 40%),radial-gradient(circle at 85% 80%,rgba(95,127,106,.07),transparent 45%);
+  background-attachment:fixed}
+a{color:var(--plum);text-decoration:none}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.4;margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 22px;background:rgba(245,239,230,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:19px;color:var(--ink)}
+.brand .seed{width:32px;height:32px;border-radius:9px;background:url(icon.svg) center/cover;box-shadow:0 2px 6px rgba(123,63,97,.25)}
+.bar .sp{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;box-shadow:var(--shadow);transition:.2s}
+.iconbtn:hover{color:var(--plum);transform:translateY(-1px)}
+.crumbs{font-size:14px;color:var(--mute)}
+@media (max-width:520px){#bell{font-size:0;padding:5px 9px}#bell::before{content:"🔔";font-size:15px}}
+.bdg[hidden]{display:none!important}
+.bdg{position:absolute;top:-6px;left:-6px;background:var(--plum);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.npanel{position:fixed;top:62px;left:18px;width:min(380px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow2);z-index:45;padding:14px 16px;display:none;animation:in .3s}
+.npanel.on{display:block}
+#nlist{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;padding-inline-end:4px}
+#nhome{max-height:min(270px,42vh);overflow-y:auto;overscroll-behavior:contain;padding-inline-end:4px;scrollbar-width:thin}
+.nitem{border-bottom:1px dashed var(--line);padding:10px 2px}
+.nitem:last-child{border-bottom:0}
+.nitem time{display:block;font-size:12px;color:var(--mute)}
+.nitem.new b::after{content:" • جديد";color:var(--plum);font-size:12px}
+.iconbtn{white-space:nowrap}
+#bell.pulse{animation:ring 1.6s ease-in-out infinite;border-color:var(--plum);color:var(--plum)}
+@keyframes ring{0%,100%{box-shadow:var(--shadow),0 0 0 0 rgba(123,63,97,.45)}50%{box-shadow:var(--shadow),0 0 0 8px rgba(123,63,97,0)}}
+.nbox{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px;margin:0 0 22px}
+.nbox .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.nbox .hd b{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:17px;color:var(--plum)}
+.nitem .go{margin-top:6px}
+.gp{display:grid;grid-template-columns:repeat(10,52px);gap:6px;margin:10px 0 16px}
+@media (max-width:640px){.gp{grid-template-columns:repeat(5,1fr)}.gp button{width:auto}}
+.gp button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 0;width:52px;font:inherit;cursor:pointer;transition:.15s}
+.gp button.on{background:var(--plum);color:#fff;border-color:var(--plum);box-shadow:var(--shadow)}
+.wk{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start;border-bottom:1px dashed var(--line);padding:12px 0}
+.wk:last-child{border-bottom:0}
+.wk .n{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;color:var(--mute);font-size:13px;text-align:center}
+.wk .n b{display:block;font-size:22px;color:var(--ink)}
+.hos{display:inline-block;border-radius:7px;padding:1px 10px;font-weight:700;margin-left:6px;border:1.5px solid;background:#fff}
+.h-alia{color:#0b6e6d;border-color:#0e8a88;background:#e4f4f3}.h-hamzah{color:#b2432c;border-color:#d0583f;background:#fdeee9}.h-zarqa{color:#3a3f9e;border-color:#4b51b8;background:#ebecfa}.h-talal{color:#6a3fb5;border-color:#7d52cc;background:#f2ecfc}.h-mafraq{color:#2f3a44;border-color:#46525e;background:#eceff2}.h-lec{color:#6d655c;border-color:#a99a88;border-style:dashed;background:#faf7f2}
+.wk .tip{font-size:14px;color:var(--ink2);margin-top:4px}
+.sched{overflow-x:auto}.sched table td,.sched table th{text-align:center;white-space:nowrap;padding:5px 5px;font-size:13px}.sched .hos{margin:0;padding:1px 7px}
+.sched td.me{outline:2px solid var(--plum);outline-offset:-2px}
+.dl a.ext::before{content:"⬇ "}
+.modal{position:fixed;inset:0;background:rgba(40,25,30,.35);z-index:60;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--card);border-radius:22px;box-shadow:var(--shadow2);width:min(560px,100%);max-height:92vh;overflow:auto;padding:20px 22px;animation:in .3s}
+.modal textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:#fffdf9;resize:vertical}
+.modal select,.modal input[type=file]{font:inherit;margin:6px 0}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.flist{font-size:13px;color:var(--mute)}
+.btn{border:0;background:var(--plum);color:#fff;border-radius:999px;padding:9px 22px;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);box-shadow:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:860px){.iconbtn .lbl{display:none}}
+@media (max-width:900px){.crumbs{display:none}}
+@media (min-width:521px) and (max-width:900px){.brand{white-space:nowrap}}
+@media (max-width:520px){.crumbs{display:none}.brand{font-size:16px}.bar{padding:10px 12px;gap:8px}.iconbtn{padding:5px 10px;font-size:13px}}
+/* layout */
+main{max-width:1060px;margin:0 auto;padding:28px 20px 90px}
+.view{display:none;animation:in .55s cubic-bezier(.2,.7,.2,1)}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;letter-spacing:.5px;color:var(--sage);font-weight:600}
+.title{font-size:34px;margin:4px 0 8px}
+.lead{color:var(--ink2);font-size:17.5px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow);margin:16px 0}
+.card h3{font-size:20px;margin-bottom:6px;color:var(--plum)}
+.grid{display:grid;gap:16px;margin:16px 0}
+.grid>.card{margin:0;display:flex;flex-direction:column}
+.grid>.card>div:last-child:has(a.ext){margin-top:auto;padding-top:6px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pill{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--paper2);color:var(--ink2);margin:2px 0 2px 4px;border:1px solid var(--line)}
+.p-obs{background:#f6e5ec;color:var(--plum);border-color:#ebcfdb}
+.p-gyn{background:#e5efe7;color:var(--sage);border-color:#cfe0d3}
+.p-must{background:var(--plum);color:#fff;border-color:var(--plum)}
+.p-core{background:#e9d6c0;color:#6d4b20;border-color:#dcc3a3}
+.p-add{background:#e5efe7;color:var(--sage);border-color:#cfe0d3}
+#r-ws,#r-tr,#obgbank{scroll-margin-top:76px}
+.wsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.wsdoc{border:1px solid #e2c6d6;border-radius:12px;padding:8px 10px;background:#fbf5f8}
+.wsdoc>b{display:block;color:var(--plum);font-size:14px;margin-bottom:4px}
+.wsdoc>b small{font-weight:400;color:var(--mute);font-size:12px}
+.wsdl{float:left;font:inherit;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--plum);background:var(--plum);color:#fff;cursor:pointer}
+.wsdl:disabled{opacity:.7;cursor:wait}
+.wsdoc a{display:inline-block;font-size:12.5px;padding:3px 9px;margin:2px 0 2px 4px;border-radius:999px;background:#fff;border:1px solid #e2c6d6;color:var(--plum)!important;text-decoration:none;direction:ltr}
+.p-ws{background:#f3e6ee;color:var(--plum);border-color:#e2c6d6}
+.lec .wsb{display:inline-block;font-size:11px;background:#f3e6ee;color:var(--plum);border:1px solid #e2c6d6;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:1px}
+a.wsgo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;padding:10px 14px;border-radius:12px;background:#f7eef3;border:1px solid #e2c6d6;color:var(--plum)!important;font-weight:700;text-decoration:none}
+a.wsgo small{font-weight:400;color:var(--mute)}
+.p-opt{background:#e8edf3;color:var(--sky);border-color:#d3dde8}
+ul.clean{list-style:none;padding:0;margin:8px 0}
+ul.clean li{position:relative;padding-right:22px;margin:7px 0}
+ul.clean li::before{content:"";position:absolute;right:4px;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.note{border-right:4px solid var(--gold);background:#fbf3e4;padding:12px 16px;border-radius:12px;margin:14px 0;color:#5a4526}
+.warn{border-right:4px solid var(--plum);background:#f7e9ef;padding:12px 16px;border-radius:12px;margin:14px 0;color:#5b2843}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--ink2);font-weight:600;background:var(--paper2)}
+/* next arrow */
+.next{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:34px;padding:18px 22px;border-radius:var(--r);
+  background:linear-gradient(110deg,var(--plum),var(--plum2));color:#fff;cursor:pointer;box-shadow:var(--shadow2);transition:.25s}
+.next:hover{transform:translateX(-4px)}
+.next small{opacity:.8;display:block;font-size:13px}
+.next b{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:20px;font-weight:600}
+.next .arr{font-size:28px;animation:nudge 1.8s infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--sage);color:#fff;font-size:14px;cursor:pointer;box-shadow:var(--shadow);transition:.2s;border:0;font-family:inherit}
+.go:hover{background:var(--plum)}
+.go::after{content:"←"}
+a.bankgo{display:flex;justify-content:center;align-items:center;margin:14px 0 2px;padding:14px 22px;border-radius:14px;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff!important;font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(123,63,97,.35);animation:bankpulse 2.2s ease-in-out infinite}
+a.bankgo:hover,a.bankgo:focus-visible{filter:brightness(1.08);transform:translateY(-1px)}
+@keyframes bankpulse{0%,100%{box-shadow:0 6px 18px rgba(123,63,97,.35),0 0 0 0 rgba(162,88,127,.45)}50%{box-shadow:0 6px 18px rgba(123,63,97,.35),0 0 0 10px rgba(162,88,127,0)}}
+@media (prefers-reduced-motion:reduce){a.bankgo{animation:none}}
+a.ext{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14px;margin:4px 0 4px 6px;transition:.2s;color:var(--ink)}
+a.ext:hover{border-color:var(--plum);color:var(--plum);box-shadow:var(--shadow)}
+a.ext::before{content:"↗";color:var(--mute);font-size:12px}
+/* HERO + TREE */
+.hero{text-align:center;padding:26px 0 8px}
+.hero h1{font-size:44px;color:var(--ink)}
+.hero h1 span{color:var(--plum)}
+.hero p{color:var(--ink2);max-width:640px;margin:10px auto 0;font-size:17.5px}
+.tree{position:relative;margin:34px auto 10px;max-width:900px}
+.tree svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trunk{position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);background:linear-gradient(var(--sage2),var(--plum2));border-radius:4px;opacity:.55}
+.node-row{position:relative;display:flex;margin:0 0 26px}
+.node-row.r{justify-content:flex-start}
+.node-row.l{justify-content:flex-end}
+.dot{position:absolute;left:50%;top:30px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:4px solid var(--plum2);box-shadow:0 0 0 6px rgba(162,88,127,.12)}
+.node{width:calc(50% - 46px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.28s cubic-bezier(.2,.7,.2,1);position:relative}
+.node:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--rose)}
+.node .num{position:absolute;top:-12px;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;background:var(--plum);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;box-shadow:var(--shadow)}
+.node-row.r .num{left:-12px}
+.node-row.l .num{right:-12px}
+.node h3{font-size:19px;color:var(--ink)}
+.node p{margin:4px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.7}
+.node .tag{font-size:12px;color:var(--sage);font-weight:600}
+.node.soon{opacity:.75;border-style:dashed}
+.leaf{display:inline-block;margin-top:6px}
+@media (max-width:760px){
+ .trunk{left:auto;right:18px}
+ .dot{left:auto;right:18px;margin-left:0;margin-right:-9px}
+ .node-row.l,.node-row.r{justify-content:flex-start}
+ .node{width:calc(100% - 52px);margin-right:52px}
+ .node-row .num{right:-12px!important;left:auto!important}
+ .hero h1{font-size:34px}.title{font-size:28px}
+ .tree svg.wires{display:none}
+}
+/* flow */
+.flow{display:flex;flex-direction:column;gap:0;margin:20px 0}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .bub{flex:0 0 46px;height:46px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:18px;box-shadow:var(--shadow)}
+.step .body{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.step .body h3{font-size:18px;color:var(--ink)}
+.down{width:46px;text-align:center;color:var(--plum2);font-size:22px;line-height:1;margin:4px 0}
+/* bars */
+.barrow{display:grid;grid-template-columns:230px 1fr 48px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.barrow .track{height:12px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.barrow .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--plum2),var(--plum));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.barrow.g .fill{background:linear-gradient(90deg,var(--sage2),var(--sage))}
+@media (max-width:600px){.barrow{grid-template-columns:1fr 40px}.barrow .track{grid-column:1/-1;order:3}}
+.marks{display:flex;height:54px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+.marks div{display:grid;place-items:center;color:#fff;font-size:13.5px;text-align:center;line-height:1.3;padding:0 4px}
+/* lecture index */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink2);transition:.2s}
+.chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;outline:none}
+.search:focus{border-color:var(--plum2);box-shadow:0 0 0 4px rgba(162,88,127,.12)}
+.docgroup{margin:22px 0 6px}
+.docgroup h3{font-size:18px;color:var(--ink2);display:flex;gap:10px;align-items:center}
+.docgroup h3 small{font-family:"IBM Plex Sans Arabic";font-size:13px;color:var(--mute);font-weight:400}
+.lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.lec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.lec::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--plum2)}
+.lec.gyn::before{background:var(--sage)}
+.lec:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.lec b{display:block;font-size:15.5px;direction:ltr;text-align:right}
+.lec .stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.lec .meta{font-size:12.5px;color:var(--mute)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(44,40,51,.35);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(520px,94vw);background:var(--card);z-index:50;box-shadow:var(--shadow2);transform:translateX(-105%);transition:.38s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:26px 26px 60px;border-right:1px solid var(--line)}
+.drawer.on{transform:none}
+.drawer .x{float:left}
+.drawer h2{font-size:24px;direction:ltr;text-align:right;margin:14px 0 4px;color:var(--plum)}
+.drawer h4{margin:18px 0 6px;font-size:15px;color:var(--sage)}
+/* resources */
+.tier{border-radius:22px;padding:20px 22px;margin:18px 0;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.tier>.hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tier>.hd h3{font-size:21px}
+.tier.t1{border-top:5px solid var(--plum)}
+.tier.t2{border-top:5px solid var(--gold)}
+.tier.t3{border-top:5px solid var(--sage)}
+.tier.t4{border-top:5px solid var(--sky)}
+.res{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;margin:10px 0}
+.res h4{margin:0 0 4px;font-size:16.5px}
+.res .rel{font-size:14px;color:var(--ink2);background:var(--paper);border-radius:10px;padding:8px 12px;margin-top:8px}
+.res .rel::before{content:"🔗 العلاقة: ";color:var(--plum);font-weight:600}
+.res .rel.nolab::before{content:none}
+.by{font-size:12.5px;color:var(--mute)}
+/* soon */
+.soonbox{text-align:center;padding:50px 20px;border:2px dashed var(--rose);border-radius:26px;background:repeating-linear-gradient(45deg,var(--card),var(--card) 14px,#fbf4ec 14px,#fbf4ec 28px)}
+.soonbox .big{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:40px;color:var(--plum)}
+footer{text-align:center;color:var(--mute);font-size:13.5px;padding:30px 10px 50px}
+.toTop{position:fixed;bottom:22px;right:22px;z-index:25}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;box-shadow:var(--shadow)}
+details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details[open] summary{color:var(--plum);margin-bottom:6px}
+.ans{color:var(--sage);font-weight:600}
+[dir=ltr] ul.clean li{padding-right:0;padding-left:22px}
+[dir=ltr] ul.clean li::before{right:auto;left:4px}
+/* ---------- planner ---------- */
+#v-myplan.on{max-width:none}
+main:has(#v-myplan.on){max-width:1680px}
+@media (min-width:761px){.pboard{align-items:start;max-height:calc(100vh - 110px);overflow:auto;scroll-margin-top:84px}.pcol .pch3{position:sticky;top:-10px;z-index:2;background:var(--paper);margin:-10px -10px 0;padding:10px 10px 4px;border-radius:18px 18px 0 0}}
+.ptools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ptools .btn{font-size:14px;padding:8px 16px}
+.pinfo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--ink2);margin:6px 0 10px}
+.pinfo select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--card)}
+.pmap{display:flex;align-items:flex-start;justify-content:space-between;position:relative;margin:18px 0 8px;padding:0 8px}
+.pmap::before{content:"";position:absolute;top:22px;right:28px;left:28px;height:3px;background:repeating-linear-gradient(90deg,var(--sage2) 0 8px,transparent 8px 14px);opacity:.7}
+.pnode{position:relative;z-index:1;text-align:center;cursor:pointer;width:72px;font-size:12px;color:var(--ink2)}
+.pnode .ring{width:46px;height:46px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:18px;color:var(--ink);background:conic-gradient(var(--sage) calc(var(--p)*1%),#e9e1d4 0);box-shadow:var(--shadow);position:relative}
+.pnode .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.pnode .ring span{position:relative;z-index:1}
+.pnode.now .ring{outline:3px solid var(--plum);outline-offset:2px}
+.pnode.past{opacity:.55}
+.pnode small{display:block;color:var(--mute);white-space:nowrap}
+.phints{margin:8px 0}
+.phint{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fbf3e4;border-right:4px solid var(--gold);border-radius:12px;padding:8px 14px;margin:6px 0;font-size:14.5px;color:#5a4526}
+.phint.good{background:#eef4ef;border-color:var(--sage);color:#2f4a37}
+.phint button{font-size:13px;padding:4px 12px;margin:0}
+.pboard{display:grid;grid-template-columns:repeat(8,minmax(250px,1fr));gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x proximity}
+.pcol{background:rgba(255,250,243,.6);border:1px dashed var(--line);border-radius:18px;padding:10px;min-height:220px;scroll-snap-align:start;transition:.15s}
+.pcol.drop{background:#f3e7ee;border-color:var(--plum2)}
+.pcol.past{opacity:.72}
+.pcol.now{border:2px solid var(--plum);border-style:solid}
+.pch3{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pch3 b{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:17px}
+.pcol .meta{font-size:12.5px;color:var(--mute);margin:2px 0 8px;line-height:1.6}
+.pcol .meta .hos{font-size:11.5px;padding:0 8px}
+.pcount{font-size:12px;color:var(--mute)}
+.pc{background:var(--card);border:1px solid var(--line);border-right:5px solid var(--sage2);border-radius:14px;padding:9px 11px;margin:8px 0;box-shadow:var(--shadow);cursor:grab;font-size:14px}
+.pc{border-right-color:#d9cdbb!important}.pc.task,.pc.cust{border-right-style:double!important}
+.pc.done{opacity:.6}
+.pc.drag{opacity:.4}
+.pc .h{display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.pc .h b{font-size:14px;line-height:1.4}
+.pc .h .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px;padding:0 2px}
+.pc .sub{font-size:12px;color:var(--mute);margin:2px 0 4px}
+.st{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13.5px}
+.st input{accent-color:var(--sage);width:16px;height:16px;margin:0}
+.st .tg{width:8px;height:8px;border-radius:50%;flex:none}
+.tg.must{background:var(--plum)}.tg.core{background:#c79a5f}.tg.add{background:var(--sage2)}.tg.opt{background:var(--sky)}
+.st a{color:var(--sky);text-decoration:none;font-size:15px;padding:0 4px}
+.st .rm{border:0;background:none;color:#c9bfb3;cursor:pointer;margin-right:auto;font-size:13px;padding:0}
+.st.ok span.lb{text-decoration:line-through;color:var(--mute)}
+.pc .foot{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.pc .foot select,.pc .foot button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:2px 6px;color:var(--ink2);cursor:pointer}
+.pc .note{font-size:12.5px;color:var(--ink2);background:#fbf6ee;border-radius:8px;padding:3px 8px;margin-top:4px;min-height:1.2em;outline:none}
+.pc .note:empty::before{content:attr(data-ph);color:#bdb3a6}
+.addst{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.addst button{font:inherit;font-size:12px;border:1px dashed var(--line);background:none;border-radius:8px;padding:1px 7px;cursor:pointer;color:var(--ink2)}
+.pempty{font-size:13px;color:var(--mute);text-align:center;padding:24px 6px}
+.pal{position:fixed;top:0;bottom:0;left:0;width:min(400px,94vw);background:var(--card);box-shadow:var(--shadow2);z-index:50;transform:translateX(-105%);transition:.35s cubic-bezier(.2,.7,.2,1);overflow:auto;padding:18px}
+.pal.on{transform:none}
+.drawer:not(.on),.pal:not(.on){visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s}
+.drawer.on,.pal.on{visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.pal h3{margin:4px 0 6px}
+.pal .pi{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin:5px 0;font-size:13.5px;background:#fffdf9}
+.pal .pi.used{opacity:.45}
+.pal .pi button{flex:none}
+.pal .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pal .tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.gq{margin:14px 0}
+.gq h4{margin:0 0 8px}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gopt{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:#fffdf9;font-size:13.5px;color:var(--ink2);text-align:right;font-family:inherit}
+.gopt b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.gopt.on{border-color:var(--plum);background:#f7ebf1;box-shadow:var(--shadow)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;z-index:70;transition:.3s;display:flex;gap:12px;align-items:center;font-size:14px;max-width:92vw}
+.toast{opacity:0;visibility:hidden;pointer-events:none}
+.toast.on{transform:translateX(-50%);opacity:1;visibility:visible;pointer-events:auto}
+.toast button{background:none;border:1px solid #fff6;color:#fff;border-radius:99px;padding:2px 12px;font:inherit;cursor:pointer}
+.ptitle{display:none}
+.pintro{display:none}
+@media (max-width:760px){.pboard{grid-template-columns:1fr;overflow:visible}.pmap{overflow-x:auto;gap:4px}.pnode{width:58px}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff!important}
+  .bar,footer,.pleg,#psave,.ptools,.pinfo,.phints,.pal,.modal,.toast,.scrim,.drawer,.npanel,.view:not(#v-myplan),#v-myplan>.kicker,#v-myplan>.title,#v-myplan>.lead,.next,.pc .foot,.addst,.wsswap,.st a,[data-padd],.pcol.empty,.st .rm,.pc .h .x,.pempty{display:none!important}
+  main{max-width:none;padding:0}
+  .pintro{display:block;break-after:page;page-break-after:always;font-size:12.5px;line-height:1.75;color:var(--ink)}
+  .pintro h1{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;color:var(--plum);font-size:28px;margin:0}
+  .pintro .sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+  .pintro .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:8px}
+  .pintro .box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+  .pintro .box h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--plum);margin:0 0 4px}
+  .pintro ul{margin:0;padding-inline-start:18px} .pintro li{margin:1px 0}
+  .pintro .lg{display:flex;align-items:flex-start;gap:8px;margin:4px 0}
+  .pintro .lg .tg{width:11px;height:11px;border-radius:50%;flex:none;margin-top:6px}
+  .pintro .lg .hos{flex:none;margin:0;font-size:11.5px}
+  .pintro table{border-collapse:collapse;width:100%;font-size:11.5px;margin-top:4px}
+  .pintro td,.pintro th{border:1px solid var(--line);padding:3px 5px;text-align:center}
+  .pintro th{background:var(--paper2);font-weight:600}
+  .ptitle{display:block;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:20px;color:var(--plum);margin-bottom:6px}
+  .ptitle small{display:block;font-family:inherit;font-size:12px;color:var(--mute)}
+  .pboard{display:block;overflow:visible;max-height:none!important}
+  .pch3{position:static!important;margin:0!important;padding:0!important;background:none!important}
+  .pcol{display:block;break-inside:auto;min-height:0;opacity:1!important;background:#fff;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line)!important;border-radius:12px}
+  .pcol.now{border:1px solid var(--line)!important}
+  .pcol,.pfirst,.prow{break-inside:avoid;page-break-inside:avoid}
+  .pcont{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--plum);border-bottom:1px dashed var(--line);padding:2px 0 4px;margin:4px 0 6px}
+  .pphead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px}
+  .pphead .pch3{gap:10px} .pphead .pch3 b{font-size:16px}
+  .pphead .meta{margin:0!important;font-size:11px}
+  .prow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px;align-items:start}
+  body.plist .prow{grid-template-columns:repeat(2,1fr)}
+  .pc{box-shadow:none;break-inside:avoid;padding:5px 8px;margin:0;font-size:11.5px}
+  .st{font-size:11px;padding:1px 0}
+  .pc .note:empty{display:none}
+  .pmap::before{display:none}
+  body.plist .pmap{display:none}
+  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (hover:hover){.chip:hover,.gp button:not(.on):hover,.btn.ghost:hover,.gopt:hover{border-color:var(--plum);color:var(--plum)}}
+@media (hover:none){.lec:hover,.node:hover,.next:hover,.go:hover,.iconbtn:hover,a.ext:hover{transform:none!important}}
+@media (max-width:520px){.card table{display:block;overflow-x:auto;max-width:100%}}
+td.ltr{display:table-cell}
+.wk .hos+.by{display:block;margin-top:4px}
+@media (pointer:coarse){.st .rm{min-width:30px;min-height:30px;color:#b3a79a}.pc .h .x{min-width:34px;min-height:34px}.st input{width:20px;height:20px}}
+.drawer>.x{position:sticky;top:0;z-index:3}
+.toast{width:max-content;max-width:92vw}
+#palw,#fbk{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+@media (max-width:760px){.pmap{padding-top:6px}}
+.npanel{margin-top:8px}
+@media (max-width:360px){.card{padding:16px 14px}.grid{grid-template-columns:1fr!important}.grid>*{min-width:0;overflow-wrap:anywhere}.bar{gap:4px;padding:8px 8px}.bar .iconbtn{padding:4px 7px;font-size:12px}.brand{font-size:14px;gap:6px}.brand .seed{width:26px;height:26px}}
+.pc .wsswap{display:block;width:100%;margin:6px 0 2px;padding:6px 10px;border-radius:10px;border:1px dashed #d9b7ca;background:#f7eef3;color:var(--plum);font:inherit;font-size:12.5px;cursor:pointer;text-align:right}
+.gopts.wkos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gopt.wko{text-align:center;padding:8px 4px;font-size:12px}.gopt.wko b{font-size:14px}
+.iab{background:#fff4e2;border-bottom:1px solid #e9cf9f;padding:10px 16px;font-size:14px;line-height:1.7;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.iab[hidden],.iab [hidden]{display:none!important}.iabb{display:flex;gap:6px;align-items:center}.iabb .go{margin:0;padding:4px 14px}
+.iabx{border:0;background:none;font-size:16px;cursor:pointer;color:var(--mute);min-width:32px;min-height:32px}
+@media print{.iab{display:none!important}}
+@media (max-width:440px){.bar{gap:5px;padding:10px 10px}.bar .iconbtn{padding:5px 7px}.brand{font-size:15.5px;gap:7px;line-height:1.35}.brand .seed{width:28px;height:28px}}@media (max-width:340px){.bar{gap:4px;padding:8px}.bar .iconbtn{padding:4px 6px}.brand{font-size:14px}}
+@media screen{:root[data-theme="dark"]{--paper:#17131a;--paper2:#1e1822;--card:#231c28;--ink:#ece5ee;--ink2:#cdc3d2;--mute:#a59cab;
+--plum:#e3a6c9;--plum2:#c27ea6;--sage:#93c4a1;--sage2:#6f9c7b;--rose:#b9837a;--gold:#d9b16f;--sky:#97badb;--line:#3b3142;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6);--shadow2:0 2px 4px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,0,.7);color-scheme:dark}
+:root[data-theme="dark"] body{background-image:radial-gradient(circle at 15% 10%,rgba(227,166,201,.06),transparent 40%),radial-gradient(circle at 85% 80%,rgba(147,196,161,.05),transparent 45%)}
+:root[data-theme="dark"] .bar{background:rgba(23,19,26,.85)}
+:root[data-theme="dark"] .btn:not(.ghost),:root[data-theme="dark"] .p-must,:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .gp button.on,:root[data-theme="dark"] .bdg,:root[data-theme="dark"] .node .num,:root[data-theme="dark"] .step .bub,:root[data-theme="dark"] .pal .tabs button.on,:root[data-theme="dark"] .wsdl,:root[data-theme="dark"] .go{color:#1a1320}
+:root[data-theme="dark"] .next,:root[data-theme="dark"] a.bankgo{background:linear-gradient(110deg,#7b3f61,#9a5079)}
+:root[data-theme="dark"] .hos{background:var(--card)}
+:root[data-theme="dark"] .h-alia{color:#7fd6d4;border-color:#3f9c9a;background:#12302f}
+:root[data-theme="dark"] .h-hamzah{color:#f2a48f;border-color:#c0644d;background:#3a1d16}
+:root[data-theme="dark"] .h-zarqa{color:#a9adf2;border-color:#6a70cc;background:#1f2145}
+:root[data-theme="dark"] .h-talal{color:#c9a9f5;border-color:#8a63d0;background:#2a1d44}
+:root[data-theme="dark"] .h-mafraq{color:#c4ced8;border-color:#6d7a87;background:#232a31}
+:root[data-theme="dark"] .h-lec{color:#cbbfb1;border-color:#8a7b69;background:#262019}
+:root[data-theme="dark"] .modal{background:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .modal textarea,:root[data-theme="dark"] .search,:root[data-theme="dark"] #palw,:root[data-theme="dark"] #fbk{background:var(--paper2);color:var(--ink)}
+:root[data-theme="dark"] .p-obs,:root[data-theme="dark"] .p-ws{background:#3a2231;border-color:#5a3549}
+:root[data-theme="dark"] .p-gyn,:root[data-theme="dark"] .p-add{background:#1d3024;border-color:#2f4a37}
+:root[data-theme="dark"] .p-core{background:#3a2c18;color:#e6c48e;border-color:#5a4426}
+:root[data-theme="dark"] .p-opt{background:#1c2836;border-color:#2e4155}
+:root[data-theme="dark"] .wsdoc{background:#2a1f29;border-color:#4d3445}
+:root[data-theme="dark"] .wsdoc a,:root[data-theme="dark"] .lec .wsb{background:#33242f;border-color:#4d3445}
+:root[data-theme="dark"] a.wsgo,:root[data-theme="dark"] .pc .wsswap{background:#33242f;border-color:#4d3445}
+:root[data-theme="dark"] .note,:root[data-theme="dark"] .phint{background:#2e2616;color:#ecd9b4}
+:root[data-theme="dark"] .warn{background:#331d29;color:#f2cfe0}
+:root[data-theme="dark"] .phint.good{background:#1b2b20;color:#c6e5cf}
+:root[data-theme="dark"] a.ext,:root[data-theme="dark"] .res,:root[data-theme="dark"] .pintro .box{background:var(--card)}
+:root[data-theme="dark"] .soonbox{background:repeating-linear-gradient(45deg,var(--card),var(--card) 14px,#2a2230 14px,#2a2230 28px)}
+:root[data-theme="dark"] .pcol{background:rgba(35,28,40,.6)}
+:root[data-theme="dark"] .pcol.drop{background:#33242f}
+:root[data-theme="dark"] .pc{border-right-color:#4a3f52!important}
+:root[data-theme="dark"] .pc .note{background:#2a2230;color:var(--ink2)}
+:root[data-theme="dark"] .pc .note:empty::before{color:#7d7384}
+:root[data-theme="dark"] .pal .pi,:root[data-theme="dark"] .gopt{background:var(--paper2)}
+:root[data-theme="dark"] .gopt.on{background:#3a2231}
+:root[data-theme="dark"] .toast{background:#3a3040;color:#fff}
+:root[data-theme="dark"] .iab{background:#33280f;border-color:#5a4720;color:#f1dfb5}
+:root[data-theme="dark"] .st .rm{color:#7d7384}
+:root[data-theme="dark"] img{filter:none}
+:root[data-theme="dark"] .marks div{color:#1a1320}
+:root[data-theme="dark"] [style*="#c62828"]{color:#f07c7c!important}
+}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#17131a;--paper2:#1e1822;--card:#231c28;--ink:#ece5ee;--ink2:#cdc3d2;--mute:#a59cab;
+--plum:#e3a6c9;--plum2:#c27ea6;--sage:#93c4a1;--sage2:#6f9c7b;--rose:#b9837a;--gold:#d9b16f;--sky:#97badb;--line:#3b3142;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6);--shadow2:0 2px 4px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,0,.7);color-scheme:dark}
+:root:not([data-theme="light"]) body{background-image:radial-gradient(circle at 15% 10%,rgba(227,166,201,.06),transparent 40%),radial-gradient(circle at 85% 80%,rgba(147,196,161,.05),transparent 45%)}
+:root:not([data-theme="light"]) .bar{background:rgba(23,19,26,.85)}
+:root:not([data-theme="light"]) .btn:not(.ghost),:root:not([data-theme="light"]) .p-must,:root:not([data-theme="light"]) .chip.on,:root:not([data-theme="light"]) .gp button.on,:root:not([data-theme="light"]) .bdg,:root:not([data-theme="light"]) .node .num,:root:not([data-theme="light"]) .step .bub,:root:not([data-theme="light"]) .pal .tabs button.on,:root:not([data-theme="light"]) .wsdl,:root:not([data-theme="light"]) .go{color:#1a1320}
+:root:not([data-theme="light"]) .next,:root:not([data-theme="light"]) a.bankgo{background:linear-gradient(110deg,#7b3f61,#9a5079)}
+:root:not([data-theme="light"]) .hos{background:var(--card)}
+:root:not([data-theme="light"]) .h-alia{color:#7fd6d4;border-color:#3f9c9a;background:#12302f}
+:root:not([data-theme="light"]) .h-hamzah{color:#f2a48f;border-color:#c0644d;background:#3a1d16}
+:root:not([data-theme="light"]) .h-zarqa{color:#a9adf2;border-color:#6a70cc;background:#1f2145}
+:root:not([data-theme="light"]) .h-talal{color:#c9a9f5;border-color:#8a63d0;background:#2a1d44}
+:root:not([data-theme="light"]) .h-mafraq{color:#c4ced8;border-color:#6d7a87;background:#232a31}
+:root:not([data-theme="light"]) .h-lec{color:#cbbfb1;border-color:#8a7b69;background:#262019}
+:root:not([data-theme="light"]) .modal{background:rgba(0,0,0,.6)}
+:root:not([data-theme="light"]) .modal textarea,:root:not([data-theme="light"]) .search,:root:not([data-theme="light"]) #palw,:root:not([data-theme="light"]) #fbk{background:var(--paper2);color:var(--ink)}
+:root:not([data-theme="light"]) .p-obs,:root:not([data-theme="light"]) .p-ws{background:#3a2231;border-color:#5a3549}
+:root:not([data-theme="light"]) .p-gyn,:root:not([data-theme="light"]) .p-add{background:#1d3024;border-color:#2f4a37}
+:root:not([data-theme="light"]) .p-core{background:#3a2c18;color:#e6c48e;border-color:#5a4426}
+:root:not([data-theme="light"]) .p-opt{background:#1c2836;border-color:#2e4155}
+:root:not([data-theme="light"]) .wsdoc{background:#2a1f29;border-color:#4d3445}
+:root:not([data-theme="light"]) .wsdoc a,:root:not([data-theme="light"]) .lec .wsb{background:#33242f;border-color:#4d3445}
+:root:not([data-theme="light"]) a.wsgo,:root:not([data-theme="light"]) .pc .wsswap{background:#33242f;border-color:#4d3445}
+:root:not([data-theme="light"]) .note,:root:not([data-theme="light"]) .phint{background:#2e2616;color:#ecd9b4}
+:root:not([data-theme="light"]) .warn{background:#331d29;color:#f2cfe0}
+:root:not([data-theme="light"]) .phint.good{background:#1b2b20;color:#c6e5cf}
+:root:not([data-theme="light"]) a.ext,:root:not([data-theme="light"]) .res,:root:not([data-theme="light"]) .pintro .box{background:var(--card)}
+:root:not([data-theme="light"]) .soonbox{background:repeating-linear-gradient(45deg,var(--card),var(--card) 14px,#2a2230 14px,#2a2230 28px)}
+:root:not([data-theme="light"]) .pcol{background:rgba(35,28,40,.6)}
+:root:not([data-theme="light"]) .pcol.drop{background:#33242f}
+:root:not([data-theme="light"]) .pc{border-right-color:#4a3f52!important}
+:root:not([data-theme="light"]) .pc .note{background:#2a2230;color:var(--ink2)}
+:root:not([data-theme="light"]) .pc .note:empty::before{color:#7d7384}
+:root:not([data-theme="light"]) .pal .pi,:root:not([data-theme="light"]) .gopt{background:var(--paper2)}
+:root:not([data-theme="light"]) .gopt.on{background:#3a2231}
+:root:not([data-theme="light"]) .toast{background:#3a3040;color:#fff}
+:root:not([data-theme="light"]) .iab{background:#33280f;border-color:#5a4720;color:#f1dfb5}
+:root:not([data-theme="light"]) .st .rm{color:#7d7384}
+:root:not([data-theme="light"]) img{filter:none}
+:root:not([data-theme="light"]) .marks div{color:#1a1320}
+:root:not([data-theme="light"]) [style*="#c62828"]{color:#f07c7c!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand" onclick="go('home')"><span class="seed"></span>دليل النسائية والتوليد</div>
+  <span class="crumbs" id="crumb"></span>
+  <span class="sp"></span>
+  <button class="iconbtn" id="bell" title="الإشعارات" style="position:relative">🔔<span class="lbl"> الإشعارات</span><span id="bdg" class="bdg" hidden></span></button>
+  <button class="iconbtn" data-fb title="صندوق مجهول: شكوى، نقد، إضافة، تعليق">✉️<span class="lbl"> صندوق الملاحظات</span></button>
+  <button class="iconbtn" onclick="go('groups')" title="جدول مجموعتي">🗓️<span class="lbl"> مجموعتي</span></button>
+  <button class="iconbtn" id="snd" title="الصوت">🔈</button><button class="iconbtn" id="thm" title="المظهر"><span class="ti">🖥️</span></button>
+  <button class="iconbtn" onclick="go('home')" title="الشجرة">🌳<span class="lbl"> الشجرة</span></button>
+</div>
+
+<div class="iab" id="iab" hidden><div><b>📱 فاتح الموقع من جوا <span id="iabapp">تطبيق</span>؟</b> هون خطتك ممكن ما تنحفظ وتضيع. افتحه بالمتصفح: <span id="iabhow"></span></div><div class="iabb"><button class="go" id="iabopen" hidden>افتح بكروم</button><button class="go" id="iabcopy">انسخ الرابط</button><button class="iabx" id="iabx" title="سكّر">✕</button></div></div>
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="kicker">دفعة حياة · سنة خامسة · Obstetrics & Gynecology 1</div>
+    <h1>من وين أبدأ <span>بالنسائية؟</span></h1>
+    <p>الشجرة هاي هي الميجر كامل، مرتّب بالتسلسل اللي بتحتاجه. ابدأ من الجذر ونزّل فرع فرع. كل فرع بيوديك لصفحته، وبآخر كل صفحة سهم للفرع اللي بعده.</p>
+  </div>
+  <div class="nbox"><div class="hd"><b>📣 آخر الإشعارات</b><button class="chip" data-go="notifs">عرض الكل</button></div><div id="nhome"></div></div>
+  <div class="tree" id="tree">
+    <div class="trunk"></div>
+    <svg class="wires" id="wires"></svg>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="view" id="v-start">
+  <div class="kicker">الفرع ١</div>
+  <h2 class="title">الخلاصة بدقيقة</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><b>الأحد ١٥/١١/٢٠٢٦، الساعة ٨:٣٠:</b> أول محاضرة (Introduction) أونلاين على Microsoft Teams مع د. معاذ بني هاني. <b>الأسبوع الأول</b> كله محاضرات أونلاين.</li>
+      <li><b>الدوام بالمستشفيات بيبدأ الأحد ٢٢/١١/٢٠٢٦</b>، حسب جدول توزيع المجموعات، وممنوع التبديل بين المستشفيات. الدوام من الأحد للأربعاء، والخميس محاضرات أونلاين على Teams. الروتيشن كله ٨ أسابيع.
+        <div><button class="go" data-go="groups">جدول مجموعتك: المستشفى كل أسبوع + المحاضرات</button></div></li>
+      <li><b>الحضور:</b> الـ CR بيبعت الحضور الساعة ٨:٣٠ على جروب الواتس مع الدكاترة، وبيتسجّل على تطبيق <b>Medlet</b> مع الدكتور المسؤول خلال ربع ساعة من بداية الدوام. <b>كل تأخير = خصم نص علامة، وكل غياب = خصم علامة.</b></li>
+      <li><b>Teams هو وسيلة التواصل الرسمية مع الدكاترة.</b> رسائل الواتس والسوشال ميديا ما بتنشاف.</li>
+      <li><b>المصدر الأساسي هو السلايدات.</b> الامتحان دقيق وبده بصم، خصوصاً الأرقام والنسب.</li>
+      <li><b>العلامة:</b> فاينل ٤٥ · ميني أوسكي ٣٠ · أورال ٥ · حضور ١٠ · تقييم ولوج بوك ١٠.</li>
+      <li><b>امتحانين مختلفين:</b> <b>Mini-OSCE (٣٠)</b> آخر الروتيشن: محوسب، ~٦ كيسات طويلة، كل كيس ٥–٦ أسئلة بدون رجوع، ومعه الأورال (٥). <b>Final (٤٥)</b>: MCQ دقيق بالأرقام. الاثنين من كل المحاضرات.</li>
+      <li><b>دكتور فراس ودكتورة فداء</b> بيحكوا أشياء مش موجودة بالسلايدات، فلازم تسمعوا التسجيل أو تقروا التفريغ.</li>
+      <li><b>دكتور رامي:</b> الدفعات السابقة درسوا مواضيعه من كتاب Hacker &amp; Moore. محاضرة التوينز مهمة بالميني.</li>
+      <li><b>حل أسئلة إجباري، مش اختياري:</b> Q&#8209;files الدكاترة + <a href="#soon">بنك الأسئلة</a> (كل سنوات اللجنة: ٥٤٢ فاينل + ٨١ ميني، مشروحة ومقسمة على المحاضرات).</li>
+      <li><b>قناة محمد نبيل (<bdi>Year 5 M.N.</bdi>)</b> فيها لكل محاضرة تسجيل وسلايدات وشيتات وكويز، وكلها مربوطة بفهرس المحاضرات هون.</li>
+      <li><b>نص الفاينل تقريباً</b> من موضوعين: Maternal medicine و Labour &amp; emergencies.</li>
+      <li><b>الهيستوري بالنسائية مختلف</b> عن الباطني. تعلّمه من أول يوم، وكل طالب بيكتبه لحاله على ورق.</li>
+      <li><b>اللوج بوك:</b> ٥ كيسات Obs و٥ Gyne على الأقل، كل كيس موقّع بنفس اليوم. <a href="files/logbook.pdf" download>نزّل اللوج بوك</a>.</li>
+    </ul>
+  </div>
+  <div class="next" data-go="groups"><div><small>الفرع الجاي</small><b>جدول مجموعتي</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ ROTATION ============ -->
+<section class="view" id="v-rotation">
+  <div class="kicker">الفرع ٣</div>
+  <h2 class="title">الدوام والمستشفيات</h2>
+  <p class="lead">٧ أسابيع مستشفيات بعد أسبوع المحاضرات، على ٥ مستشفيات حسب جدول القسم. <a href="#groups">جدول مجموعتك هون</a>.</p>
+
+  <div class="card">
+    <h3>يومك العادي</h3>
+    <div class="flow">
+      <div class="step"><div class="bub">٨:٣٠</div><div class="body"><h3>الحضور + مورننج ريبورت</h3>الـ CR بيبعت الحضور على جروب الواتس مع الدكاترة <b>٨:٣٠ بالضبط</b>، حتى لو مستشفاكم ببلش متأخر. بمستشفى الأمير حمزة ومستشفى الزرقاء الحكومي في مورننج ريبورت بيقدّمه طلاب سادسة، وممكن تنسألوا فيه.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">١</div><div class="body"><h3>هيستوري وفيزيكال</h3>معكم تقريباً ساعة. كل ٢–٣ طلاب على مريضة، بس <b>كل طالب بيكتب لحاله على ورق</b> (مش آيباد). أغلب الدكاترة بيستلموه.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٢</div><div class="body"><h3>تقديم ونقاش</h3>بتقدّموا الحالة للدكتور، وبتتناقشوا بموضوع أو أكثر. ولا تستنوا الدكتور ليشوف مريضتكم.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">١:٣٠</div><div class="body"><h3>نهاية الدوام</h3>الـ CR بيبعت للدكتور رسالة فيها اليوم والتاريخ، رقم الجروب، المستشفى، اسم الدكتور، والمواضيع اللي انشرحت. الطالب ما عليه إشي هون.</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>مستشفى الأمير حمزة</h3>مورننج ريبورت ٨:٣٠، بعدها هيستوري وفيزيكال وتقديم ونقاش. <b>حالاته كلها تقريباً Gyne</b> (أغلبها TAH)، فادرس الـ Gyne قبل ما تروح. أغلب دكاترته دكاترة الكلية، فالتزم أكثر باللابكوت والبادج والهيستوري الكامل.</div>
+    <div class="card"><h3>مستشفى الزرقاء الحكومي</h3>نفس نظام مستشفى الأمير حمزة تقريباً: مورننج ريبورت وأسئلة، وبعدها هيستوري وفيزيكال. فيه دكتور معاذ ودكتور مراد، وحالاته Obs أكثر.</div>
+    <div class="card"><h3>مستشفى الملكة علياء</h3>أكثر مستشفى بتداوم فيه (٣–٤ أسابيع). <b>بشفتين:</b> صباحي من ٨:٣٠ لـ ١١:٣٠، أو مسائي من ١١:٣٠ لـ ٢:٣٠، وبتتبدل نص الأسبوع. أغلب الأيام هيستوري ونقاش مع دكتور بقاعة، وممكن عمليات.</div>
+    <div class="card"><h3>مستشفى المفرق</h3>الدوام ببلش ٩:٠٠. الدكاترة ممتازين، بس المسافة طويلة.</div>
+    <div class="card"><h3>مستشفى الملك طلال</h3>الدوام ببلش ٩:٠٠.</div>
+  </div>
+
+  <div class="card">
+    <h3>الهيستوري بالنسائية: مختلف عن كل الميجرات</h3>
+    <div class="flow">
+      <div class="step"><div class="bub">١</div><div class="body"><h3>Patient profile</h3>الاسم، العمر، متزوجة أو لا ومن متى، <span class="ltr">Gravida / Para</span>، <span class="ltr">Blood group</span>، <span class="ltr">LMP</span>، والـ <span class="ltr">EDD</span> إذا حامل. إذا menopausal: من متى.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٢</div><div class="body"><h3>Chief complaint</h3>دخلت يوم كذا بسبب الشكوى، والتشخيص الحالي، وليش دخلت (عملية؟ تاخد دم؟).</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٣</div><div class="body"><h3>HPI + Risk stratification</h3>انسَ التشخيص اللي حكيته. اسأل عن الشكوى كأنك ما بتعرفه، وحط DDx، واسأل عن الـ risk factors والأعراض والمضاعفات لكل وحدة.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٤</div><div class="body"><h3>Past Gyne ↔ Past Obs</h3>إذا الكيس Gyne ابدأ بالـ past gyne ثم الـ obs، والعكس صحيح.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٥</div><div class="body"><h3>الباقي زي العادة</h3>Past medical · Past surgical · Drugs · Family · Social.</div></div>
+    </div>
+    <button class="go" data-go="resources" data-anchor="r-clin">ملفات الهيستوري والفحص الجاهزة</button>
+  </div>
+  <div class="next" data-go="course"><div><small>الفرع الجاي</small><b>المادة والامتحان</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ COURSE / EXAM ============ -->
+<section class="view" id="v-course">
+  <div class="kicker">الفرع ٤</div>
+  <h2 class="title">المادة والامتحان</h2>
+  <p class="lead"><span class="ltr">Obstetrics &amp; Gynecology 1 · 111505501 · 9 credit hours</span><br>٤٥ محاضرة عند ٨ دكاترة، مقسّمة نسائية وتوليد.</p>
+
+  <div class="card">
+    <h3>توزيع العلامة</h3>
+    <div class="marks">
+      <div style="flex:45;background:var(--plum)">فاينل<br>٤٥</div>
+      <div style="flex:30;background:var(--plum2)">ميني أوسكي<br>٣٠</div>
+      <div style="flex:10;background:var(--sage)">حضور<br>١٠</div>
+      <div style="flex:10;background:var(--sage2)">تقييم ولوج<br>١٠</div>
+      <div style="flex:5;background:var(--gold)">أورال<br>٥</div>
+    </div>
+    <p class="by">الحضور والتقييم واللوج بوك: الأغلبية بتاخد حوالي ١٧ من ٢٠ حتى بدون غياب.</p>
+  </div>
+
+  <div class="card"><h3>Mini-OSCE ولا Final؟ امتحانين مختلفين</h3>
+    <table class="cmp">
+      <tr><th></th><th>Mini-OSCE · ٣٠</th><th>Final · ٤٥</th></tr>
+      <tr><td>متى</td><td>آخر الروتيشن (مع الأورال)</td><td>الامتحان النهائي للمادة</td></tr>
+      <tr><td>الشكل</td><td>محوسب بالمختبر. ~٦ كيسات طويلة (صورة أو سيناريو)، كل كيس ٥–٦ أسئلة ورا بعض. بعد Next ما في رجعة.</td><td>MCQ منفصلة</td></tr>
+      <tr><td>بيقيس</td><td>Approach و management على كيس</td><td>تفاصيل السلايدات، خصوصاً الأرقام والنسب</td></tr>
+      <tr><td>المادة</td><td colspan="2">كل المحاضرات بالاثنين</td></tr>
+      <tr><td>تحضيره</td><td>أوراق Mini OSCE ببنك الأسئلة (٨١ + مجرّبات حياة) + جداول المقارنة + خوارزميات الـ Remake</td><td>أوراق Final ببنك الأسئلة (٥٤٢) + ملفات PDF + ملفات الأرقام</td></tr>
+    </table>
+    <p><b>الأورال · ٥:</b> ٥ دقائق، موضوع واحد من السلايدات، بنفس يوم الـ Mini-OSCE.</p>
+  </div>
+
+  <div class="card">
+    <h3>وين بيتركّز الفاينل؟ <span class="by">توزيع ٥٤٢ سؤال سنوات فاينل على المواضيع</span></h3>
+    <div id="qbars"></div>
+    <div class="note"><b>الخلاصة:</b> Labour & emergencies (١٠٤) + Maternal medicine (١٠٣) = <b>أكثر من ثلث الفاينل</b>. هدول بيستاهلوا أكبر وقت.</div>
+  </div>
+
+  <div class="card">
+    <h3>اللوج بوك</h3>
+    <div class="grid g2">
+      <div><span class="pill p-obs">Obstetrics</span><ul class="clean"><li>Pregnancy-induced hypertension</li><li>Antepartum haemorrhage</li><li>Induction of labour</li><li>Preterm labour / PROM</li><li>Postpartum case</li></ul></div>
+      <div><span class="pill p-gyn">Gynaecology</span><ul class="clean"><li>Early pregnancy complications</li><li>Irregular menstrual cycles</li><li>Post gynaecological surgery</li><li>Pelvic organ prolapse أو incontinence</li></ul></div>
+    </div>
+    <p><b>Competencies قدام الدكتور (موقّعة):</b> Obstetrics physical examination + Obs &amp; Gyne history taking.</p>
+    <div class="note">اللوج بوك بيطلب <b>٥ كيسات Obs و٥ Gyne على الأقل</b>، تغطي المواضيع اللي فوق، وكل كيس موقّع من الدكتور <b>بنفس اليوم</b>. بيتسلّم آخر الروتيشن.</div>
+  </div>
+
+  <div class="card" id="files"><h3>ملفات القسم الرسمية (تحميل مباشر)</h3>
+    <div class="dl"><a class="ext" href="files/logbook.pdf" download>Log book · النسائية والتوليد</a><a class="ext" href="files/rules-and-regulations.pdf" download>Rules &amp; Regulations</a><a class="ext" href="files/classroom-protocol.pdf" download>Classroom protocol &amp; rules</a></div>
+  </div>
+
+  <div class="card">
+    <h3>القوانين اللي ما بتنتسى</h3>
+    <ul class="clean">
+      <li>الحضور بينبعت خلال <b>١٥ دقيقة</b> من بداية الدوام. إذا ما انبعت، <b>الجروب كله</b> بينحسب غايب.</li>
+      <li>غياب أكثر من <b>١٠٪ (٤ أيام) بدون عذر</b>، أو <b>٢٠٪ (٨ أيام) بعذر</b> = فصل من المساق. وكل غياب بيخصم من التقييم.</li>
+      <li>العذر الطبي بس إذا في دخول مستشفى، وبينسلّم خلال ٧٢ ساعة.</li>
+      <li>الغياب عن امتحان نهاية الروتيشن بدون عذر = صفر.</li>
+      <li>اللباس الرسمي + اللابكوت + بادج بالاسم دائماً. التدخين ممنوع.</li>
+      <li>التواصل مع الدكاترة على <b>Microsoft Teams</b> بس.</li>
+      <li>الميجر حساس أكثر من غيره كونه كله نساء، فالتزم بالضوابط بحذر أكبر.</li>
+    </ul>
+  </div>
+  <div class="next" data-go="lectures"><div><small>الفرع الجاي</small><b>فهرس المحاضرات</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ LECTURES ============ -->
+<section class="view" id="v-lectures">
+  <div class="kicker">الفرع ٥</div>
+  <h2 class="title">فهرس المحاضرات التفاعلي</h2>
+  <p class="lead">٤٥ محاضرة لدفعة حياة. اكبس على أي محاضرة: بيطلعلك شو هي، قديش وزنها، ومين من الملفات بيغطيها (شيت، تفريغ، أسئلة الدكتور)، مع روابطهم.</p>
+  <div class="note">النجوم ⭐ هي حجم وثقل المحاضرة حسب Checklist وريد. السلايدات نفسها على موقع اللجنة (بدها تسجيل دخول):
+    <a class="ext" target="_blank" href="https://humsc.net/courses/obstetrics-and-gynecology-1?batch=hayat">سلايدات حياة على HUMSC</a></div>
+  <div class="note"><b>📢 قبل ما تفتح روابط التليجرام:</b> كثير من المصادر رسائل جوا قنوات وجروبات تليجرام خاصة، والرابط ما بيفتح إلا إذا كنت منضم. انضم مرة وحدة من هون:
+    <div><a class="ext" target="_blank" href="https://t.me/+wbOhby8VAP4xNTBk">انضم: قناة دفعة حياة – سنة خامسة</a><a class="ext" target="_blank" href="https://t.me/year_5_mn">انضم: Year 5 (M.N.)</a><a class="ext" target="_blank" href="https://t.me/+R0H9xtvLS7EwNmU0">انضم: جروب دفعة حياة (م.ع)</a></div></div>
+
+  <div class="tools">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="obs">توليد</button>
+    <button class="chip" data-f="gyn">نسائية</button>
+    <button class="chip" data-f="heavy">الأثقل ⭐⭐⭐⭐+</button>
+    <input class="search" id="q" placeholder="ابحث: PPH، labour، فراس…">
+  </div>
+  <div id="lecwrap"></div>
+  <div class="next" data-go="resources"><div><small>الفرع الجاي</small><b>المصادر وعلاقتها ببعض</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="view" id="v-resources">
+  <div class="kicker">الفرع ٦</div>
+  <h2 class="title">المصادر: مين إجباري ومين تكميلي؟</h2>
+  <p class="lead">كل مصدر بمكانه: شو هو، شو بيغطي، وشو علاقته بالباقي، وأي ملف بيغني عن الثاني.</p>
+  <div class="note"><b>📢 قبل ما تفتح روابط التليجرام:</b> كثير من المصادر رسائل جوا قنوات وجروبات تليجرام خاصة، والرابط ما بيفتح إلا إذا كنت منضم. انضم مرة وحدة من هون:
+    <div><a class="ext" target="_blank" href="https://t.me/+wbOhby8VAP4xNTBk">انضم: قناة دفعة حياة – سنة خامسة</a><a class="ext" target="_blank" href="https://t.me/year_5_mn">انضم: Year 5 (M.N.)</a><a class="ext" target="_blank" href="https://t.me/+R0H9xtvLS7EwNmU0">انضم: جروب دفعة حياة (م.ع)</a></div></div>
+
+  <div class="tier t1" id="r-ws" style="border-top-color:var(--plum2)"><div class="hd"><span class="pill p-ws" style="white-space:nowrap;flex:none">📘 من موقعنا</span><h3>شيتات الموقع الشاملة</h3></div>
+    <div class="res"><h4>شيت لكل محاضرة، فيه كل مصادرها بمكان واحد</h4>
+      <p style="margin:6px 0">كل سلايد من سلايدات الدكتور موجود بالشيت كصورة، وجنبه شرحه كامل. الشرح مبني على كلام الدكتور من تسجيل المحاضرة، وتفاريغ الزملاء (رند وبتول)، وحزمة محمد نبيل، وشيتات اللجنة. أسئلة الدكتور (Q-file) اللي إلها علاقة بالمحاضرة بتلاقيها بآخر الشيت، ومعلّم عليها عند السلايد تبعها.</p>
+      <p style="margin:6px 0">كل معلومة مكتوبة مرة وحدة، وإذا المصادر اختلفت مشينا على السلايد. والألوان بتحكيلك وين تركز: <b style="color:#c62828">الأحمر</b> اللي أكد عليه الدكتور بالمحاضرة، والعادي باقي المحاضرة، و<span style="color:#8e9aa3">الرمادي</span> اللي قال عنه مش مهم أو تفاصيل زيادة. وبآخر كل شيت ملخص للمهم، ورابط كويز المحاضرة من بنك الأسئلة، وأسماء أصحاب كل مصدر.</p>
+      <p style="margin:6px 0"><b>هل هي شاملة؟</b> جمعنا فيها كل المصادر المتاحة للمحاضرة، وراجعنا كل معلومة على السلايدات. بس هي شغل فردي، وما في شغل بيخلو من سهو، والنتيجة بالآخر بتعتمد على دراستك. إذا لقيت غلط أو نقص، ابعته على <button class="go" style="margin:0 2px;padding:2px 10px;font-size:12.5px" data-fb>صندوق الملاحظات</button> ومنصلحه. والسلايدات جنب كل شرح، فبتقدر ترجعلها دايماً.</p>
+      <div class="by" style="margin:8px 0 4px">الشيتات الجاهزة، مقسمة حسب الدكتور (بتنزل أول بأول، وكل شيت كمان جوا محاضرته بالفهرس وعليها علامة 📘):</div>
+      <div id="wslist"></div>
+</div></div>
+
+  <div class="tier t1"><div class="hd"><span class="pill p-must">إجباري</span><h3>أساس ما بتنجح بدونه</h3></div>
+    <div class="res"><h4>سلايدات الدكاترة (٤٧ ملف)</h4>المصدر الأساسي والامتحان مبني عليه. ادرسها وافهمها واحفظ كل تفصيلة، خصوصاً الأرقام.
+      <div><a class="ext" target="_blank" href="https://humsc.net/courses/obstetrics-and-gynecology-1?batch=hayat">سلايدات حياة</a><a class="ext" target="_blank" href="https://humsc.net/download/5095/slides/66202/obs-gyne-study-plan.pdf">Study Plan (checklist)</a><a class="ext" target="_blank" href="https://docs.google.com/spreadsheets/d/1l5_LXX4ykkOXmhSDf2ZHrS53x-NA9kHHQGWPvjYvrAg/edit?usp=sharing">Interactive Checklist (اعمل نسخة)</a></div>
+      <div class="rel">كل مصدر تحت هو تلخيص أو شرح أو أسئلة على هدول السلايدات. ولا واحد منهم بديل عنها.</div></div>
+    <div class="res" id="r-q"><h4>أسئلة الدكاترة (Q-based files) · للفاينل والميني</h4>ملف أسئلة لكل دكتور، شامل لكل ما في السلايدات. <span class="by">إعداد: رغد</span>
+      <div id="qfiles"></div>
+      <div class="rel">بعد ما تخلص محاضرات أي دكتور، حل ملفه.</div></div>
+    <div class="res"><h4>بنك الأسئلة (سنوات اللجنة مشروحة)</h4>٥٤٢ سؤال فاينل + ٨١ سؤال ميني أوسكي من ٧ دفعات + مجرّبات حياة، مقسمة على المحاضرات، وكل سؤال بشرحه ورقم السلايد.
+      <div><a class="ext" target="_blank" href="https://aboodananabood55-sketch.github.io/obgyn-bank/">افتح بنك الأسئلة</a></div>
+      <div class="rel">الخطوة الأخيرة لكل محاضرة: سلايد ← Q-file ← كويز نفس المحاضرة (رابطه جوا المحاضرة بالفهرس).</div></div>
+  </div>
+
+  <div class="tier t2"><div class="hd"><span class="pill p-core">أساسي مساعد</span><h3>بيسدّ ثغرات السلايدات</h3></div>
+    <div class="res" id="r-tr"><h4>التفاريغ (كلام الدكاترة على السلايدات) · رند وبتول وعبد الرحمن</h4>شرح الدكاترة فوق السلايدات مكتوب. <b>ضرورية لفراس وفداء</b> لأنهم بيحكوا زيادة كثير عن السلايد. <b>بتول</b> و<b>رند</b> (دفعة وريد) بين الاثنين مغطيين أغلب المحاضرات، و<b>عبد الرحمن نضال العموش</b> عنده تفريغ لكل محاضرة تقريباً، مرتّب حسب الدكتور. رابط تفريغ كل محاضرة جوا المحاضرة بالفهرس.
+      <div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/1DXSiW1Q_Djmt8K1MpJjKJvWkzsN8rg5_">فولدر تفاريغ بتول (كل المحاضرات)</a><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/1YVEQksdCG0pm8SgMxHE_9KEngG_tAgwH">فولدر تفاريغ عبد الرحمن العموش (حسب الدكتور)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1CSDy8w3mkXU0bH9zRfJtG3YR9KF-8Nfp/view">Weeks summary (رند)</a><a class="ext" target="_blank" href="https://humsc.net/courses/obstetrics-and-gynecology-1?batch=vein&tab=extras">كل ملفات وريد الإضافية على HUMSC (تفاريغ رند وغيرها)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1F0y_cQ57c8oaKCZ1PX5h_qTxlrrZCula/view">مادة د. رامي من كتاب Hacker &amp; Moore (رند)</a></div>
+      <div class="rel">التفريغ = السلايد + اللي انحكى بالمحاضرة. إذا درست التفريغ ما بتحتاج تقرأ السلايد لحاله، بس ارجعله للصور والجداول.</div></div>
+    <div class="res"><h4>ملفات الأرقام والنسب</h4>ثلاث ملفات ورا بعض: <b>"نسب النسائية"</b> (HTN، VTE، DM، GTD، APH، Physiological changes، UTI + فراس)، و<b>percentages.pdf</b> (د. لبنى، مراد، فداء، ديمة، حمزة)، و<b>Obs-gyn-Percentage</b>.
+      <div><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2427">ملفات الأرقام (جروب م.ع) · الثلاثة بنفس المكان</a></div>
+      <div class="rel">للـ Final بالذات (بيلعب على الأرقام): آخر أسبوعين وقبل الامتحان بيوم.</div></div>
+    <div class="res"><h4>د. فداء: المحاضرة + جلسة الـ discussion</h4>كل محاضرة إلها جزئين: محاضرة سجّلتها الدكتورة سنة 22-23 لازم تحضروها قبل، وبعدين جلسة discussion معها بسيناريوهات بتحاكي الامتحان، وإلها سلايدات خاصة من سنة 26-27.
+      <div class="rel">ملفات الـ discussion مش موجودة بالـ Q-file تبعها، فادرسها لحالها. وقبلها شوف فيديو الـ menstrual cycle لـ د. نادين كأساس.</div></div>
+  </div>
+
+  <div class="tier t2" style="border-top-color:var(--plum2)"><div class="hd"><span class="pill p-core">الحزمة الكاملة</span><h3>قناة Year 5 (M.N.) · محمد نبيل</h3></div>
+    <div class="res"><h4>كل محاضرة بمنشور واحد</h4>محمد نبيل درس الميجر قبلنا بشهرين، ونزّل لكل محاضرة: <b>تسجيل المحاضرة + السلايدات + شيتات + كويز تفاعلي (HTML)</b>. وبآخر كل دكتور <b>ملخص شامل (Comprehensive Review)</b>. الروابط موجودة جوا كل محاضرة بفهرس المحاضرات.
+      <div><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/149">فهرس منشورات النسائية (كل الروابط)</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/493">OSCE Guides (Obs + Gyne)</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/500">ملفات OSCE من الدفعات</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/568">OBGYN Rotation Checklist</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/143sBgf-1nXR4aszqzcVyY0bKoUlRY9EN/view">كتاب Hacker &amp; Moore's</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/219">قراءات طلبتها د. هديل (من الكتاب)</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/223">شيتات المواضيع الإضافية</a></div>
+      <div class="rel">لازم تقرأ ٣ منشورات لمحمد نبيل عن الوضع العام قبل ما تبلش (وموجودة كمان جوا محاضرات كل دكتور بعنوان "⚠️ اقرأ قبل"): <a target="_blank" href="https://t.me/year_5_mn/16/314">د. رامي</a> (نصح ما ندرس سلايداته وندرس من الكتاب لأنه بجيب الأسئلة حرفي منه)، <a target="_blank" href="https://t.me/year_5_mn/16/356">د. فداء</a> (لكل محاضرة ملفين، المحاضرة والـ discussion، والاثنين مطلوبين)، و<a target="_blank" href="https://t.me/year_5_mn/16/507">د. ديمة</a> (fibroids و endometrial hyperplasia من الكتاب). شيتات محمد نبيل بتغني عن شيتات وريد والـ Remake إذا مشيت عليها. الكويزات اللي عليها ⛔ بالقناة مش حقيقية.</div></div>
+  </div>
+
+  <div class="tier t3"><div class="hd"><span class="pill p-add">تكميلي</span><h3>اختار واحد حسب أسلوبك</h3></div>
+    <div class="res"><h4>OBGYN Remake · All in ONE <span class="by">أحمد معاذ (وريد)</span></h4>ملف واحد مبني على السلايدات والتفاريغ والشيتات. بيغطي ~٩٠٪ من كل محاضرة بتركيز كلينيكال، مع الأرقام المهمة بآخر كل موضوع، وخوارزمية أو مايند ماب لكل موضوع، وجداول مقارنة، وindex بتنقل بين المواضيع.
+      <div><a class="ext" target="_blank" href="https://humsc.net/materials/extra/e711af70-1083-4b44-a864-2c327bf7f94a?title=OBGYN+Remake+All+in+ONE+%28Lectures+%2F+Seminars%29&course=Obstetrics+and+Gynecology+2">فتح الملف</a></div>
+      <div class="rel">أشمل من الشيتات لأنه جامع السلايد والتفريغ والشيت بملف واحد، وفيه خوارزميات بتفيد بالـ Mini-OSCE. <b>تجاهل السيمنارات اللي فيه، هاي لسادسة.</b> إذا مشيت عليه بالمراجعة ما بتحتاج الشيتات.</div></div>
+    <div class="res"><h4>شيتات اللجنة (وريد) · ٢٤ شيت</h4>ملخصات مرتبة لكل موضوع. بعض الشيتات بتجمع محاضرتين أو ثلاثة.
+      <div class="rel">بديل للـ Remake مش إضافة عليه. اختار واحد منهم بعد السلايد. في مواضيع ما إلها شيت (LUTS، endometriosis، cervical CA، ovarian، vulvar، fibroids، contraception، infertility، EP، post-term، hydrops، physiological changes)، وهون الـ Remake أو التفاريغ بتسد.</div></div>
+    <div class="res"><h4>ملفات مراجعة النسائية للـ Final (٤ ملفات)</h4>بتشمل السلايدات مع كلام الدكاترة بنسبة ٩٠–٩٥٪، مع نيمونكس وأسئلة MCQs بالآخر.
+      <div><a class="ext" target="_blank" href="https://drive.google.com/file/d/1lEctyWlcrRR5z8YbMD3fNhUB6JU64e7Q/view">١ · Ovarian, Uterine, Cervical, Vulvar</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1stOywfaAUnfp6YNnfNnuV_yY1euymcEM/view">٢ · Puberty, Infertility, Amenorrhea, Hirsutism, PCOS</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1wSsjcGZ7eFVtyyLo_Pwjnj0imBS1GQDn/view">٣ · Endometriosis, POP, Menopause, Physiology, UTI</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1Vh23Nb9WSZYT96e3e2bYVvRczV67dP-c/view">٤ · Epilepsy, GI, IUGR, IUFD, Puerperium</a></div>
+      <div class="rel">للمراجعة السريعة بالأسبوع الأخير. مواضيع د. رامي فيها من الكتاب.</div></div>
+    <div class="res" id="r-clin"><h4>Clinical Assistant + ملفات الهيستوري</h4>OBS Hx checklist · OBS Physical exam · GYNE Hx checklist · GYNE Physical exam، كلها Differential oriented. ومعها History Forms 1 و 2 و Yazan's Checklists (History, Oral, PE) على موقع اللجنة.
+      <div><a class="ext" target="_blank" href="https://humsc.net/download/4980/obs-gyne/66232/obsgyne-clinical-assistant-pdf.pdf">Clinical Assistant</a><a class="ext" target="_blank" href="https://humsc.net/materials/extra/2632a4b9-1a82-45bb-a0aa-720ac92c5649">Gyne H&amp;PE (رند)</a><a class="ext" href="files/obgyn-history-bedside-cards.pdf" download>ورقة الهيستوري للتوليد والنسائية (من موقعنا)</a></div>
+      <div class="rel">للدوام واللوج بوك والأورال. اقرأه بأول أسبوع مع محاضرتين الهيستوري.</div></div>
+    <div class="res"><h4>جداول المقارنة والملخصات</h4>
+      <div><a class="ext" target="_blank" href="https://humsc.net/download/4982/summary/64954/table-genital-infections_rand.pdf">جدول رند: Genital infections</a><a class="ext" target="_blank" href="https://humsc.net/download/4982/summary/64955/table-perinatal-infections_rand.pdf">جدول رند: Perinatal infections</a></div>
+      <div><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2443">مقارنة Genital infections (جروب م.ع)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2444">مقارنة Perinatal infections (جروب م.ع)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2446">ملخص Contraception (جروب م.ع)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2447">ملخص Menopause/HRT (جروب م.ع)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2448">ملخص Menstrual cycle (جروب م.ع)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2428">ملخص الـ Obs (وريد، ~٨٥٪ من السلايدات)</a><a class="ext" target="_blank" href="https://docs.google.com/spreadsheets/d/1l5_LXX4ykkOXmhSDf2ZHrS53x-NA9kHHQGWPvjYvrAg/edit?usp=sharing">Checklist (Obs/Gyne لكل محاضرة)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2449">فيدباك النسائية (صورة)</a></div>
+      <div class="rel">مقارنات جاهزة للمواضيع اللي بتلخبط (infections). مفيدة للـ Mini-OSCE بالذات.</div></div>
+  </div>
+
+  <div class="tier t4"><div class="hd"><span class="pill p-opt">اختياري</span><h3>إذا علقت بموضوع</h3></div>
+    <div class="res"><h4>محاضرات د. نادين (يوتيوب)</h4>أفضل مصدر خارجي حسب الدفعة اللي قبلكم، ولها سلايدات ملخصة مفيدة بالدوام. شوف فيديو الـ menstrual cycle قبل محاضرات د. فداء.
+      <div><a class="ext" target="_blank" href="https://youtube.com/playlist?list=PLr9YtTTwjhqqjFBjpCNK2iawrx7sH9j21">Gynecology playlist</a><a class="ext" target="_blank" href="https://youtube.com/playlist?list=PLr9YtTTwjhqqraRD1nkFHerZ6vqpp_nvN">Obstetrics playlist</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1rJhKNocsfRL2ANcBo-iGXW0MxmEaQF26/view">سلايدات د. نادين</a></div></div>
+    <div class="res"><h4>Notebook LM + Infographics <span class="by">ديمة الزعبي (وريد)</span></h4>سلايدات معاد صياغتها، و infographic للـ management لكل موضوع تقريباً.
+      <div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/15OxvLXtWu8g3Mi_282FqhR405fAPPvz_">فولدر الدرايف</a></div>
+      <div class="rel">مراجعة بصرية بعد ما تخلص الموضوع، مش مصدر أول.</div></div>
+    <div class="res"><h4>فيديو Contraception <span class="by">أحمد معاذ</span></h4>شرح سريع كيف تختار الـ method وجزئية الـ missed pills.<div><a class="ext" target="_blank" href="https://t.me/c/4324406653/3/254">الفيديو (قناة دفعة حياة)</a></div></div>
+    <div class="res"><h4>Blueprints Obstetrics &amp; Gynecology</h4>مرجع بس، للمواضيع اللي بدك تفهمها أعمق.</div>
+    <div class="res"><h4>تسجيلات المحاضرات</h4>تسجيلات اللجنة على يوتيوب، وتسجيلات محمد نبيل. رابط تسجيل كل محاضرة موجود جواها بالفهرس.<div><a class="ext" target="_blank" href="https://www.youtube.com/playlist?list=PLIrQlenrdI1o">تسجيلات اللجنة (يوتيوب، ٤١ تسجيل)</a></div></div>
+  </div>
+
+  <div class="card">
+    <h3>مقارنة سريعة: شو أقرأ بعد السلايد؟</h3>
+    <table>
+      <tr><th>الملف</th><th>بيغطي</th><th>أحسن إشي فيه</th><th>متى</th></tr>
+      <tr><td>تفاريغ بتول / رند</td><td>السلايد + كلام الدكتور</td><td>الإضافات اللي مش بالسلايد</td><td>أثناء الدراسة الأولى (فراس وفداء ضروري)</td></tr>
+      <tr><td>حزمة محمد نبيل</td><td>تسجيل + سلايد + شيتات + كويز لكل محاضرة</td><td>شيتات جامعة السلايد والكتاب، وكويزات تفاعلية</td><td>المصدر المساعد الأول، خصوصاً د. رامي ود. فداء</td></tr>
+      <tr><td>Remake أحمد معاذ</td><td>~٩٠٪ من كل محاضرة</td><td>خوارزميات، أرقام، جداول</td><td>بعد السلايد أو بالمراجعة</td></tr>
+      <tr><td>شيتات وريد</td><td>ملخص الموضوع</td><td>قصيرة ومرتبة</td><td>بديل للـ Remake</td></tr>
+      <tr><td>ملفات المراجعة الأربعة</td><td>٩٠–٩٥٪ + MCQs</td><td>نيمونكس وأسئلة</td><td>الأسبوع الأخير</td></tr>
+      <tr><td>ملفات الأرقام</td><td>الأرقام والنسب بس</td><td>بالضبط اللي بيسألوا عنه</td><td>آخر أسبوعين + يوم الامتحان</td></tr>
+    </table>
+  </div>
+  <div class="next" data-go="plan"><div><small>الفرع الجاي</small><b>خطة الدراسة</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="view" id="v-plan">
+  <div class="kicker">الفرع ٧</div>
+  <h2 class="title">خطة الدراسة</h2>
+  <p class="lead">كيف تدرس كل محاضرة، وكيف توزّع الـ ٨ أسابيع.</p>
+
+  <div class="card"><h3>لكل محاضرة: نفس الدورة</h3>
+    <div class="flow">
+      <div class="step"><div class="bub">١</div><div class="body"><h3>السلايد</h3>افهم واحفظ. علّم الأرقام بلون.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٢</div><div class="body"><h3>التفريغ</h3>ضروري لفراس وفداء، ومفيد للباقي. شوف شو حكى الدكتور زيادة.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٣</div><div class="body"><h3>Q-file الدكتور</h3>حل أسئلة نفس المحاضرة مباشرة. الغلطات ارجعلها بالسلايد.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٤</div><div class="body"><h3>كويز المحاضرة</h3>ببنك الأسئلة: سنوات Final و Mini OSCE لنفس المحاضرة، مع الشرح.</div></div>
+      <div class="down">↓</div>
+      <div class="step"><div class="bub">٥</div><div class="body"><h3>تثبيت</h3>قسم الموضوع بالـ Remake (أو الشيت) + الإنفوغرافيك، وعلّم ✓ على الـ Checklist.</div></div>
+    </div>
+  </div>
+
+  <div class="card"><h3>الـ ٨ أسابيع</h3>
+    <table>
+      <tr><th>الأسبوع</th><th>شو تدرس</th><th>ليش</th></tr>
+      <tr><td>١</td><td>Obs Hx &amp; Exam (معاذ) + Gyne Hx &amp; Exam (هديل) + Clinical Assistant · Physiological changes · Normal labour</td><td>بتحتاجهم أول يوم بالدوام وللوج بوك</td></tr>
+      <tr><td>٢</td><td>Abnormal labour · Fetal well-being · APH · PPH</td><td>Labour &amp; emergencies (١٠٤ سؤال فاينل)</td></tr>
+      <tr><td>٣</td><td>PPROM · Preterm · Post-term &amp; IOL · Hydrops · Early pregnancy &amp; EP</td><td>تكملة البلوك الأكبر</td></tr>
+      <tr><td>٤</td><td>HTN · DM · Cardiac · Respiratory · VTE</td><td>Maternal medicine (١٠٣ سؤال فاينل)</td></tr>
+      <tr><td>٥</td><td>Epilepsy · Liver/GI · UTI · Perinatal infections · GTD · Multifetal · SGA · IUFD · Puerperium</td><td>تكملة الـ Obs</td></tr>
+      <tr><td>٦</td><td>Menstrual cycle &amp; AUB · Menopause · Contraception (د. فداء: المحاضرة + الـ discussion) · Puberty · Amenorrhea · PCOS · Hirsutism · Infertility</td><td>Menstrual &amp; reproductive endocrinology (٧٤)</td></tr>
+      <tr><td>٧</td><td>Genital infections · LUTS · POP · Endometriosis · Cervical · Ovarian cysts · Ovarian cancer · Uterine corpus · Fibroids · Vulvar</td><td>Uro-gyne + oncology (٩٦ سؤال فاينل)</td></tr>
+      <tr><td>٨</td><td>سنوات Mini OSCE + مجربات الطلاب + جداول المقارنة (للميني آخر الروتيشن) · ملفات الأرقام وملفات المراجعة (للـ Final)</td><td>الميني آخر الروتيشن، والفاينل دقيق بالأرقام</td></tr>
+    </table>
+    <div class="note"><b>عدّل حسب مستشفاك</b> (<a href="#groups">جدول مجموعتك</a>): إذا بلشت بـ <b>مستشفى الأمير حمزة</b>، قدّم الـ Gyne (ovarian، PCOS، fibroid، endometrial CA، AUB، prolapse) لأن حالاته كلها Gyne. إذا بـ <b>مستشفى الزرقاء الحكومي</b>، ابدأ بالـ Obs (labour، APH/PPH، preterm، PROM، post-term، ectopic، HTN، DM).</div>
+    <div class="by">من نصائح الدفعات: "خلصوا الـ Obs بأسبوعين تقريباً، والـ Gyne بأسبوع، والباقي مراجعة".</div>
+  </div>
+  <button class="go" data-go="myplan">✨ اعمل خطتك الخاصة (أو خلّي الموقع يعملها)</button>
+  <div class="next" data-go="myplan"><div><small>الفرع الجاي</small><b>اعمل خطتك</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ RECALLS ============ -->
+<section class="view" id="v-recalls">
+  <div class="kicker">الفرع ٩</div>
+  <h2 class="title">مجرّبات الطلاب</h2>
+  <p class="lead">أسئلة <b>Mini-OSCE</b> (مش Final) كتبها طلاب حياة من الذاكرة. كتبتها هون ككيسات بالإنجليزي. أي جزء الطالب ما كتبه كامل أو كان مشلفق، أعدت بناءه وعليه علامة <span class="pill p-opt">Rebuilt</span>، يعني الفكرة من الطالب والصياغة مني.</p>
+  <div class="note"><b>Mini-OSCE · Thursday 12 November 2026</b> (Hayat). Stations: Amenorrhea · APH · PPH · Contraception · GDM · Prolapse. Oral: Preterm labour.<div>ترتيب الأسئلة حسب الطالب "مش دقيق".</div>
+    <div><a class="ext" target="_blank" href="https://www.facebook.com/share/p/1LSQ6eNgFp/">منشور تجميع الأسئلة (فيسبوك)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2411">الأسئلة على جروب م.ع</a></div></div>
+  <div dir="ltr" style="text-align:left">
+  <details open><summary>Station 1 · Primary amenorrhea</summary>
+    <p>A phenotypically female adolescent presents with primary amenorrhea. Height 165 cm, weight in the 50s kg (50th centile). Breast development Tanner stage 4. No axillary or pubic hair. No uterus on imaging.</p>
+    <ul class="clean"><li><b>Q1.</b> What is the most likely karyotype and hormonal profile? <span class="ans">46,XY with high (male-range) testosterone</span></li>
+    <li><b>Q2.</b> Which intervention matters most for the long-term outcome? <span class="ans">Gonadectomy</span> (other options included neovaginal surgery and options about restoring the cycle/uterus)</li>
+    <li><b>Q3.</b> What is the diagnosis? (Swyer · MRKH · AIS) <span class="ans">Androgen insensitivity syndrome (AIS)</span></li>
+    <li><b>Q4.</b> Which investigations confirm the diagnosis? <span class="ans">Karyotype + serum testosterone</span></li></ul></details>
+  <details><summary>Station 2 · Antepartum haemorrhage <span class="pill p-opt">Rebuilt</span></summary>
+    <p>A woman at 30 weeks' gestation presents with vaginal bleeding. A previous ultrasound showed the placenta is <b>not</b> praevia.</p>
+    <ul class="clean"><li><b>Q1.</b> What is the next step: ultrasound or speculum examination?</li>
+    <li><b>Q2.</b> For anti-D: do you perform a quantification test (Kleihauer) first, or give anti-D directly?</li></ul>
+    <p class="by">الطالب ما كتب الأجوبة. ارجع لسلايدات APH (د. هديل).</p></details>
+  <details><summary>Station 3 · Postpartum haemorrhage</summary>
+    <p>A woman has PPH with an estimated blood loss of ~1000 mL. Labs: platelets 100 ×10⁹/L, fibrinogen 1.4 g/L, PT/PTT given.</p>
+    <ul class="clean"><li><b>Q1.</b> Which blood product do you give? <span class="ans">Cryoprecipitate</span></li>
+    <li><b>Q2.</b> First line of management? <span class="ans">Resuscitation</span></li>
+    <li><b>Q3.</b> First-line surgical measure? <span class="ans">Intrauterine balloon tamponade</span></li>
+    <li><b>Q4.</b> She has asthma and pre-eclampsia. Which uterotonic? <span class="ans">Misoprostol 800 µg sublingual</span> (avoid carboprost because of asthma, and ergometrine because of pre-eclampsia)</li></ul></details>
+  <details><summary>Station 4 · Contraception</summary>
+    <ul class="clean"><li><b>Q1.</b> A couple requests sterilisation. Comparing vasectomy and tubal ligation: <span class="ans">Vasectomy is less invasive but needs semen analysis to confirm sterility</span></li>
+    <li><b>Q2.</b> A lactating woman wants contraception. All options were combined methods except one: <span class="ans">Progestogen-only</span></li>
+    <li><b>Q3.</b> Most effective emergency contraception? <span class="ans">Copper IUCD</span></li>
+    <li><b>Q4.</b> A recognised feature of DMPA: <span class="ans">Delayed return of fertility</span> (up to 18 months after the last injection, per Dr. Fida's slides)</li>
+    <li><b>Q5.</b> A question on implants <span class="pill p-opt">Rebuilt</span>: probably side effects (irregular bleeding is the commonest).</li></ul></details>
+  <details><summary>Station 5 · Diabetes in pregnancy</summary>
+    <ul class="clean"><li><b>Q1.</b> Given OGTT values, is this GDM?</li>
+    <li><b>Q2.</b> Metformin fails to control glucose. Next step? <span class="ans">Insulin</span></li>
+    <li><b>Q3.</b> Therapeutic target for fasting glucose on treatment? <span class="ans">&lt; 92 mg/dL</span> (the student picked the lowest option offered)<div class="by">⚠️ Dr. Hadeel's slides give the treatment target as fasting &lt; 5 mmol/L (≈ 90 mg/dL) and 2-hour &lt; 7 mmol/L. 92 mg/dL is the IADPSG <b>diagnostic</b> cut-off on the OGTT, not the treatment target. Learn the slide numbers.</div></li></ul></details>
+  <details><summary>Station 6 · Pelvic organ prolapse <span class="pill p-opt">Rebuilt</span></summary>
+    <p>A prolapse case appeared, but no student recalled the questions. Expect POP-Q staging, types of prolapse and management options. Learn the <b>POP staging</b> slides of Dr. Hamzah in detail.</p></details>
+  <details><summary>Oral · Preterm labour</summary>
+    <p>G3 P2+1 at 29 weeks presents with preterm labour. Take a history, then the examiner asks about management. Recite the points in the order of the slides: <span class="ans">hydration → corticosteroids → MgSO₄ (neuroprotection) → tocolytics</span>, and so on.</p></details>
+  </div>
+  <div class="note"><b>ساهم:</b> بعد ما تمتحن، اكتب أسئلتك ببوست "تجميع أسئلة ميني أوسكي نسائية" اللي بتنشره اللجنة لكل جروب على جروب الفيسبوك، عشان تفيد اللي بعدك.</div>
+  <div class="card"><h3>من الدفعات السابقة</h3>
+    <div><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/555">فيدباك أهم المحاضرات للميني (محمد نبيل)</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/556">أسئلة ميني أوسكي وريد (صور)</a></div></div>
+  <div class="next" data-go="soon"><div><small>الفرع الجاي</small><b>السنوات</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ PAST PAPERS ============ -->
+<section class="view" id="v-soon">
+  <div class="kicker">الفرع ١٠</div>
+  <h2 class="title">السنوات</h2>
+  <p class="lead">كل أسئلة السنوات بمكان واحد: الفاينل، الميني أوسكي، الأورال والأوسكي.</p>
+  <div class="tier t1" id="obgbank"><div class="hd"><span class="pill p-must" style="white-space:nowrap;flex:none">ابدأ فيه</span><h3>بنك أسئلة النسائية (موقعنا)</h3></div>
+    <div class="res"><h4>كل سنوات اللجنة مشروحة ومقسمة على المحاضرات</h4>أسئلة الـ Final والـ Mini OSCE من ٧ دفعات، ومعها مجرّبات ميني حياة. كل سؤال إله شرح، وبيوصلك لمكانه بالسلايدات.
+      <p style="margin:8px 0 0"><b>هذا مصدرك الأساسي للسنوات، وفيه كل اللي بتحتاجه منها.</b> الأقسام اللي تحت مصادر خام إضافية انسحبت منها الأسئلة، لمين حابب يرجعلها.</p>
+      <p style="margin:8px 0 0"><b>جديد: أسئلة الدفعات القديمة (966 سؤال).</b> سنوات ما كانت بالـ QBank (Testbank، إحسان، سول، وملفات الميني أوسكي القديمة مع صورها)، كلها مشروحة بنفس الطريقة. مطفية افتراضياً، يعني البنك والتقدم تبعك زي ما هم. بتقدر تشغّلها من فوق بالبنك ("Include older-batch questions") فتنضاف لكل المحاضرات، أو تحلها لحالها من قسم "Older batches". الأسئلة اللي انصلح مفتاحها معلّم عليها Corrected، واللي موضوعها غالباً انحذف معلّم Possibly deleted.</p>
+      <a class="bankgo" target="_blank" href="https://aboodananabood55-sketch.github.io/obgyn-bank/">افتح بنك الأسئلة ←</a>
+</div></div>
+  <div class="tier t1" id="obgimg"><div class="hd"><span class="pill p-must" style="white-space:nowrap;flex:none">للميني أوسكي</span><h3>بنك صور النسائية والتوليد (موقعنا)</h3></div>
+    <div class="res"><h4>400 صورة تشخيصية من كل المحاضرات</h4>ألتراساوند، CTG، صور كلينيكية، مناظير، عيّنات، أشعة، أدوات، ورسومات تشريحية. كل صورة معها شو بتشوف فيها، والتشخيص، وأهم نقطة، وبتوصلك للشيت والسلايدات تبعتها، ومعلّم عليها إذا انسألت بالسنوات.
+      <p style="margin:8px 0 0"><b>٣ أوضاع:</b> قراءة، فلاش كاردز، وأسئلة "شو التشخيص؟" والكتابة اللي بتحرق الجواب مغطّاية لحد ما تكشف الحل. بتقدر تفلتر حسب المحاضرة، أو بس اللي ركّز عليه الدكتور.</p>
+      <p style="margin:8px 0 0"><b>كيف انعمل؟</b> انسحبت كل الصور من سلايدات الدكاترة وانفرزت بالعين (بدون الجداول والسلايدات المكتوبة والمكرر)، وانضاف عليها صور الكيسات، وصور من برا لأشياء حكاها الدكتور وما عرضها. كل صورة مكتوب مصدرها: من السلايد، أو انحكت بالمحاضرة، أو من برا.</p>
+      <a class="bankgo" target="_blank" href="https://aboodananabood55-sketch.github.io/obgyn-guide/imagebank/">افتح بنك الصور ←</a>
+</div></div>
+  <div class="tier t2"><div class="hd"><span class="pill p-core">فاينل وميني</span><h3>QBank اللجنة</h3></div>
+    <div class="res"><h4>بنك أسئلة اللجنة <span class="by">الأسئلة الأصلية، مع الشكر إلهم</span></h4><div><a class="ext" target="_blank" href="https://humsc.net/qbank">فتح QBank اللجنة</a></div></div>
+  </div>
+  <div class="tier t2"><div class="hd"><span class="pill p-core">فاينل</span><h3>ملفات سنوات PDF</h3></div>
+    <div class="res"><h4>درايف Clinical Years (Obs &amp; Gyne › Final)</h4>
+      <div><a class="ext" target="_blank" href="https://drive.google.com/file/d/1_iRiQrQlrXgaXs40qFXu_Gpz8lrFx9jz/view">Hope 5th (2024)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1IH9m_Ct8QUQNXsgqvBnannPvb1HOO2n4/view">Wateen 6th (2023)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/19X3ClYKvsFwPT1USsH7_WNf5kNPnPfJy/view">Wateen 5th (2022)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/19xic7poMx7X--hgrWsSoU1gbwJa_5f8C/view">Harmony 2022</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/13QGsVgLZgNMN-4UlcERoZE5TA7biJT3n/view">Harmony 2021</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1JM7YIginqbLO6EsAoPkBiND403xCCkS-/view">Soul 2021</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/14-mpt6b0oNCBbIPtOVlAqheJyO1Anvyn/view">Soul 2020</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1MHFt3WqYuRqSfcr8LKkPg_yUC2iai41E/view">Ihsan 2020</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1Kpr1rcwyTJxKv6X4gkiOq_aZPw_eGH-o/view">Obs &amp; Gyn Testbank</a></div></div>
+    <div class="res"><h4>OBGYN by Mereen <span class="by">سنوات مقسمة حسب المحاضرات</span></h4><div><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2440">فتح الملف (جروب م.ع)</a></div></div>
+  </div>
+
+  <div class="tier t3"><div class="hd"><span class="pill p-add">ميني أوسكي</span><h3>صور وكيسات</h3></div>
+    <div class="res"><div><a class="ext" target="_blank" href="https://drive.google.com/file/d/1TeG6RZ_f2gbJjscQHiG0pxMMfGt7Hymg/view">2020 OBGYN miniOSCE</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1a7OZG8we6Ch-1oZTGz7Y9G4E9wv_i31k/view">Comprehensive miniOSCE (Healing)</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1cFGyERu1E9wkq04EUAb2bA815pTzkvIi/view">obs-gyn FV</a><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/13PzTh9jULjSpu5KWTMnnz_BlXcADmdjT">2020 Exams (فولدر)</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/556">أسئلة ميني وريد (صور)</a></div>
+      <div class="rel nolab">الميني محوسب: صورة أو سيناريو وعليه ٥–٦ أسئلة. <a href="#recalls">مجرّبات ميني حياة</a>.</div></div>
+  </div>
+
+  <div class="tier t4"><div class="hd"><span class="pill p-opt">أورال وأوسكي</span><h3>الأورال (يوم الميني) والهيستوري</h3></div>
+    <div class="res"><div><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/564">Oral Past Exam + Mark Scheme</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/16iXRsS6y8b80dHhYpIn_Zv0P7N3QIkcE/view">Oral Gyn &amp; Obs</a><a class="ext" target="_blank" href="https://drive.google.com/file/d/1gFrAFbhxKPMbh3e82hd08Z_YM3Ku4UQ1/view">OSCE &amp; mini OSCE Majors</a><a class="ext" target="_blank" href="https://t.me/year_5_mn/16/493">Obs + Gyne OSCE Guides</a></div></div>
+  </div>
+
+  <div class="next" data-go="credits"><div><small>الفرع الأخير</small><b>الشكر والمصادر</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ GROUPS ============ -->
+<section class="view" id="v-groups">
+  <div class="kicker">الفرع ٢</div>
+  <h2 class="title">اختار مجموعتك</h2>
+  <p class="lead">المستشفى كل أسبوع، شفتك بمستشفى الملكة علياء، ومحاضرات الخميس.</p>
+  <div class="gp" id="gp"></div>
+  <div class="card" id="gout"><p class="by">اكبس على رقم مجموعتك (C1–C20).</p></div>
+  <div class="card"><h3>المحاضرات الأونلاين (Teams)</h3><div class="sched" id="lecsched"></div>
+    <p class="by">الأسبوع الأول كله محاضرات (الأحد–الخميس ١٥–١٩ نوفمبر)، وبعدها كل خميس.</p></div>
+  <div class="card"><h3>توزيع كل المجموعات على المستشفيات</h3><div class="sched" id="allsched"></div></div>
+  <div class="next" data-go="rotation"><div><small>بعدها</small><b>شو بتتوقع بكل مستشفى</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ MY PLAN ============ -->
+<section class="view" id="v-myplan">
+  <div class="kicker">الفرع ٨</div>
+  <h2 class="title">خطتي للنسائية</h2>
+  <p class="lead">ركّب خطتك بإيدك: محاضرات ومهام بتحطها بالأسبوع اللي بدك إياه، وكل خطوة إلها مربع ✓ وزر يفتحها. أو اكبس "سوّي لي خطة" وجاوب كم سؤال. بتنحفظ على جهازك لحالها.</p>
+  <div class="note" id="psave">💾 <b>خطتك بتنحفظ تلقائياً</b> على هالجهاز وهالمتصفح، وبتلاقيها لما ترجع. <b>إذا فاتح الموقع من رابط بالواتساب أو التليجرام</b>، افتحه بكروم أو Safari قبل ما تعمل خطتك، لأن متصفح التطبيق إله ذاكرة لحاله. وإذا مسحت بيانات المتصفح، أو بدك تفتحها على جهاز ثاني، احتفظ فيها بطريقة من هدول:
+    <ul class="clean" style="margin:6px 0 0"><li><b>🔗 رابط خطتي:</b> رابط فيه الخطة كاملة، ابعته لحالك على واتساب أو احفظه.</li><li><b>💾 نسخة احتياطية:</b> ملف صغير على جهازك، وبترجّعه من <b>📂 استرجاع نسخة</b>.</li><li><b>📄 PDF:</b> نسخة للطباعة أو للتلفون (بيفتح نافذة الطباعة: اختار Save as PDF). هاد للقراءة بس، ما بيرجّع الخطة للموقع.</li></ul></div>
+  <div class="ptools">
+    <button class="btn" id="pgen">✨ سوّي لي خطة</button>
+    <button class="btn ghost" id="ppal">🧩 أضف قطع</button>
+    <button class="btn ghost" id="plink">🔗 رابط خطتي</button>
+    <button class="btn ghost" id="pbak">💾 نسخة احتياطية</button>
+    <button class="btn ghost" id="pres">📂 استرجاع نسخة</button><input type="file" id="presf" accept=".json,application/json" hidden>
+    <button class="btn ghost" id="ppdf">📄 PDF خريطة</button>
+    <button class="btn ghost" id="ppdf2">📄 PDF قائمة</button>
+    <button class="btn ghost" id="pclr" style="margin-inline-start:auto">🗑️ فرّغ</button>
+  </div>
+  <div class="pinfo"><label>مجموعتي: <select id="pgrp"><option value="0">اختار</option></select></label><span id="pnow"></span></div>
+  <div id="pintro" class="pintro"></div><div class="ptitle" id="ptitle"></div>
+  <div class="pmap" id="pmap"></div>
+  <div class="phints" id="phints"></div>
+  <div class="by pleg" style="margin:4px 0 8px">النقاط جنب كل خطوة: <span class="tg must" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> إجباري · <span class="tg core" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> أساسي مساعد · <span class="tg add" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> تكميلي · <span class="tg opt" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> اختياري</div>
+  <div class="pboard" id="pboard"></div>
+  <div class="next" data-go="recalls"><div><small>الفرع الجاي</small><b>مجرّبات الطلاب</b></div><span class="arr">←</span></div>
+</section>
+
+<!-- ============ NOTIFS ============ -->
+<section class="view" id="v-notifs">
+  <div class="kicker">الإشعارات</div>
+  <h2 class="title">كل الإضافات والتحديثات</h2>
+  <p class="lead">كل إضافة أو تحديث على الموقع من يوم إنشائه، بتاريخه وساعته. اكبس "افتح" لتروح للمكان اللي انضاف فيه.</p>
+  <div class="card" id="nall"></div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<section class="view" id="v-credits">
+  <div class="kicker">الفرع ١١</div>
+  <h2 class="title">الشكر وحفظ الحقوق</h2>
+  <p class="lead">هالموقع دليل وتنظيم بس. كل ملف إله صاحبه، والروابط بتوديك لمكانه الأصلي. جزاهم الله خير.</p>
+  <div class="grid g2">
+    <div class="card"><h3>لجنة الطب البشري – HUMSC</h3>موقع اللجنة، السلايدات، QBank، وبوستات تجميع الأسئلة.<div><a class="ext" target="_blank" href="https://humsc.net">humsc.net</a></div></div>
+    <div class="card"><h3>دفعة وريد</h3>شيتات النسائية والتوليد (VEIN) و الـ Interactive Checklist.<div><a class="ext" target="_blank" href="https://docs.google.com/spreadsheets/d/1l5_LXX4ykkOXmhSDf2ZHrS53x-NA9kHHQGWPvjYvrAg/edit?usp=sharing">Interactive Checklist</a></div></div>
+    <div class="card"><h3>رؤى محمد (وريد)</h3>المنشور التعريفي بميجر النسائية: الدكاترة، المستشفيات، الامتحان، والهيستوري.<div><a class="ext" target="_blank" href="https://www.facebook.com/share/p/1Dhn59QWW3/">المنشور</a></div></div>
+    <div class="card"><h3>أحمد معاذ (وريد)</h3>OBGYN Remake All in ONE، فيديو Contraception، والمشاركة بالـ Clinical Assistant.<div><a class="ext" target="_blank" href="https://humsc.net/materials/extra/e711af70-1083-4b44-a864-2c327bf7f94a?title=OBGYN+Remake+All+in+ONE+%28Lectures+%2F+Seminars%29&amp;course=Obstetrics+and+Gynecology+2">OBGYN Remake</a></div></div>
+    <div class="card"><h3>رند المساعدة</h3>تفاريغ كلام الدكاترة، جداول المقارنة، Weeks summary، ومادة د. رامي من الكتاب.<div><a class="ext" target="_blank" href="https://drive.google.com/file/d/1CSDy8w3mkXU0bH9zRfJtG3YR9KF-8Nfp/view">Weeks summary</a></div></div>
+    <div class="card"><h3>رغد</h3>ملفات الأسئلة (Question Based Files) لكل دكتور.<div><a class="ext" href="#resources" data-go="resources" data-anchor="r-q">ملفات الأسئلة</a></div></div>
+    <div class="card"><h3>ديمة الزعبي (وريد)</h3>Notebook LM والإنفوغرافيك.<div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/15OxvLXtWu8g3Mi_282FqhR405fAPPvz_">فولدر Notebook LM</a></div></div>
+    <div class="card"><h3>منار العقرباوي وجروب دفعة حياة (م.ع)</h3>فيدباك النسائية، ملفات الأرقام، ملفات المراجعة، وتجميع أسئلة الطلاب بعد الامتحان.<div><a class="ext" target="_blank" href="https://t.me/+R0H9xtvLS7EwNmU0">انضم للجروب</a></div></div>
+    <div class="card"><h3>محمد نبيل · Year 5 (M.N.)</h3>تسجيلات، شيتات، كويزات تفاعلية، وملخص شامل لكل دكتور، وملفات OSCE.<div><a class="ext" target="_blank" href="https://t.me/year_5_mn">انضم للقناة</a></div></div>
+    <div class="card"><h3>بتول (وريد)</h3>تفاريغ أغلب محاضرات النسائية والتوليد.<div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/1DXSiW1Q_Djmt8K1MpJjKJvWkzsN8rg5_">فولدر التفاريغ</a></div></div>
+    <div class="card"><h3>عبد الرحمن نضال العموش</h3>تفاريغ محاضرات النسائية والتوليد مرتّبة حسب الدكتور، ومعها ملفات إضافية من الكتاب.<div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/1YVEQksdCG0pm8SgMxHE_9KEngG_tAgwH">فولدر التفاريغ</a></div></div>
+    <div class="card"><h3>د. نادين</h3>محاضرات Obs &amp; Gyne على يوتيوب وسلايداتها.<div><a class="ext" target="_blank" href="https://youtube.com/playlist?list=PLr9YtTTwjhqqjFBjpCNK2iawrx7sH9j21">قائمة المحاضرات</a></div></div>
+    <div class="card"><h3>دفعات وريد وأثر ويقين</h3>تسجيلات لمحاضرات ما إلها تسجيل من دفعتنا (hydrops، cervical، ovarian، uterine، fibroids)، وملخصات يقين (multifetal، SGA/FGR، puerperium، uterine، vulvar، fibroids)، وسلايدات د. لبنى. كل رابط مكتوب جنبه اسم الدفعة.<div><a class="ext" target="_blank" href="https://humsc.net/courses/obstetrics-and-gynecology-1?batch=yaqeen&amp;tab=extras">ملفات يقين على HUMSC</a></div></div>
+    <div class="card"><h3>أصحاب ملفات السنوات والهيستوري</h3>Mereen (OBGYN by Mereen)، دفعة Healing (Comprehensive miniOSCE)، ويزن (Yazan's Checklists للهيستوري والأورال والفحص).</div>
+    <div class="card"><h3>درايف Clinical Years (4-6)</h3>أرشيف سنوات الفاينل والميني والأورال من الدفعات السابقة.<div><a class="ext" target="_blank" href="https://drive.google.com/drive/folders/1iTL8NBKgLyufXn2ulwbHbRN9zVGTCu4p">Obs &amp; Gyne folder</a></div></div>
+    <div class="card"><h3>طلاب دفعة حياة</h3>الأسئلة اللي كتبوها بعد ميني أوسكي النسائية (١٢ نوفمبر).<div><a class="ext" target="_blank" href="https://www.facebook.com/share/p/1LSQ6eNgFp/">منشور تجميع الأسئلة (فيسبوك)</a><a class="ext" target="_blank" href="https://t.me/c/3040362219/2368/2411">الأسئلة على جروب م.ع</a></div></div>
+    <div class="card"><h3>قناة دفعة حياة – سنة خامسة</h3>تنظيم كل روابط المادة بموضوع Obs &amp; Gyne.<div><a class="ext" target="_blank" href="https://t.me/+wbOhby8VAP4xNTBk">انضم للقناة</a></div></div>
+  </div>
+  <div class="card" id="contact"><h3>📮 تواصل معنا</h3>
+    <div class="grid g2">
+      <div><b>واتساب</b> <span class="by">(باسمك)</span><br>ملف إلك وبدك تعديل على الكريدت، رابط شغّال بديل، أو أي إشي بدك فيه رد.<div><a class="ext" target="_blank" href="https://wa.me/962788775362">واتساب <span class="ltr">+962 78 877 5362</span></a></div></div>
+      <div><b>✉️ صندوق الملاحظات</b> <span class="by">(مجهول)</span><br>شكوى، نقد، إضافة، أو تعليق. <b>بدون اسم ولا إيميل</b>، وبتقدر ترفق صور أو فيديو أو PDF.<div style="margin-top:8px"><button class="btn" data-fb>اكتب رسالة</button> <a class="ext" id="ownerbtn" target="_blank" style="display:none" href="#">🔒 صندوق الوارد (للمشرف)</a></div></div>
+    </div></div>
+  <div class="next" data-go="home"><div><small>رجوع</small><b>للشجرة</b></div><span class="arr">←</span></div>
+</section>
+
+</main>
+
+<div class="npanel" id="npanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>آخر الإشعارات</b><button class="chip" onclick="go('notifs')">عرض الكل</button></div><div id="nlist"></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="pal" id="pal">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>🧩 القطع</h3><button class="iconbtn" id="palx">✕</button></div>
+  <p class="by">اكبس + لتضيف القطعة للأسبوع المختار. القطع الباهتة موجودة بخطتك.</p>
+  <label class="by">أضيف على: <select id="palw"></select></label>
+  <div class="tabs" id="paltabs"><button class="chip on" data-t="lec">محاضرات</button><button class="chip" data-t="task">مهام ومراجعة</button><button class="chip" data-t="cust">مهمة خاصة</button></div>
+  <div id="palbody"></div>
+  <div class="by" style="margin-top:12px"><span class="tg must" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> إجباري · <span class="tg core" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> أساسي مساعد · <span class="tg add" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> تكميلي · <span class="tg opt" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> اختياري</div>
+</aside>
+<div class="modal" id="genm"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">✨ سوّي لي خطة</h3><button class="iconbtn" data-genx>✕</button></div>
+  <div class="gq"><h4>١. كيف بتدرس عادة؟</h4><div class="gopts" data-q="r">
+    <button class="gopt" data-v="reg"><b>أول بأول</b>شوي كل يوم، ومنتظم من البداية</button>
+    <button class="gopt" data-v="mid"><b>على دفعات</b>بتدرس بقوة كم يوم بالأسبوع (أو الويكند) وبترتاح الباقي</button>
+    <button class="gopt" data-v="cram"><b>زنقات آخر أيام</b>بتعتمد على آخر أسبوعين–ثلاثة قبل الامتحان</button></div></div>
+  <div class="gq"><h4>٢. شو هدفك؟</h4><div class="gopts" data-q="g">
+    <button class="gopt" data-v="high"><b>علامة عالية</b>كل الإجباري والمساعد والتكميلي</button>
+    <button class="gopt" data-v="ok"><b>علامة منيحة بجهد معقول</b>الإجباري + التفريغ وين بيلزم</button>
+    <button class="gopt" data-v="pass"><b>بدي أنجح وبس</b>الإجباري بس: سلايد، Q-file، سنوات</button></div></div>
+  <div class="gq"><h4>٣. المحاضرات اللي إلها شيت من الموقع 📘</h4><div class="gopts" data-q="m">
+    <button class="gopt" data-v="ws"><b>من شيت الموقع</b>الشيت فيه السلايدات وكلام الدكتور والتفاريغ ومحمد نبيل وأسئلة الدكتور. بتدرس منه + كويز المحاضرة بس</button>
+    <button class="gopt" data-v="src"><b>من المصادر الأصلية</b>سلايد، تفريغ، Q-file وغيرها حسب هدفك، بدون الشيت</button></div>
+    <div class="by" style="margin:4px 0 0">المحاضرات اللي لسا ما إلها شيت بتمشي على المصادر الأصلية بكل الحالات. وبتقدر تبدّل أي محاضرة لحالها من كاردها بعدين.</div></div>
+  <div class="gq"><h4>٤. من أي أسبوع بدك تبلش؟</h4><div class="by" style="margin:-4px 0 6px">الأسابيع اللي قبله بتضل فاضية، وكل المادة بتتوزع على الأسابيع الضايلة.</div><div class="gopts wkos" data-q="f" id="gfrom"></div></div>
+  <div class="gq" id="ggrpq"><h4>٥. مجموعتك</h4><div class="gp" id="ggp"></div></div>
+  <p class="by" id="gwarn"></p>
+  <div class="row" style="display:flex;gap:8px"><button class="btn" id="gdo">اعمل الخطة</button><button class="btn ghost" data-genx>إلغاء</button></div>
+</div></div>
+<div class="toast" id="toast"><span id="toastt"></span><button id="toastb" hidden>تراجع</button></div>
+
+<div class="modal" id="fbm"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">✉️ صندوق الملاحظات</h3><button class="iconbtn" data-fbclose>✕</button></div>
+  <p class="by">مجهول بالكامل: ما بينحفظ اسم ولا إيميل ولا رقم. الرسالة بتوصل لصاحب الموقع بس.</p>
+  <form id="fbf">
+    <div class="row"><label>النوع: <select id="fbk"><option>تعليق</option><option>إضافة أو اقتراح</option><option>نقد</option><option>شكوى</option><option>رابط خربان</option></select></label></div>
+    <textarea id="fbt" maxlength="20000" placeholder="اكتب رسالتك هون…"></textarea>
+    <input class="hp" id="fbhp" tabindex="-1" autocomplete="off">
+    <div class="row"><input type="file" id="fbfile" multiple><span class="flist" id="fblist">مرفقات: صور، فيديو، PDF، أي نوع. لحد ١٠ ملفات و ٢٥ ميغا مع بعض.</span></div>
+    <div class="row"><button class="btn" type="submit" id="fbsend">إرسال</button><button class="btn ghost" type="button" data-fbclose>إلغاء</button><span id="fbst" class="by"></span></div>
+  </form>
+</div></div>
+<aside class="drawer" id="drawer"></aside>
+<footer>دليل النسائية والتوليد · دفعة حياة · مبني من تجارب الدفعات اللي قبلنا 🤍</footer>
+
+<script>
+const H='https://humsc.net/download/';
+const SH=H+'5627/sheets/', RN='https://humsc.net/materials/extra/', QF=H+'5628/q-based-files/';
+const sheets={
+ labor:[SH+'67668/normal-abnormal-labor-1.pdf','Normal & Abnormal Labor'],
+ hem:[SH+'66223/obstetric-hemorrhage-aphpph-1.pdf','Obstetric Hemorrhage (APH+PPH)'],
+ prom:[SH+'66273/prom-pprom-preterm-labor-1.pdf','PROM, PPROM + Preterm'],
+ htn:[SH+'66848/hypertensive-disorders-in-pregnancy-1.pdf','Hypertensive Disorders'],
+ molar:[SH+'66237/_molar-pregnancy.pdf','Molar pregnancy'],
+ fwb:[SH+'66770/assessment-of-fetal-well-being-ctg.pdf','Fetal Well Being (+CTG)'],
+ multi:[SH+'66825/multifetal-gestation.pdf','Multifetal Gestation'],
+ sga:[SH+'66832/assessment-of-small-for-gestational-age-fetus.pdf','SGA fetus'],
+ puer:[SH+'66824/puerperium-postpartum-blues-pyrexia-1.pdf','Puerperium, Blues & Pyrexia'],
+ dm:[SH+'66224/diabetes-in-pregnancy.pdf','DM in Pregnancy'],
+ epi:[SH+'66225/epilepsy-in-pregnancy-4.pdf','Epilepsy'],
+ peri:[SH+'66227/perinatal-infections-6.pdf','Perinatal Infections'],
+ vte:[SH+'66226/hematological-disorders-vte-in-pregnancy.pdf','VTE'],
+ cr:[SH+'66251/cardiac-disease-respiratory-disorders-in-pregnancy.pdf','Cardiac + Respiratory'],
+ gi:[SH+'66354/obstetrics-made-easy-liver-andd-gastro-intestinal-d.pdf','GI disorders'],
+ uti:[SH+'66465/uti-asymptomatic-bacteruria-5.pdf','UTI & ASB'],
+ iufd:[SH+'67467/intrauterine-fetal-demise.pdf','IUFD'],
+ aub:[SH+'66247/gynecology-made-easy-menstrual-cycle-and-its-disorder-aub-recorded-discussion.pdf','Menstrual cycle & AUB (+discussion)'],
+ meno:[SH+'66267/menopause-hrt-recorded-discussion.pdf','Menopause & HRT (+discussion)'],
+ pop:[SH+'67468/pelvic-organ-prolapse-6.pdf','Pelvic Organ Prolapse'],
+ amen:[SH+'67466/amenorrhea-hirsuitism-pcos.pdf','Amenorrhea, Hirsutism & PCOS'],
+ gen:[SH+'66250/genital-infections.pdf','Genital Infections'],
+ ut:[SH+'66278/adenocarcinoma-of-the-uterine-corpus-1.pdf','Uterine CA'],
+ pub:[SH+'66490/puberty-1.pdf','Puberty']
+};
+const rand={"al": "c35b062f-0b06-40e6-93ca-b1e6d755e050", "amen": "84bfaa8a-125a-42ec-9e10-bccbc4076291", "aph": "dbebc59a-bdcd-4969-ba3a-972d1678ac3d", "fwb": "3f003800-400b-42a4-b414-5dbddf59466b", "aubd": "a7982167-5301-4007-bc2c-8fb91b704372", "endo": "daf637cd-38d7-47ff-919f-df04b9139de3", "epi": "5db2e471-ef9a-4a5c-9be6-98fd6f8199b2", "hyd": "4b7a3a56-c937-4d2e-8b04-87e9d690acee", "gtd": "d6b0e5ad-983e-48e5-9303-ed07e591eb2e", "ghx": "2632a4b9-1a82-45bb-a0aa-720ac92c5649", "htn": "f208e2f3-25ee-400d-ab1a-dc2dce22e1cf", "inf": "f1b14bbe-e3b9-454c-9b79-48af7f1086c9", "intro": "8a49a303-6167-4995-b527-b27cf312177a", "gi": "79fc8994-367e-47b2-97d9-a51a29d11140", "nl": "7299bc47-a74a-435e-bd27-232ac1f71bef", "pop": "21daf286-6278-44f3-972a-cd1975759ce2", "peri": "068423a7-06bf-4dbe-ae93-f6e63e94d479", "post": "71b183ca-3e0d-4378-8cbe-1bb5cb33d79e", "pph": "10d168b0-29c3-4907-bf3c-a67be9df548d", "prom": "4210b1b6-2eec-47b7-88f2-b6a13d1ae7bf", "pre": "8395301c-db90-4b9c-ac5b-ce0d73a16afe", "pub": "28f26a17-3096-44d0-bafe-feca082945c3", "uti": "180ac4a4-0483-413a-8443-1e5bbe04272c"};
+/* our comprehensive lecture sheets, by lecture index in L */
+const WS={0:'sheets/OBGYN-Sheet-01-History-and-Examination.pdf',1:'sheets/OBGYN-Sheet-02-Hypertensive-Disorders.pdf',4:'sheets/OBGYN-Sheet-03-Liver-and-GI-Disease.pdf',8:'sheets/OBGYN-Sheet-04-Antepartum-Haemorrhage.pdf',9:'sheets/OBGYN-Sheet-05-Postpartum-Haemorrhage.pdf',10:'sheets/OBGYN-Sheet-06-Diabetes-in-Pregnancy.pdf',7:'sheets/OBGYN-Sheet-07-Gynaecological-History-and-Examination.pdf',2:'sheets/OBGYN-Sheet-Gestational-Trophoblastic-Disease.pdf',3:'sheets/OBGYN-Sheet-Epilepsy-in-Pregnancy.pdf',5:'sheets/OBGYN-Sheet-Perinatal-Infections.pdf',6:'sheets/OBGYN-Sheet-UTI-and-Asymptomatic-Bacteriuria.pdf',14:'sheets/OBGYN-Sheet-Genital-Infections.pdf',11:'sheets/OBGYN-Sheet-Cardiac-Disease-in-Pregnancy.pdf',12:'sheets/OBGYN-Sheet-Respiratory-Disorders-in-Pregnancy.pdf',13:'sheets/OBGYN-Sheet-Thromboembolic-Disease-in-Pregnancy.pdf',22:'sheets/OBGYN-Sheet-Physiological-Changes-of-Pregnancy.pdf',23:'sheets/OBGYN-Sheet-Multifetal-Gestation.pdf',24:'sheets/OBGYN-Sheet-SGA-and-FGR.pdf',25:'sheets/OBGYN-Sheet-IUFD-and-Stillbirth.pdf',26:'sheets/OBGYN-Sheet-Puerperium-and-Postpartum-Blues.pdf',27:'sheets/OBGYN-Sheet-Early-Pregnancy-and-Ectopic.pdf',28:'sheets/OBGYN-Sheet-Puberty.pdf',29:'sheets/OBGYN-Sheet-Amenorrhoea.pdf',30:'sheets/OBGYN-Sheet-PCOS.pdf',31:'sheets/OBGYN-Sheet-Hirsutism.pdf',32:'sheets/OBGYN-Sheet-Infertility.pdf',33:'sheets/OBGYN-Sheet-Menstrual-Cycle-and-AUB.pdf',34:'sheets/OBGYN-Sheet-Menopause-and-HRT.pdf',35:'sheets/OBGYN-Sheet-Contraception.pdf',36:'sheets/OBGYN-Sheet-LUTS-and-Incontinence.pdf',37:'sheets/OBGYN-Sheet-Pelvic-Organ-Prolapse.pdf',38:'sheets/OBGYN-Sheet-Endometriosis-and-Adenomyosis.pdf',39:'sheets/OBGYN-Sheet-Cervical-Cancer.pdf',40:'sheets/OBGYN-Sheet-Ovarian-Cysts.pdf',41:'sheets/OBGYN-Sheet-Ovarian-Cancer.pdf',42:'sheets/OBGYN-Sheet-Endometrial-Cancer.pdf',43:'sheets/OBGYN-Sheet-Vulvar-Cancer.pdf',44:'sheets/OBGYN-Sheet-Fibroids-and-Endometrial-Hyperplasia.pdf',15:'sheets/OBGYN-Sheet-Normal-Labour.pdf',16:'sheets/OBGYN-Sheet-Abnormal-Labour.pdf',17:'sheets/OBGYN-Sheet-Fetal-Wellbeing.pdf',18:'sheets/OBGYN-Sheet-PROM-PPROM.pdf',19:'sheets/OBGYN-Sheet-Preterm-Labour.pdf',20:'sheets/OBGYN-Sheet-Post-term-and-IOL.pdf',21:'sheets/OBGYN-Sheet-Hydrops-Fetalis.pdf'};
+const docs={
+ moath:{n:'د. معاذ بني هاني',qnOn:'Epilepsy in pregnancy',q:QF+'66230/dr-moath-questions-file.pdf',qn:'صفحة ٢٥، سؤال الـ AED: الملف حاطط <b><bdi>Distal digital and nail hypoplasia</bdi></b> تحت <bdi>Q14 (Major abnormalities)</bdi>، والصح إنها <b>Minor</b> (<bdi>Q15</bdi>).<br>الـ Minor: <bdi dir="ltr">hypertelorism, flat nasal bridge, low-set ears, epicanthic folds, long philtrum, distal digital &amp; nail hypoplasia</bdi>.<br>الـ Major: <bdi dir="ltr">microcephaly, cleft lip/palate, NTDs, congenital heart defects, IUGR, developmental delay</bdi>.',note:'بيركّز على الـ medical disorders in pregnancy. الدوام معه مفيد والدكتور منيح (مستشفى الزرقاء الحكومي).'},
+ hadeel:{n:'د. هديل الرواحنة',q:QF+'66491/dr-hadeel-obs.pdf',note:'محاضراتها ممتازة وكافية، وبتحب تسأل management. شوي شديدة، وبتركّز على كتابة الهيستوري والفيزيكال.'},
+ murad:{n:'د. مراد الربضي',q:QF+'66861/dr-murad.pdf',note:'مختص fetal & maternal medicine (مستشفى الزرقاء الحكومي).'},
+ rami:{n:'د. رامي الكيلاني',q:QF+'67465/dr-rami.pdf',qn:'أسئلته مبنية على كتاب Hacker &amp; Moore، مش بس على السلايدات.',note:'أقل دكتور بدقق، بس مسؤول عن تنظيم الامتحانات وبكون عصبي فيها، فامشوا زي ما بحكي. محاضراته خفيفة وعليها أسئلة كثير. الدفعات السابقة درست مواضيعه من كتاب Hacker & Moore.'},
+ firas:{n:'د. فراس الرشود',q:QF+'66863/dr-firas-gyne.pdf',note:'أخصائي عقم وأطفال أنابيب. بيضيف حكي كثير مش موجود بالسلايدات، فلازم تسمع التسجيل أو تقرا التفريغ. بدقق على الطلاب وبحب يعلّم.'},
+ fida:{n:'د. فداء العسلي',q:QF+'66862/dr-fedaa-gyne.pdf',qn:'ما بيشمل ملفات الـ discussion، فادرسها من سلايداتها.',note:'محاضراتها مرتبة وأساسية. كل محاضرة إلها تسجيل من الدكتورة لازم تحضروه قبل، وبعدين جلسة discussion معها بسيناريوهات بتحاكي الامتحان.'},
+ hamzah:{n:'د. حمزة العموش',q:QF+'75113/dr-hamzeh-gyne.pdf',qnOn:'Pelvic organ prolapse',qn:'ناقصه تفاصيل POP staging، خدها من السلايدات.',note:'بيركّز على التهبيطة وأعراض الجهاز البولي، وبيعطي cervical cancer و endometriosis.'},
+ dima:{n:'د. ديمة زغاري',q:QF+'67463/dr-dima-gyne.pdf',note:'أخصائية Oncology. شرحها منيح وكافي.'}
+};
+// t=title, d=doc, s=side, w=stars, g=qbank group, sh=sheet, rn=rand, x=desc
+const L=[
+ {t:'Obs History & Exam (introductory)',d:'moath',s:'obs',w:3,g:'Normal Pregnancy & Antenatal',x:'أول محاضرة بالروتيشن. كيف تاخد هيستوري وفحص لحامل. بتحتاجها أول يوم بالدوام وللوج بوك (competency).'},
+ {t:'Hypertensive disorders in pregnancy',d:'moath',s:'obs',w:4,g:'Maternal Medicine',sh:'htn',rn:'htn',x:'Gestational HTN، preeclampsia، eclampsia، HELLP: التعريفات بالأرقام، الـ management، والـ MgSO4. من أثقل المواضيع.'},
+ {t:'GTD (Molar pregnancy)',d:'moath',s:'obs',w:3,g:'Early Pregnancy & Loss',sh:'molar',rn:'gtd',x:'Complete ضد partial mole، الـ hCG follow-up، والـ GTN.'},
+ {t:'Epilepsy in pregnancy',d:'moath',s:'obs',w:1,g:'Maternal Medicine',sh:'epi',rn:'epi',x:'AEDs والتشوهات (major ضد minor)، والـ folic acid.'},
+ {t:'Liver & GI disease',d:'moath',s:'obs',w:2,g:'Maternal Medicine',sh:'gi',x:'ICP، AFLP، hyperemesis، وغيرها.'},
+ {t:'Perinatal infections',d:'moath',s:'obs',w:3,g:'Postpartum & Perinatal',sh:'peri',x:'TORCH، GBS، HIV، HBV… وإلها جدول مقارنة جاهز من رند (تحت بالتكميلي).'},
+ {t:'UTI & Asymptomatic bacteriuria',d:'moath',s:'obs',w:1,g:'Maternal Medicine',sh:'uti',rn:'uti',x:'ASB screening وعلاجه، و pyelonephritis.'},
+ {t:'Gyne History & Exam (introductory)',d:'hadeel',s:'gyn',w:3,g:'Benign Gynecology',rn:'ghx',x:'كيف تاخد هيستوري وفحص Gyne. ضروري للدوام والأورال.'},
+ {t:'APH',d:'hadeel',s:'obs',w:4,g:'Labor, Delivery & Emergencies',sh:'hem',rn:'aph',x:'Placenta previa ضد abruption، الـ approach، والـ anti-D. إجا كيس عليه بالميني.'},
+ {t:'PPH',d:'hadeel',s:'obs',w:2,g:'Labor, Delivery & Emergencies',sh:'hem',rn:'pph',x:'الـ 4Ts، الـ management خطوة بخطوة، الأدوية وموانعها، و blood products. إجا كيس بالميني.'},
+ {t:'Diabetes in pregnancy',d:'hadeel',s:'obs',w:3,g:'Maternal Medicine',sh:'dm',x:'الـ OGTT وتفسيره (IADPSG)، والـ targets حسب السلايد: fasting أقل من 5 mmol/L و 2hr أقل من 7 mmol/L. بعدين metformin ثم insulin. إجا كيس بالميني.'},
+ {t:'Cardiac disease in pregnancy',d:'hadeel',s:'obs',w:3,g:'Maternal Medicine',sh:'cr',x:'التغيرات الفسيولوجية، الـ high-risk lesions، والولادة.'},
+ {t:'Respiratory disorders in pregnancy',d:'hadeel',s:'obs',w:1,g:'Maternal Medicine',sh:'cr',x:'Asthma وغيره بالحمل. تفريغها الوحيد عند عبد الرحمن العموش، وشيت وريد (Cardiac + Respiratory) وحزمة محمد نبيل بيغطوها.'},
+ {t:'VTE in pregnancy',d:'hadeel',s:'obs',w:2,g:'Maternal Medicine',sh:'vte',x:'Risk assessment، الـ prophylaxis، والتشخيص والعلاج (LMWH).'},
+ {t:'Genital infections',d:'hadeel',s:'gyn',w:3,g:'Urogynecology & Infections',sh:'gen',x:'BV، candida، trichomonas، PID… وإلها جدول مقارنة جاهز من رند (تحت بالتكميلي).'},
+ {t:'Normal labour',d:'murad',s:'obs',w:5,g:'Labor, Delivery & Emergencies',sh:'labor',rn:'nl',x:'مراحل الولادة، الـ mechanism، والـ partogram. أساس كل الـ Obs.'},
+ {t:'Abnormal labour',d:'murad',s:'obs',w:5,g:'Labor, Delivery & Emergencies',sh:'labor',rn:'al',x:'الـ 3Ps، prolonged labour، malpresentation، و shoulder dystocia. من أثقل المحاضرات.'},
+ {t:'Assessment of fetal wellbeing',d:'murad',s:'obs',w:3,g:'Fetal Medicine & Surveillance',sh:'fwb',rn:'fwb',x:'CTG بالتفصيل، BPP، و Doppler.'},
+ {t:'PPROM',d:'murad',s:'obs',w:1,g:'Labor, Delivery & Emergencies',sh:'prom',rn:'prom',x:'التشخيص، و expectant ضد delivery، والمضادات الحيوية.'},
+ {t:'Preterm labour',d:'murad',s:'obs',w:3,g:'Labor, Delivery & Emergencies',sh:'prom',rn:'pre',x:'الـ management بالترتيب: steroids، MgSO4، tocolytics. إجا أورال عليه.'},
+ {t:'Post-term & IOL',d:'murad',s:'obs',w:2,g:'Labor, Delivery & Emergencies',x:'Bishop score وطرق الـ induction.'},
+ {t:'Fetal hydrops',d:'murad',s:'obs',w:2,g:'Fetal Medicine & Surveillance',rn:'hyd',x:'Immune (Rh iso-immunization، anti-D) ضد non-immune.'},
+ {t:'Physiological changes of pregnancy',d:'rami',s:'obs',w:3,g:'Normal Pregnancy & Antenatal',x:'تغيرات كل جهاز بالأرقام. ادرسها بالأسبوع الأول لأنها أساس باقي الـ Obs.'},
+ {t:'Multifetal gestation',d:'rami',s:'obs',w:3,g:'Fetal Medicine & Surveillance',sh:'multi',x:'Chorionicity، TTTS، والـ delivery. <b>مهمة بالميني أوسكي.</b>'},
+ {t:'SGA & FGR',d:'rami',s:'obs',w:3,g:'Fetal Medicine & Surveillance',sh:'sga',x:'التعريف، الأسباب، المتابعة بالـ Doppler، والتوقيت.'},
+ {t:'IUFD / Stillbirth',d:'rami',s:'obs',w:1,g:'Fetal Medicine & Surveillance',sh:'iufd',x:'الأسباب، الـ workup، و management الولادة.'},
+ {t:'Puerperium & Postpartum blues',d:'rami',s:'obs',w:3,g:'Postpartum & Perinatal',sh:'puer',x:'التغيرات بعد الولادة، الـ pyrexia، blues ضد depression ضد psychosis.'},
+ {t:'Early pregnancy complications & EP',d:'firas',s:'obs',w:2,g:'Early Pregnancy & Loss',x:'أنواع الإجهاض والـ ectopic: التشخيص والـ criteria للـ management. مرّ على سلايدات د. لبنى البطاينة كمان (من دفعة وريد، رابطها تحت)، فيها criteria مهمة.'},
+ {t:'Puberty',d:'firas',s:'gyn',w:1,g:'Menstrual & Reproductive Endocrinology',sh:'pub',x:'Precocious ضد delayed puberty.'},
+ {t:'Amenorrhea',d:'firas',s:'gyn',w:1,g:'Menstrual & Reproductive Endocrinology',sh:'amen',x:'Primary ضد secondary، والـ approach. إجا كيس AIS بالميني.'},
+ {t:'PCOS',d:'firas',s:'gyn',w:2,g:'Menstrual & Reproductive Endocrinology',sh:'amen',x:'Rotterdam criteria والعلاج حسب الهدف.'},
+ {t:'Hirsutism',d:'firas',s:'gyn',w:2,g:'Menstrual & Reproductive Endocrinology',sh:'amen',x:'Hirsutism ضد virilism، والأسباب والـ workup.'},
+ {t:'Infertility',d:'firas',s:'gyn',w:3,g:'Reproductive Medicine',rn:'inf',x:'الـ workup للزوجين، والـ ovulation induction، والـ ART.'},
+ {t:'Menstrual cycle & AUB',d:'fida',s:'gyn',w:5,g:'Menstrual & Reproductive Endocrinology',sh:'aub',x:'فسيولوجيا الـ cycle، والـ AUB (PALM&#8209;COEIN) والـ management. اسمع تسجيل المحاضرة أول، وبعدين سلايدات الـ discussion. وقبلها كلها شوف فيديو د. نادين للـ cycle.'},
+ {t:'Menopause & HRT',d:'fida',s:'gyn',w:4,g:'Menstrual & Reproductive Endocrinology',sh:'meno',x:'الأعراض، الـ HRT (indications وموانع)، والبدائل. تسجيل المحاضرة وبعدين سلايدات الـ discussion.'},
+ {t:'Contraception',d:'fida',s:'gyn',w:4,g:'Reproductive Medicine',x:'الطرق، الـ UKMEC، الـ missed pills، والـ EC. تسجيل المحاضرة، سلايدات الـ discussion، وفيديو أحمد معاذ. إجا كيس بالميني.'},
+ {t:'LUTS / Urinary incontinence',d:'hamzah',s:'gyn',w:4,g:'Urogynecology & Infections',x:'Stress ضد urge، و urodynamics interpretation.'},
+ {t:'Pelvic organ prolapse',d:'hamzah',s:'gyn',w:3,g:'Urogynecology & Infections',sh:'pop',rn:'pop',x:'الأنواع و <b>POP staging بالتفصيل</b> من السلايدات. إجا كيس بالميني.'},
+ {t:'Endometriosis & Adenomyosis',d:'hamzah',s:'gyn',w:3,g:'Benign Gynecology',rn:'endo',x:'Chronic pelvic pain، والتشخيص والعلاج.'},
+ {t:'Cervical cancer',d:'hamzah',s:'gyn',w:3,g:'Gyne Oncology',x:'Screening، CIN، HPV، و staging.'},
+ {t:'Ovarian cysts',d:'dima',s:'gyn',w:2,g:'Gyne Oncology',x:'Functional ضد neoplastic، والـ accidents (torsion، rupture).'},
+ {t:'Ovarian cancer',d:'dima',s:'gyn',w:2,g:'Gyne Oncology',x:'Risk factors، tumor markers، RMI، و staging.'},
+ {t:'Adenocarcinoma of the uterine corpus',d:'dima',s:'gyn',w:2,g:'Gyne Oncology',sh:'ut',x:'Endometrial CA: الـ risk factors، PMB، والـ staging.'},
+ {t:'Vulvar cancer',d:'dima',s:'gyn',w:2,g:'Gyne Oncology',x:'الـ risk factors (VIN، lichen sclerosus، HPV)، الـ presentation، والـ staging والعلاج. ما إلها شيت، ولا تسجيل على يوتيوب اللجنة لأي دفعة.'}
+];
+/* ---- extra links per lecture: mn = Year 5 (M.N.) post (recording+slides+sheets+quiz), gm = Gemini quiz, rn = Rand transcript key, rd = transcript on Drive, ru = other transcript url ---- */
+
+const EX={
+ 'Obs History & Exam (introductory)':{mn:181,gm:'bb2777ad5ea9'},
+ 'Hypertensive disorders in pregnancy':{mn:186,gm:'7ca036a96907'},
+ 'GTD (Molar pregnancy)':{mn:234,gm:'defd03ab192c'},
+ 'Epilepsy in pregnancy':{mn:244,gm:'95a03c6b6262'},
+ 'Liver & GI disease':{mn:191,gm:'04577a70ac20',rn:'gi'},
+ 'Perinatal infections':{mn:229,gm:'ff04f4e4c39b',rn:'peri'},
+ 'UTI & Asymptomatic bacteriuria':{mn:239,gm:'eb36167ca8ff'},
+ 'Gyne History & Exam (introductory)':{mn:212},
+ 'APH':{mn:197,gm:'5eeed337ec97'},
+ 'PPH':{mn:202,gm:'3f2687a02e5e'},
+ 'Diabetes in pregnancy':{mn:207,gm:'1349f81e9dee'},
+ 'Cardiac disease in pregnancy':{mn:262,gm:'e0b888b04b48'},
+ 'Respiratory disorders in pregnancy':{mn:268,gm:'2afe05a60fd2'},
+ 'VTE in pregnancy':{mn:256,gm:'93c323125333'},
+ 'Genital infections':{mn:251,gm:'85a1895aaf64'},
+ 'Normal labour':{mn:276,gm:'04c1b0125187'},
+ 'Abnormal labour':{mn:282,gm:'d1c1012afc30'},
+ 'Assessment of fetal wellbeing':{mn:307,gm:'ab52073b1dbb'},
+ 'PPROM':{mn:292,gm:'41700d2c108c'},
+ 'Preterm labour':{mn:287,gm:'22c38bf856c2'},
+ 'Post-term & IOL':{mn:301,gm:'decbc281742a'},
+ 'Fetal hydrops':{mn:429},
+ 'Physiological changes of pregnancy':{mn:316,gm:'419cf8a9f2c1'},
+ 'Multifetal gestation':{mn:328,gm:'22bf34100402'},
+ 'SGA & FGR':{mn:334,gm:'76c973f9c8aa'},
+ 'IUFD / Stillbirth':{mn:341,gm:'23967567e3c3'},
+ 'Puerperium & Postpartum blues':{mn:347,gm:'8fbe49e5feda'},
+ 'Early pregnancy complications & EP':{mn:468,gm:'dd4231553eb5',rd:'160_oX9J6-UCSCcvyTXTtDwOum3hXbSdu'},
+ 'Puberty':{mn:440,gm:'5f4b134c8c46',rn:'pub'},
+ 'Amenorrhea':{mn:446,gm:'1eba834c461f',rn:'amen'},
+ 'PCOS':{mn:458,gm:'2de633207435',rd:'1GvfGPL3Dt64Q-FF8aLL1kDZUza8WIxVA'},
+ 'Hirsutism':{mn:463,gm:'b0d1cb267fae',rd:'1q5ERdhWmXB86gXONaNtCvUkPTmMj5HXs'},
+ 'Infertility':{mn:398,gm:'c3acc7c5bdc2'},
+ 'Menstrual cycle & AUB':{mn:358,gm:'e0e930a468f7',gm2:'5b3222307998',rn:'aubd',rnp:'AUB discussion',tg:2448},
+ 'Menopause & HRT':{mn:380,gm:'d1596a7c4509',tg:2447},
+ 'Contraception':{mn:374,gm:'a3233cb634b3',tg:2446,vid:'https://t.me/c/4324406653/3/254'},
+ 'LUTS / Urinary incontinence':{mn:408,gm:'6154b9d964f0',rd:'1I0ZoP4f52cX0Q6kvvgD3T1XUR1Hbr0t8'},
+ 'Pelvic organ prolapse':{mn:413,gm:'6231f780cb27'},
+ 'Endometriosis & Adenomyosis':{mn:419,gm:'3db483986a51'},
+ 'Cervical cancer':{mn:424,gm:'932bd62229a6',rd:'11tl2DgAY-hAZIlAJ3C950tYyc1FBaoL7'},
+ 'Ovarian cysts':{mn:513,gm:'3de317e44152',rd:'1e4B_jc8ajfe0o8CzNTdW6LBKDV-wzC2T'},
+ 'Ovarian cancer':{mn:513,gm:'36480f7d19dd',rd:'1-SxCt5TUGaiL6jIyXscJaTURrJmcEMlS'},
+ 'Adenocarcinoma of the uterine corpus':{mn:513,gm:'663e145e4fae',rd:'13_NhgU6T7tv7vgKNEtptcAbmxxAoRzA5'},
+ 'Vulvar cancer':{mn:513,gm:'22aa0ff21eee'}
+};
+L.push({t:'Uterine fibroids & Endometrial hyperplasia',d:'dima',s:'gyn',w:2,g:'Gyne Oncology',mn:526,x:'د. ديمة حكت ببداية المحاضرة إنه هالموضوعين بتدرسوهم من الكتاب (Hacker &amp; Moore, Chapter 19). محمد نبيل جهّز الـ Chapter وشيتات مرتبة إلهم.'});
+L.forEach(l=>{const e=EX[l.t]; if(e){Object.assign(l,e)}});
+/* per-lecture HUMSC slide files (batch Hayat) and committee YouTube recordings, by L index (verified on humsc.net) */
+const SLX={"0": [["7bb88c20-377f-4dd9-b114-5f520e9c04fd", ""]], "1": [["f01b342d-55c0-4bd8-8202-1f794c39d547", ""]], "2": [["e7039b4b-06dc-4756-b471-e273152ba0ac", ""]], "3": [["fa656165-9dee-4096-b93a-886d8917bc76", ""]], "4": [["d1d6c04d-7860-439d-addd-c8005f80ddca", ""]], "5": [["e3785ce9-5c89-4357-8f6e-b331ed68aabb", ""]], "6": [["c8e20eb4-3c32-4cb2-9467-936be32de1f4", ""]], "7": [["743e82af-2efa-4aa6-a11b-0ce179ba69dd", ""]], "8": [["df6daeae-c6d3-477d-88a0-a436be267c03", ""]], "9": [["73eab116-fc57-4c25-b873-b7919e6602be", ""]], "10": [["457edcbd-e320-43c8-9ac3-244922677090", ""]], "11": [["aadf5e68-41a5-466a-ab30-60978fe17246", ""]], "12": [["2655d2a5-0244-4e1a-ae53-d56b88ecae17", ""]], "13": [["945cea0e-0a1e-4f25-9bda-2055e615c36a", ""]], "14": [["021ed7e7-cb76-42e0-99d9-1094c852ec65", ""]], "15": [["da4a2637-fa51-4299-a549-4ee08147e164", ""]], "16": [["31482b24-0909-4d3c-a34a-95ee4e68ed9a", ""]], "17": [["8c4dcfcb-37d6-4bde-978a-8ad9f48ddbbd", ""]], "18": [["ddaf78f4-c5c4-4b27-8eb4-5f92807e66f4", ""]], "19": [["743c5088-b96e-4ca1-8692-c147eb36aa72", ""]], "20": [["cffe531e-c813-43eb-8c8a-8cc584d2ef76", ""]], "21": [["492fde5b-ca57-48fc-b991-5232784685de", ""]], "22": [["0f20a1ad-781d-4955-abab-1e15fcbbe352", ""]], "23": [["8d9a443d-ec27-43df-9fd6-19e63cb00b95", ""]], "24": [["275672f9-975a-4062-a277-bed2d044a522", ""]], "25": [["8e2426d4-5ac3-4829-939b-83a2aa363b92", ""]], "26": [["00455020-d595-47c8-93a6-55efb6f97f1d", ""]], "27": [["c2ce940d-ef03-45b9-b1d0-23dd61bcde6d", ""]], "28": [["c6d814b5-6170-4329-a8dd-c75f60b4eef3", ""]], "29": [["aea9d773-b54c-4c66-9438-ea5c4bf190e8", ""]], "30": [["be8a5dc0-0bbc-47c7-8a46-c7379184e011", ""]], "31": [["fadb807a-9a81-4af3-9bd4-d5bb0384cfac", ""]], "32": [["1e783f43-6838-4516-8317-9c3b5808346f", ""]], "33": [["019c08bc-56a3-44bb-a9fd-51cbabc0ed38", "Menstrual cycle"], ["17ff9450-ceb6-404f-8eab-69ab26c868c2", "AUB discussion"]], "34": [["24ffc1f5-6b23-4314-881c-60cf5300b05b", "Menopause"], ["f83276f8-a4dd-451c-8b4f-a2ee8fd95398", "Menopause discussion"]], "35": [["071f8726-1500-4d75-b692-f25b43947daf", "Contraception"], ["bdfa466d-1af5-41d1-a767-d8aa6fc0a944", "Contraception discussion"]], "36": [["9d88c746-6096-4244-bae6-ccbfa9e70f42", ""]], "37": [["4083dfd3-5ccc-4c1b-be7f-90d16e561f3f", ""]], "38": [["92c8d098-510e-44a2-aa20-d60be9b5f8f0", ""]], "39": [["a3782459-b380-402b-bcfd-22b1e60500f2", ""]], "40": [["200f3147-ff5b-4129-abe2-4cc862122ca8", ""]], "41": [["26fdf2ca-7732-4312-8b27-a524e2f64cb8", ""]], "42": [["3ce6e52a-7f7f-4301-b3bf-3a6278b5df21", ""]], "43": [["1fc8015f-05ae-4084-a4d8-99e44ac411ae", ""]]};
+const YTX={"0": [["xAKSTG_MzW4", ""]], "1": [["uh8PnCmwhE0", ""]], "4": [["v3f2RFTj_WI", ""]], "8": [["q4jyqzU2Ldc", ""]], "9": [["cncaUk4z28M", ""]], "7": [["32KV5SvyrPE", ""]], "10": [["oRxkDTlbElk", ""]], "5": [["j8AcJh4gQ7Q", ""]], "2": [["ywBLQLILaHI", ""]], "3": [["IlPQ0sOAWGA", ""]], "6": [["5pfm_7TS2rs", ""]], "16": [["unilKOYQcsw", ""]], "19": [["ZQRjIfmjEIQ", ""]], "18": [["qq0uJECRZyI", ""]], "20": [["p-tKOBzIEC0", ""]], "14": [["K4ZfGwrJvyI", ""]], "13": [["Wfq8rMkixNo", ""]], "11": [["FzQx8PJTg8k", ""]], "12": [["a6lJ5RqkLvw", ""]], "15": [["5ikvPQIm5W0", ""]], "17": [["FGveF82gFaM", ""]], "25": [["y6o23x_J6aI", ""]], "23": [["HcZTYycDH40", ""]], "22": [["iVxzmjAcnLs", ""]], "26": [["ILmZQ5HLKUw", ""]], "24": [["W4rbQaOTN0g", ""]], "33": [["B8Z9ITkKouM", "Menstrual cycle"], ["7wj4tckJ4Ls", "AUB discussion"]], "35": [["IZ4ju7zuq_U", "Contraception"], ["wYDerpB_SCw", "Contraception discussion"]], "34": [["_0Zh5fH1iFw", "Menopause"], ["y2yxRHo5z_E", "Menopause discussion"]], "32": [["tH76gR3kDCE", ""]], "29": [["uTFk3QYey6s", ""]], "27": [["iep_4myTto0", ""]], "31": [["f1x4JVKM9kI", ""]], "28": [["xwLv5DmhOIw", ""]], "30": [["MqRPHUHBOp0", ""]], "36": [["Jq0wFxharQ4", ""]], "37": [["QfrvO-ApoNI", ""]], "38": [["DrGNKKqGjyE", ""]]};
+L.forEach((l,i)=>{l.slx=SLX[i]||[];l.yt=YTX[i]||[]});
+/* from previous batches (verified) */
+const YTO={21:[['RwKbsg7AFXw','وريد','']],39:[['CCTfy-PlnUg','وريد','']],40:[['ms_Q3uKa-gQ','أثر','']],41:[['plOVNigPJmI','أثر','']],42:[['SqUT5jSQH6s','أثر','']],44:[['nv_gFUb7XbU','أثر','محاضرة الرحم كاملة']]};
+const XO={23:[['fcdaa6b4-c4d3-4b2d-87ac-ff9115532444','']],24:[['b1e2abc9-21b7-4404-b1d2-1b3bd5af1d24','']],26:[['8979d0fc-0931-4b14-acfc-c871f7009911','']],42:[['ae501c58-91e3-4e68-bcd3-091bbf6d1833','مشترك مع Vulvar cancer']],43:[['ae501c58-91e3-4e68-bcd3-091bbf6d1833','مشترك مع Uterine corpus']],44:[['a649499c-c6e3-4d9e-9c5e-8c03ea39f845','Fibroids'],['5639f92c-f486-4e0a-be47-08fba3ba66ad','مشترك: Fibroids + UTI + AUB + wound infection']]};
+const OD={43:[['11KkKSjO-MAIl7OLQLnZB_hAqtW-TSO13','سلايدات عليها نوتس من المحاضرة (دفعة قديمة 2022 · ما في أحدث)']],44:[['1EtoEmxByfK--GLLEtWd9tybZdOExyVZL','نوتس قديمة: Endometrial hyperplasia (دفعة قديمة 2022 · ما في أحدث)']]};
+L.forEach((l,i)=>{l.yo=YTO[i]||[];l.xo=XO[i]||[];l.od=OD[i]||null});
+/* Batool (Wareed) transcripts: drive file ids */
+const BT={
+ 'Obs History & Exam (introductory)':[['1K1jNGMn6C8KAcChM8cU3Rs-7-usZZrH0','Introduction to Obs & Gyn']],
+ 'GTD (Molar pregnancy)':'1R0068TXzjGj864geo-H-vuffUwFI180y','Epilepsy in pregnancy':'1l37uEIt9_wWhlORyI1IC2xKajcEQaQAh',
+ 'Liver & GI disease':'1nfTZRKr9QpQF4O3Qhru5Q5NVIiSLOWxR','Perinatal infections':'1qIGonCbP9a4mJ53NaIhHMEWUFZtvyCLG',
+ 'UTI & Asymptomatic bacteriuria':'1QR4Cc9VSMDo3qzSG2ByFvrTU1CUaf61o','Gyne History & Exam (introductory)':[['1CzDs5Sn-Ejv57L2lNjHjfa_XamX1yJuB','!📖 من بتول: الهيستوري والفحص من كتاب Macleod']],
+ 'APH':'1r18iusJf6_IAADB9t3cMOyKEbQ7NnRnU','PPH':'1o1tSEGDMg6dNPle2jjxc5US8bjGBEnJE','Diabetes in pregnancy':'1F-6bdslS-cKD_s_6du6BB10Cgaqr0ZR_',
+ 'Cardiac disease in pregnancy':'1u0lj4fdBah9D4y8Y_Il6gFSe_f-SaIQZ','VTE in pregnancy':'1XCynDR9EAEPjVxNHAh1yAw8NBJO2_sVU',
+ 'Genital infections':'1V2ihktlXDqTi-tbpYUol_0HPWWGvDnIU','Normal labour':'1N3kSSpftlZMALvdlLvoDT4jFlTBqkzXW','Abnormal labour':'1v7yAmyPR6qn5ajgDFWDahUZEd8Wy3cAU',
+ 'Assessment of fetal wellbeing':'1piC7q2W1tXWZxgG9D7fvfCH5KY1Q4rZs','PPROM':'1U33gxhN9Ym4Bd5oLrBrMwwdpzsoXRxQv','Preterm labour':'18VNd0IPI2LLsix_WAw5NXvnQcP_wf4gQ',
+ 'Post-term & IOL':'1icTq6FmvQzgAB7GqSYYgj4PHa5ZGjZcr','Fetal hydrops':'1ZdqnPX9lMB7WWpQXbKi4TeFnQGXxEKfK','Physiological changes of pregnancy':'15qMNHIvXzuL-bYaNhBBTWL-RBYjh37Lf',
+ 'Early pregnancy complications & EP':[['19wth6BMYcbBfee0YHV-F-2c_yQI2UTjc','Miscarriage & EP (محاضرة د. لبنى)']],
+ 'Menstrual cycle & AUB':[['1CkoOpstwbCZka4LubBG7Z-RJgeVmP8ZH','Menstrual cycle'],['1PYsFgFG5DaZkFhxAU_RmgTJY60CuUZUN','AUB discussion']],
+ 'Menopause & HRT':[['1stEFBA9e0d1mUmJ2bnhgZrObEPeX5SNk','Menopause discussion']],'Contraception':[['11ZxiYMIDGwR4ulPNcdyxTUvqUPKSBQG2','Contraception discussion']],
+ 'LUTS / Urinary incontinence':'1x9EI9qJl9Bv2IMtoBWBnvRk6tE9crQuU','Ovarian cysts':'1S--d6dQDA4MpXTShH4YMW4JI42EQJvOU','Ovarian cancer':'15Rwm68zfKdnqfitanUss69jT-rBHhVoz',
+ 'Adenocarcinoma of the uterine corpus':'1aWBLPJcvb6ekUpjwfwXsdslvUVeToYjh'
+};
+/* Abdulrahman Nidal Al-Amoush transcripts (Drive): L index -> [file id, note]; 44 also has endometrial hyperplasia */
+const AM={"0": ["1ngUOkY8oKBhWXD_5TlzUScOaJWW1YmH_"], "1": ["1iqyjosn7Jq3Ff5MSzCW3jFC4e-CkFDTL"], "2": ["1ckRaHEGSZpTY1PkwaCl7uxw9WGbNp1Z7"], "3": ["1mbPil6kv1b4Rgl8Srii7ygKM90bURwtY"], "4": ["10loDto7hwdjPB4Ob-jxFgXvUaBiidyKZ"], "6": ["18-ppGw5nSHHbyuZErYVbeBJzXFeuLkFc"], "5": ["1ZfxaeUX8HIlWxIuoTtDs0Q-tn0KbPIeX"], "7": ["1Sy-_b_Ejaw1U7EDwF4HqFpmQw4CYxKPG"], "8": ["1kh3pqMr0vnpTePNuCPkQ0HtUrDydBtL5"], "9": ["1qlajNO3_9ZqVGwtB8DaRQRMK5hdS8t7X"], "10": ["16nsQQgFUIrftc3QOafQy2FMiJZy3Jnyg"], "11": ["1JoqzMda4HUw5dkRIb-eXGLz6ppAK2q8C"], "12": ["1g2EKj29BYQnGy_4AYgRomLGU0CFpQscD"], "13": ["1vmVBZyHQK5m2lxiX9Fo3r0dLN1PFdiYI"], "14": ["18CcIbDJn07DtZZuUsrB8CHWb1kzS_sho"], "15": ["1BXmaxuqMMcfDTbtEz-ZnhJbhbE6XVcG6"], "16": ["1lSaDSX_CGOL9V5_kWieOjtwmXaeiBVQ4"], "17": ["1fUQQrQChSR3mm0Jtl2cxx3HGhnrayQqM"], "18": ["1BtQ60kjMHLt02OysdGxd9vU8F11kxsV-"], "19": ["1H79l5ARpt3YKz4aiq7mIbzpuKSB7wCtF"], "20": ["1bt6hNgcojWxiikJVd66LqjfC2iNKg3is"], "21": ["1NIhutFL9adp2Pj4VMfjFSrqA9jD9-_FX"], "22": ["1H7a7HDtTzyv9BHNUfjJhQH94FhXsRaqW"], "23": ["1GlK5cUKPSlj8GHc4dOaFtqFw2MDw7BcD"], "24": ["14HibfRrwe5_R_feNJIElk1yuv7csZaX5"], "25": ["1kqZiSW4soHcmzrI3yty31iVxsUgs-5yr"], "26": ["1YbJ2KgV5WDOyRq05gCnL10SDj5KXOdjZ"], "27": ["1An-I_vesoL-5DZ0R-iSh3d8Sw4t2AP2o"], "28": ["1n7GfPpuNVin5LVnR3XNAZpOpQYu8uZjX"], "29": ["1n2cHkNjLxLKwixsH2EsfQI3nRi82HD5g"], "30": ["1yqA46If2utoTJd7NGKftnFuPiaf141r-"], "31": ["1ZZ5wNPCq0cNCh3Wy5heq0zM5NMFNFMsR"], "32": ["1ec0kqV5pJ25Tt5zYV49VyI-ioIBZeQkK"], "33": ["1hCy8zQDEvlrkjUJgdiB9-HGvlTKqaMmn", "تسجيل 22-23"], "34": ["1AdqhqKe0FS5e1-31_fV2qTZtSluY5Qic", "تسجيل 22-23"], "35": ["16oPeU05lez1IvXCIWErb6Bj9ffYRcSz1", "تسجيل 22-23"], "36": ["1p1vagIdGXHxOAn9hpL1B6BHaRJFcDw1Y"], "37": ["1eRoE6-JHmxhBNwNbB6j_J5MD8kE0CbcU"], "38": ["1LDQnx8gkmEVJU1qgUaVE3-liO8NjuatX"], "39": ["14dGmeTaw7vc5EYLSvukupbhCyEaXyxfX"], "40": ["1roUw_GsX0WOsspd47waJBT9RkFhFW3di"], "41": ["1Zu2rHnUpUgHl5rgglO77o-MXb4Y7MMKc"], "42": ["1fAjZRdmGS5ss2XQbwMUDBwkJ2nIxgBcm"], "43": ["1Of2Utk5kXDixDk60_IwlfLxTVdNsxO5h"], "44": ["1SsEtCLOIUMLUWCqez_snIwkOZ2KnKFek", "Fibroids"]};
+const AM2={44:['18TK8FrbPEA_JFN3apdmV5-afoJS17DoE','Endometrial hyperplasia']}, AMF='https://drive.google.com/drive/folders/1YVEQksdCG0pm8SgMxHE_9KEngG_tAgwH';
+const RN_OLD=[];
+L.forEach(l=>{ if(BT[l.t]) l.bt=typeof BT[l.t]==='string'?[[BT[l.t],'']]:BT[l.t];
+  if(l.t==='Obs History & Exam (introductory)') l.rn='intro'; if(l.t==='Post-term & IOL') l.rn='post'; });
+const MNS={moath:474,hadeel:483,murad:486,rami:490,fida:537,firas:540,hamzah:543,dima:546};
+const MNO={rami:314,fida:356,dima:507};
+const MN=id=>'https://t.me/year_5_mn/16/'+id, TG=id=>'https://t.me/c/3040362219/2368/'+id, GD=id=>'https://drive.google.com/file/d/'+id+'/view', GM=id=>'https://gemini.google.com/share/'+id;
+const QB=[['Labor, Delivery & Obstetric Emergencies',104],['Maternal Medicine in Pregnancy',103],['Menstrual & Reproductive Endocrinology',69],['Urogynecology & Gynecologic Infections',52],['Fetal Medicine & Surveillance',50],['Reproductive Medicine & Benign Gynecology',45],['Gynecologic Oncology & Premalignant',44],['Early Pregnancy & Pregnancy Loss',26],['Normal Pregnancy & Antenatal Care',26],['Postpartum & Perinatal Care',23]];
+
+/* ---------- sound ---------- */
+let ac=null, sound=true;
+try{ if(localStorage.getItem('obg-snd')==='0') sound=false }catch(e){}
+const sndBtn=document.getElementById('snd');
+function paintSnd(){sndBtn.textContent=sound?'🔈':'🔇';sndBtn.title=sound?'الصوت شغّال':'صامت'}
+paintSnd();
+sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem('obg-snd',sound?'1':'0')}catch(e){};paintSnd();if(sound)tone(660,.05)};
+function tone(f=520,v=.04,len=.35){
+  if(!sound) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(), g=ac.createGain(), o2=ac.createOscillator(), g2=ac.createGain();
+    o.type='sine';o.frequency.value=f; o2.type='sine';o2.frequency.value=f*1.5;
+    g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(v,ac.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+len);
+    g2.gain.setValueAtTime(0,ac.currentTime);g2.gain.linearRampToValueAtTime(v*.35,ac.currentTime+.015);g2.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+len*.7);
+    o.connect(g).connect(ac.destination);o2.connect(g2).connect(ac.destination);
+    o.start();o2.start();o.stop(ac.currentTime+len);o2.stop(ac.currentTime+len);
+  }catch(e){}
+}
+
+/* ---------- tree ---------- */
+const NODES=[
+ ['start','ابدأ هنا','الخلاصة بدقيقة: أهم الأشياء عن الميجر','الجذر'],
+ ['groups','جدول مجموعتي','اختار مجموعتك: المستشفى كل أسبوع، شفتك بمستشفى الملكة علياء، ومحاضرات الخميس','C1–C20'],
+ ['rotation','الدوام والمستشفيات','يومك، المستشفيات الخمسة، وكيف تاخد هيستوري نسائي','قبل أول يوم'],
+ ['course','المادة والامتحان','العلامة، الفرق بين Mini-OSCE والـ Final، اللوج بوك، وملفات القسم للتحميل','افهم اللعبة'],
+ ['lectures','فهرس المحاضرات','٤٥ محاضرة عند ٨ دكاترة. كل محاضرة مع وزنها وشيتها وتفريغها وأسئلتها','تفاعلي'],
+ ['resources','المصادر وعلاقتها ببعض','مين إجباري ومين تكميلي، وأي ملف بيغني عن الثاني','لا تضيع بالملفات'],
+ ['plan','خطة الدراسة','دورة كل محاضرة، وتوزيع الـ ٨ أسابيع حسب مستشفاك','الخطة'],
+ ['myplan','اعمل خطتك','ركّب خطتك بإيدك أو خلّي الموقع يعملها حسب أسلوبك ووقتك، ونزّلها PDF','تفاعلي'],
+ ['recalls','مجرّبات الطلاب','ميني أوسكي حياة (١٢ نوفمبر) ككيسات بالإنجليزي، والأورال','طازة'],
+ ['soon','السنوات','بنك الأسئلة التفاعلي، ملفات الفاينل، الميني، والأورال','حل أسئلة'],
+ ['credits','الشكر والمصادر','كل ملف لصاحبه','الحقوق']
+];
+const tree=document.getElementById('tree');
+NODES.forEach((n,i)=>{
+  const row=document.createElement('div'); row.className='node-row '+(i%2?'l':'r');
+  row.innerHTML=`<span class="dot"></span><div class="node${n[4]?' soon':''}" data-go="${n[0]}"><span class="num">${(i+1).toLocaleString('ar-EG')}</span><span class="tag">${n[3]}</span><h3>${n[1]}</h3><p>${n[2]}</p></div>`;
+  tree.appendChild(row);
+});
+function drawWires(){
+  const svg=document.getElementById('wires'); const tb=tree.getBoundingClientRect();
+  if(window.innerWidth<=760){svg.innerHTML='';return}
+  let p='';
+  tree.querySelectorAll('.node-row').forEach(r=>{
+    const d=r.querySelector('.dot').getBoundingClientRect(), n=r.querySelector('.node').getBoundingClientRect();
+    const x1=d.left+d.width/2-tb.left, y1=d.top+d.height/2-tb.top;
+    const right=n.left>d.left; const x2=(right?n.left:n.right)-tb.left, y2=n.top+34-tb.top;
+    const mx=(x1+x2)/2;
+    p+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="url(#gw)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>`;
+  });
+  svg.innerHTML=`<defs><linearGradient id="gw"><stop offset="0" stop-color="#89a68f"/><stop offset="1" stop-color="#a2587f"/></linearGradient></defs>`+p;
+}
+window.addEventListener('resize',drawWires);
+
+/* ---------- lectures ---------- */
+const star=w=>'★'.repeat(w)+'☆'.repeat(5-w);
+let filt='all';
+function renderLecs(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const wrap=document.getElementById('lecwrap'); wrap.innerHTML='';
+  Object.keys(docs).forEach(k=>{
+    const items=L.map((l,i)=>({...l,i})).filter(l=>l.d===k)
+      .filter(l=>filt==='all'||(filt==='heavy'?l.w>=4:l.s===filt))
+      .filter(l=>!q||(l.t+' '+docs[k].n+' '+l.x+' '+l.g).toLowerCase().includes(q));
+    if(!items.length) return;
+    const g=document.createElement('div'); g.className='docgroup';
+    g.innerHTML=`<h3>${docs[k].n} <small>${'٠١٢٣٤٥٦٧٨٩'[items.length]||items.length} ${items.length>2&&items.length<11?'محاضرات':'محاضرة'}</small></h3><div class="lecs">${items.map(l=>`<div class="lec ${l.s}" data-i="${l.i}"><b>${l.t}</b>${WS[l.i]?'<span class="wsb">📘 شيت</span>':''}<span class="stars">${star(l.w)}</span><div class="meta">${l.s==='obs'?'توليد':'نسائية'} · ${l.g}</div></div>`).join('')}</div>`;
+    wrap.appendChild(g);
+  });
+  if(!wrap.children.length) wrap.innerHTML='<p class="by">ما في نتائج.</p>';
+}
+document.querySelectorAll('.tools .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.tools .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filt=c.dataset.f;tone(700,.03,.2);renderLecs()});
+document.getElementById('q').addEventListener('input',renderLecs);
+const drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
+function openLec(i){
+  const l=L[i], d=docs[l.d];
+  const A=(u,t)=>`<a class="ext" target="_blank" href="${u}">${t}</a>`;
+  const must=[...l.slx.map(x=>A('https://humsc.net/materials/lecture/'+x[0],'السلايدات'+(x[1]?': '+x[1]:''))),A(d.q,'Q-file '+d.n),A(BQ(i),'كويز المحاضرة: '+(n=>n===1?'سؤال واحد':String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x])+(n<=10?' أسئلة':' سؤال'))(LQ[i])+' من السنوات (بنك الأسئلة)')];
+  const core=[]; l.yt.forEach(x=>core.push(A('https://www.youtube.com/watch?v='+x[0],'🎥 تسجيل اللجنة'+(x[1]?': '+x[1]:'')))); l.yo.forEach(x=>core.push(A('https://www.youtube.com/watch?v='+x[0],'🎥 تسجيل دفعة '+x[1]+(x[2]?': '+x[2]:'')+(l.yt.length?'':' (ما في تسجيل لدفعتنا)')))); l.xo.forEach(x=>core.push(A('https://humsc.net/materials/extra/'+x[0],'📝 ملخص دفعة يقين'+(x[1]?': '+x[1]:'')))); if(l.mn) core.push(A(MN(l.mn),'📦 حزمة محمد نبيل: تسجيل + سلايدات + شيتات + كويز'));
+  if(l.bt) l.bt.forEach(b=>core.push(A(GD(b[0]),b[1]&&b[1][0]==='!'?b[1].slice(1):'تفريغ بتول'+(b[1]?': '+b[1]:''))));
+  if(l.rn) core.push(A(RN+rand[l.rn],(RN_OLD.includes(l.rn)?'تفريغ رند (رابط قديم، ممكن ما يفتح)':'تفريغ رند')+(l.rnp?': '+l.rnp:''))+(RN_OLD.includes(l.rn)?`<div class="by" style="margin:2px 0 6px">المشكلة من الرابط نفسه على موقع اللجنة، مش منّا. ${l.bt?'تفريغ بتول فوقه بيغطي نفس المحاضرة، بس ما لقينا رابط شغّال لتفريغ رند.':'وما لقينا بديل.'} إذا بتعرف حل <button class="go" style="margin:0 4px;padding:2px 10px;font-size:12.5px" data-go="credits" data-anchor="contact">تواصل معنا</button></div>`:'')); if(l.rd) core.push(A(GD(l.rd),'تفريغ رند'+(l.t==='Early pregnancy complications & EP'?': محاضرة د. فراس':''))); {const ai=L.indexOf(l); [AM[ai],AM2[ai]].forEach(x=>{if(x) core.push(A(GD(x[0]),'تفريغ عبد الرحمن العموش'+(x[1]?': '+x[1]:'')))})} if(l.od) l.od.forEach(x=>core.push(A(GD(x[0]),'📁 '+x[1]))); if(l.t==='Early pregnancy complications & EP') core.push(A('https://humsc.net/materials/lecture/517f3857-94f4-4d94-ab56-276c61de2ef7','سلايدات د. لبنى البطاينة: Miscarriage & EP (دفعة وريد)'));
+  if(MNO[l.d]) core.push(A(MN(MNO[l.d]),'⚠️ اقرأ قبل: منشور محمد نبيل عن محاضرات '+d.n));
+  const add=[]; if(l.t==='Perinatal infections') add.push(A('https://humsc.net/download/4982/summary/64955/table-perinatal-infections_rand.pdf','جدول رند: Perinatal infections')); if(l.t==='Genital infections') add.push(A('https://humsc.net/download/4982/summary/64954/table-genital-infections_rand.pdf','جدول رند: Genital infections')); if(l.sh) add.push(A(sheets[l.sh][0],'شيت وريد: '+sheets[l.sh][1])); if(l.tg) add.push(A(TG(l.tg),'ملخص '+l.t.split(' & ')[0]+' (جروب م.ع)')); if(l.vid) add.push(A(l.vid,'فيديو شرح (أحمد معاذ)'));
+  if(MNS[l.d]) add.push(A(MN(MNS[l.d]),'ملخص شامل لمحاضرات '+d.n+' (محمد نبيل)'));
+  const grp=(cls,t,arr)=>arr.length?`<div style="margin:8px 0"><span class="pill ${cls}">${t}</span><div>${arr.join('')}</div></div>`:'';
+  const wsg=WS[i]?`<div style="margin:8px 0"><span class="pill p-ws">📘 شيت الموقع الشامل</span><a class="wsgo" target="_blank" href="${WS[i]}">افتح شيت المحاضرة (PDF)<small>السلايدات + كلام الدكتور + كل المصادر</small></a><div class="by">شو هي وكيف انعملت؟ <button class="go" style="margin:0 4px;padding:2px 10px;font-size:12.5px" data-go="resources" data-anchor="r-ws">عن شيتات الموقع</button></div></div>`:'';
+  const links=[grp('p-must','إجباري',must)+wsg+grp('p-core','أساسي مساعد',core)+grp('p-add','تكميلي',add)];
+  drawer.innerHTML=`<button class="iconbtn x" onclick="closeLec()">✕ إغلاق</button>
+   <span class="pill ${l.s==='obs'?'p-obs':'p-gyn'}">${l.s==='obs'?'توليد':'نسائية'}</span><span class="pill">${d.n}</span>
+   <h2>${l.t}</h2><div class="stars" style="color:var(--gold)">${star(l.w)}</div>
+   <h4>شو هي؟</h4><p>${l.x}</p>
+   <h4>الملفات المرتبطة</h4><div>${links.join('')}</div>
+   ${!l.sh?'<p class="by">ما إلها شيت لجنة: شيتات محمد نبيل أو الـ Remake بيغطوها.</p>':''}
+   ${d.qn&&(!d.qnOn||d.qnOn===l.t)?`<div class="note"><b>ملاحظة على Q-file ${d.n}:</b> ${d.qn}</div>`:''}
+   <h4>عن الدكتور</h4><p>${d.note}</p>
+   <h4>كيف تدرسها</h4><ul class="clean"><li>السلايد (على موقع اللجنة أو بحزمة محمد نبيل)</li><li>${l.d==='firas'||l.d==='fida'?'<b>التفريغ أو التسجيل: ضروري لهالدكتور</b>':'التسجيل أو التفريغ إذا احتجت'}</li><li>Q-file الدكتور + كويز محمد نبيل، ثم كويز المحاضرة ببنك الأسئلة (سنوات Final و Mini OSCE)</li><li>تثبيت من شيتات محمد نبيل أو الـ Remake</li>${l.d==='rami'?'<li><b>د. رامي بيجيب أسئلة من الكتاب:</b> ادرس كمان <a target="_blank" href="https://drive.google.com/file/d/1F0y_cQ57c8oaKCZ1PX5h_qTxlrrZCula/view">مادة رند من Hacker &amp; Moore</a></li>':''}</ul>
+`;
+  drawer.classList.add('on');scrim.classList.add('on');drawer.scrollTop=0;tone(560,.04);
+  if(!drawer.dataset.hp){try{history.pushState({lec:1},'');drawer.dataset.hp='1'}catch(e){}}
+}
+function closeLec(){const was=drawer.classList.contains('on');drawer.classList.remove('on');scrim.classList.remove('on');if(was&&drawer.dataset.hp){delete drawer.dataset.hp;if(history.state&&history.state.lec)history.back()}}
+window.addEventListener('popstate',()=>{if(drawer.classList.contains('on')){delete drawer.dataset.hp;closeLec()}});
+scrim.onclick=closeLec;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLec();['fbm','genm'].forEach(id=>{const m=document.getElementById(id);m&&m.classList.remove('on')});const pl=document.getElementById('pal');pl&&pl.classList.remove('on');const np=document.getElementById('npanel');np&&np.classList.remove('on')}});
+document.getElementById('lecwrap').addEventListener('click',e=>{const c=e.target.closest('.lec');if(c)openLec(+c.dataset.i)});
+
+/* q-files list */
+document.getElementById('qfiles').innerHTML=Object.values(docs).map(d=>`<a class="ext" target="_blank" href="${d.q}">${d.n}</a>`).join('');
+
+/* qbank bars */
+document.getElementById('qbars').innerHTML=QB.map((q,i)=>`<div class="barrow ${i>1?'g':''}"><span class="ltr" style="text-align:right">${q[0]}</span><div class="track"><div class="fill" data-w="${q[1]/104*100}"></div></div><b>${q[1]}</b></div>`).join('');
+
+/* ---------- notifications ----------
+   Add newest first: {d:'2026-11-20T14:30', t:'العنوان', x:'تفاصيل اختيارية', go:'resources', a:'r-q'} (go = الصفحة، a = عنصر داخلها، اختياريين) */
+/* download all site sheets of one doctor: folder picker where supported, otherwise one zip */
+async function dlDoc(k,btn){
+  const ix=L.map((l,i)=>i).filter(i=>L[i].d===k&&WS[i]); if(!ix.length) return;
+  const files=ix.map(i=>({u:WS[i],n:WS[i].split('/').pop()}));
+  const lab=btn.textContent, set=t=>btn.textContent=t; btn.disabled=true;
+  const get=async f=>{const r=await fetch(f.u,{cache:'no-cache'}); if(!r.ok) throw new Error(f.n); return r.blob()};
+  try{
+    if(window.showDirectoryPicker){
+      let dir; try{dir=await showDirectoryPicker({mode:'readwrite'})}catch(e){if(e.name==='AbortError'){return} throw e}
+      const sub=await dir.getDirectoryHandle('OBGYN-sheets-'+k,{create:true});
+      for(let j=0;j<files.length;j++){set(`⏳ ${j+1}/${files.length}`); const b=await get(files[j]);
+        const w=await (await sub.getFileHandle(files[j].n,{create:true})).createWritable(); await w.write(b); await w.close();}
+      set('✓ نزلوا'); return;
+    }
+    if(!window.JSZip){ set('⏳ ...'); await new Promise((ok,no)=>{const sc=document.createElement('script');
+      sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc)}); }
+    const z=new JSZip();
+    for(let j=0;j<files.length;j++){set(`⏳ ${j+1}/${files.length}`); z.file(files[j].n,await get(files[j]))}
+    set('⏳ zip'); const blob=await z.generateAsync({type:'blob',compression:'STORE'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='OBGYN-sheets-'+k+'.zip';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    set('✓ نزلوا');
+  }catch(e){ console.log('dlDoc',e); set('✗ صار خطأ، جرّب كمان مرة'); }
+  finally{ btn.disabled=false; setTimeout(()=>set(lab),4000); }
+}
+function renderWS(){document.getElementById('wslist').innerHTML='<div class="wsgrid">'+Object.keys(docs).map(k=>{const ix=L.map((l,i)=>i).filter(i=>L[i].d===k&&WS[i]);return ix.length?`<div class="wsdoc"><b>${docs[k].n} <small>${ix.length}/${L.filter(l=>l.d===k).length}</small><button class="wsdl" onclick="dlDoc('${k}',this)" title="تنزيل كل شيتات الدكتور مرة وحدة">⬇ تنزيل الكل</button></b><div>${ix.map(i=>`<a target="_blank" href="${WS[i]}">${L[i].t}</a>`).join('')}</div></div>`:''}).join('')+'</div>';}
+renderWS();
+const NOTIFS=[{d:'2026-12-11T19:55',t:'انضافت أسئلة الدفعات القديمة لبنك النسائية 📚',x:'966 سؤال من سنوات ما كانت بالـ QBank (Testbank، إحسان، سول، وملفات الميني أوسكي القديمة مع الصور)، كلها مشروحة. مطفية افتراضياً، فالتقدم تبعك محفوظ وما تغيّر إشي. اللي خلّص محاضرات معينة يشغّلها من فوق بالبنك أو يحلها لحالها من قسم Older batches.',go:'soon',a:'obgbank'},{d:'2026-12-10T00:30',t:'بنك صور النسائية صار جاهز 🖼️',x:'400 صورة تشخيصية من كل المحاضرات (ألتراساوند، CTG، كلينيكال، مناظير...) مع التشخيص وأهم نقطة، وفلاش كاردز وأسئلة "شو التشخيص؟". مفيد كثير للميني أوسكي. موجود بفرع السنوات تحت بنك الأسئلة.',go:'soon',a:'obgimg'},{d:'2026-11-23T19:10',t:'ورقة للهيستوري بالدوام 📋',x:'ورقتين، وحدة للتوليد ووحدة للنسائية، بترتيب محاضرتين الهيستوري. اطبعها وعبّي عليها وانت بتاخد الهيستوري من المريضة.',go:'resources',a:'r-clin'},{d:'2026-11-16T14:50',t:'انضافت تفاريغ عبد الرحمن العموش 📝',x:'تفريغ لكل محاضرة تقريباً، مرتّب حسب الدكتور. بتلاقيه جوا كل محاضرة بالفهرس جنب تفريغ رند وبتول، والفولدر كامل بصفحة المصادر.',go:'resources',a:'r-tr'},{d:'2026-11-15T13:00',t:'بلشنا نعمل شيتات للمادة من الموقع 📘',x:'شيت لكل محاضرة: السلايدات وجنبها كلام الدكتور وكل المصادر بملف واحد، والمهم معلّم بالأحمر. أول شيت جاهز: Obs History &amp; Exam. بدك تعرف كيف انعملت وليش بتعتبر شاملة؟ اكبس افتح.',go:'resources',a:'r-ws'},{d:'2026-11-15T00:55',t:'بنك أسئلة النسائية صار جاهز 🎉',x:'كل سنوات اللجنة مشروحة ومقسمة على المحاضرات، ومعها مجرّبات ميني حياة. موجود بفرع السنوات، وجوا كل محاضرة بالفهرس.',go:'soon',a:'obgbank'}];
+const fmtD=s=>{try{return new Date(s+'+03:00').toLocaleString('ar-JO',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Amman'})}catch(e){return s}};
+let lastSeen=''; try{lastSeen=localStorage.getItem('obg-seen')||''}catch(e){}
+const nItem=n=>`<div class="nitem ${n.d>lastSeen?'new':''}"><time>${fmtD(n.d)}</time><b>${n.t}</b>${n.x?`<div class="by">${n.x}</div>`:''}${n.go?`<button class="go" data-go="${n.go}"${n.a?` data-anchor="${n.a}"`:''}>افتح</button>`:''}</div>`;
+const EMPTY='<p class="by">ما في إشعارات لهلّق.</p>';
+function paintN(){
+  const unseen=NOTIFS.filter(n=>n.d>lastSeen).length, b=document.getElementById('bdg');
+  b.hidden=!unseen; b.textContent=unseen; document.getElementById('bell').classList.toggle('pulse',!!unseen);
+  document.getElementById('nhome').innerHTML=NOTIFS.length?NOTIFS.slice(0,3).map(nItem).join(''):EMPTY;
+  document.getElementById('nlist').innerHTML=NOTIFS.length?NOTIFS.slice(0,3).map(nItem).join(''):EMPTY;
+  document.getElementById('nall').innerHTML=NOTIFS.length?NOTIFS.map(nItem).join(''):EMPTY;
+}
+function markSeen(){ if(NOTIFS[0]){lastSeen=NOTIFS[0].d; try{localStorage.setItem('obg-seen',lastSeen)}catch(e){}} document.getElementById('bdg').hidden=true; document.getElementById('bell').classList.remove('pulse') }
+document.getElementById('bell').onclick=e=>{e.stopPropagation(); const p=document.getElementById('npanel'); p.classList.toggle('on'); tone(620,.03,.25); if(p.classList.contains('on')) setTimeout(markSeen,1500)};
+document.addEventListener('click',e=>{const p=document.getElementById('npanel'); if(p.classList.contains('on') && !e.target.closest('#npanel,#bell')) p.classList.remove('on')});
+paintN();
+/* ---------- live data refresh: new notifications, sheets and transcripts appear without reloading (data only; design changes wait for the next visit) ---------- */
+(function(){
+  const sig=o=>JSON.stringify(o);
+  let busy=false,last=0;
+  const grab=(src,re)=>{const m=src.match(re); if(!m) return null; try{return Function('"use strict";return ('+m[1]+')')()}catch(e){return null}};
+  async function check(force){
+    if(location.protocol==='file:') return;
+    const now=Date.now(); if(busy||(!force&&now-last<55000)||document.hidden) return; busy=true; last=now;
+    try{
+      const r=await fetch(location.pathname+'?live='+now,{cache:'no-store'}); if(!r.ok) return;
+      const src=await r.text(); let ch=false;
+      const n=grab(src,/^const NOTIFS=(\[.*\]);\s*$/m);
+      if(Array.isArray(n)&&n.length&&sig(n)!==sig(NOTIFS)){NOTIFS.splice(0,NOTIFS.length,...n); paintN(); ch=true}
+      const ws=grab(src,/^const WS=(\{.*?\});/m);
+      if(ws&&sig(ws)!==sig(WS)){Object.keys(WS).forEach(k=>{if(!(k in ws)) delete WS[k]}); Object.assign(WS,ws); ch=true}
+      const am=grab(src,/^const AM=(\{.*?\});\s*$/m);
+      if(am&&sig(am)!==sig(AM)){Object.assign(AM,am); ch=true}
+      if(ch){ try{renderWS()}catch(e){} try{ if(document.getElementById('lecwrap').children.length) renderLecs() }catch(e){} }
+    }catch(e){} finally{busy=false}
+  }
+  setInterval(()=>check(false),60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) check(true) });
+  window.addEventListener('focus',()=>check(false));
+  document.addEventListener('click',()=>check(false),true);
+})();
+/* ---------- groups ---------- */
+const HN={alia:'مستشفى الملكة علياء',hamzah:'مستشفى الأمير حمزة',zarqa:'مستشفى الزرقاء الحكومي',talal:'مستشفى الملك طلال',mafraq:'مستشفى المفرق'};
+const HK={A:'alia',H:'hamzah',Z:'zarqa',T:'talal',M:'mafraq'};
+const SCH={1:'AAAZTMZ',2:'HAATZTZ',3:'AHAZMZT',4:'AAHTZMZ',5:'AAAZTZM',6:'HAAMZTZ',7:'AHAZMZT',8:'AAHTZZM',9:'AAAZTZT',10:'AAAMZTZ',
+ 11:'TMZHAAA',12:'ZTZAHAA',13:'MZTAAHA',14:'ZMZAAAH',15:'TZMHAAA',16:'ZTZAHAA',17:'MZTAAHA',18:'ZZMAAAH',19:'TZTAAAA',20:'ZTZAAAA'};
+const WD=['٢٢ نوفمبر','٢٩ نوفمبر','٦ ديسمبر','١٣ ديسمبر','٢٠ ديسمبر','٢٧ ديسمبر','٣ يناير'];
+const WDE=['٢٥ نوفمبر','٢ ديسمبر','٩ ديسمبر','١٦ ديسمبر','٢٣ ديسمبر','٣٠ ديسمبر','٦ يناير'];
+/* Alia sessions per week (index 0 = week 2): A = morning Sun/Mon then evening Tue/Wed, B = the opposite */
+const ALIA=[[[1,3,4,5],[7,8,9,10]],[[1,2,4,5],[6,8,9,10]],[[1,2,3,5],[6,7,9,10]],[[12,13,14,16],[17,18,19,20]],[[11,13,14,15],[17,18,19,20]],[[11,12,14,15],[16,18,19,20]],[[11,12,13,15],[16,17,19,20]]];
+const MOR='صباحي (من ٨:٣٠ لـ ١١:٣٠)', EVE='مسائي (من ١١:٣٠ لـ ٢:٣٠)';
+const THU=[['الأحد ١٥/١١','د. معاذ','Introduction · Obs Hx &amp; PE · HTN · GI'],['الإثنين ١٦/١١','د. هديل','Gyn Hx &amp; PE · Gyn infections · Obstetric hemorrhage'],['الثلاثاء ١٧/١١','د. معاذ','Neurological &amp; renal · Molar · Perinatal infections'],['الأربعاء ١٨/١١','د. هديل','DM &amp; GDM · Hematological/VTE · Cardiac &amp; respiratory'],['الخميس ١٩/١١','د. مراد','PROM/PPROM/Preterm · Post-term &amp; IOL · Fetal well-being · Hydrops · Normal &amp; abnormal labour'],
+ ['الخميس ٢٦/١١','د. رامي','SGA/FGR · IUFD · Multifetal · Puerperium &amp; blues · Physiological changes'],['الخميس ٣/١٢','د. فداء','Menstrual cycle &amp; AUB · Menopause · Family planning'],['الخميس ١٠/١٢','د. فراس','Miscarriage &amp; EP · Puberty · Amenorrhea/oligomenorrhea &amp; PCOS · Subfertility'],['الخميس ١٧/١٢','د. حمزة','POP · Urinary incontinence · CPP (endometriosis/adenomyosis) · Cervical disease'],['الخميس ٢٤/١٢','د. ديمة','Ovarian · Uterine incl. fibroids · Vulvar · Vaginal disease']];
+const TIP={alia:'',hamzah:'٨:٣٠ مورننج ريبورت (طلاب سادسة، وممكن تنسأل). الحالات تقريباً كلها Gyne، فراجع الـ Gyne قبل. أغلب الدكاترة دكاترة الكلية: لابكوت + بادج + هيستوري كامل.',
+ zarqa:'٨:٣٠ مورننج ريبورت وأسئلة، بعدها هيستوري وفيزيكال. حالاته Obs أكثر، وفيه د. معاذ ود. مراد.',talal:'الدوام ببلش ٩:٠٠.',mafraq:'الدوام ببلش ٩:٠٠. المسافة طويلة، رتّب المواصلات من قبل.'};
+function aliaShift(g,w){const a=ALIA[w]; if(!a) return ''; if(a[0].includes(g)) return `الأحد والإثنين <b>${MOR}</b> · الثلاثاء والأربعاء <b>${EVE}</b>`; if(a[1].includes(g)) return `الأحد والإثنين <b>${EVE}</b> · الثلاثاء والأربعاء <b>${MOR}</b>`; return ''}
+const thuOf=w=>THU[w+5]; /* week index 0 (wk2) -> 26/11 */
+function showGroup(g){
+  try{localStorage.setItem('obg-grp',g)}catch(e){}
+  document.querySelectorAll('#gp button').forEach(b=>b.classList.toggle('on',+b.dataset.g===g));
+  const s=SCH[g]; let h=`<h3>مجموعة C${g}</h3>
+   <div class="wk"><div class="n">أسبوع<b>١</b></div><div><span class="hos h-lec">محاضرات أونلاين</span> ١٥–١٩ نوفمبر على Teams. أول محاضرة الأحد ٨:٣٠ مع د. معاذ. الحضور بيتسجّل.</div></div>`;
+  for(let w=0;w<7;w++){const k=HK[s[w]], th=thuOf(w);
+    h+=`<div class="wk"><div class="n">أسبوع<b>${['٢','٣','٤','٥','٦','٧','٨'][w]}</b></div><div><span class="hos h-${k}">${HN[k]}</span> <span class="by">الأحد ${WD[w]} – الأربعاء ${WDE[w]}</span>
+     <div class="tip">${k==='alia'?aliaShift(g,w):'الدوام الأحد–الأربعاء'+(TIP[k].startsWith('الدوام ببلش')?'، وببلش'+TIP[k].slice(11):'. '+TIP[k])}</div>
+     ${th?`<div class="tip">الخميس: محاضرات أونلاين (${th[1]}): <span class="ltr">${th[2]}</span></div>`:''}</div></div>`}
+  const cnt={}; [...s].forEach(c=>cnt[HK[c]]=(cnt[HK[c]]||0)+1);
+  h+=`<div class="note"><b>ملخص دوامك:</b> ${Object.entries(cnt).map(([k,n])=>HN[k]+' '+(n===1?'أسبوع واحد':n===2?'أسبوعين':'٠١٢٣٤٥٦٧٨٩'[n]+' أسابيع')).join(' · ')}. ${s[0]==='H'?'بتبلش بمستشفى الأمير حمزة: قدّم الـ Gyne بالدراسة.':(s[0]==='Z'?'بتبلش بمستشفى الزرقاء الحكومي: قدّم الـ Obs بالدراسة.':'')}<br>الحضور بيبعته الـ CR الساعة ٨:٣٠، وبيتسجّل على Medlet خلال ١٥ دقيقة. ممنوع التبديل بين المستشفيات.</div>`;
+  document.getElementById('gout').innerHTML=h;
+  document.querySelectorAll('#allsched td.me').forEach(t=>t.classList.remove('me'));
+  document.querySelectorAll('#allsched tr[data-g="'+g+'"] td').forEach(t=>t.classList.add('me'));
+}
+document.getElementById('gp').innerHTML=Array.from({length:20},(_,i)=>`<button data-g="${i+1}">C${i+1}</button>`).join('');
+document.getElementById('gp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tone(640,.03,.25);showGroup(+b.dataset.g)}});
+document.getElementById('allsched').innerHTML='<table><tr><th>المجموعة</th><th>أسبوع ١</th>'+WD.map((d,i)=>`<th>أسبوع ${'٠١٢٣٤٥٦٧٨٩'[i+2]}<br><small>${d}</small></th>`).join('')+'</tr>'+
+  Object.keys(SCH).map(g=>`<tr data-g="${g}"><td><b>C${g}</b></td><td>محاضرات</td>${[...SCH[g]].map(c=>`<td><span class="hos h-${HK[c]}" style="font-size:12px" title="${HN[HK[c]]}">${({alia:"الملكة علياء",hamzah:"الأمير حمزة",zarqa:"الزرقاء الحكومي",talal:"الملك طلال",mafraq:"المفرق"})[HK[c]]}</span></td>`).join('')}</tr>`).join('')+'</table>';
+document.getElementById('lecsched').innerHTML='<table><tr><th>اليوم</th><th>الدكتور</th><th style="text-align:left">المواضيع</th></tr>'+THU.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td class="ltr" style="text-align:left;white-space:normal">${t[2]}</td></tr>`).join('')+'</table>';
+try{const g=+localStorage.getItem('obg-grp'); if(g>=1&&g<=20) showGroup(g)}catch(e){}
+
+/* ---------- my plan (planner) ----------
+   Saved in localStorage 'obg-plan'. Lecture cards reference L by index: add new lectures at the END of L only. */
+const PL_KEY='obg-plan', REMAKE='https://humsc.net/materials/extra/e711af70-1083-4b44-a864-2c327bf7f94a?title=OBGYN+Remake+All+in+ONE+%28Lectures+%2F+Seminars%29&course=Obstetrics+and+Gynecology+2';
+const BANK='https://aboodananabood55-sketch.github.io/obgyn-bank/', LQ=[13,37,9,4,25,10,1,3,29,19,16,6,1,10,19,21,25,21,14,10,14,9,30,14,11,4,17,26,8,12,5,6,9,44,10,16,35,12,16,11,14,11,9,5,5], BQ=i=>BANK+'#L:'+i;
+const QBS='https://humsc.net/qbank/start', SLIDES='https://humsc.net/courses/obstetrics-and-gynecology-1?batch=hayat';
+const TIERN={must:'إجباري',core:'أساسي مساعد',add:'تكميلي',opt:'اختياري'};
+const WK=[['١','١٥ نوفمبر','١٩ نوفمبر'],['٢','٢٢ نوفمبر','٢٥ نوفمبر'],['٣','٢٩ نوفمبر','٢ ديسمبر'],['٤','٦ ديسمبر','٩ ديسمبر'],['٥','١٣ ديسمبر','١٦ ديسمبر'],['٦','٢٠ ديسمبر','٢٣ ديسمبر'],['٧','٢٧ ديسمبر','٣٠ ديسمبر'],['٨','٣ يناير','٦ يناير']];
+/* steps a lecture can have */
+function lecSteps(l){
+  const d=docs[l.d], o={};
+  o.sl={t:l.slx&&l.slx[1]?'سلايدات المحاضرة':'السلايد',tier:'must',u:l.slx&&l.slx[0]?'https://humsc.net/materials/lecture/'+l.slx[0][0]:SLIDES}; if(l.slx&&l.slx[1]) o.sd={t:'سلايدات الـ discussion',tier:'must',u:'https://humsc.net/materials/lecture/'+l.slx[1][0]};
+  if(l.yt&&l.yt[0]) o.yt={t:'تسجيل اللجنة',tier:'core',u:'https://www.youtube.com/watch?v='+l.yt[0][0]}; else if(l.yo&&l.yo[0]) o.yt={t:'تسجيل (دفعة '+l.yo[0][1]+')',tier:'core',u:'https://www.youtube.com/watch?v='+l.yo[0][0]};
+  const btOk=l.bt&&!(l.bt[0][1]||'').startsWith('!')&&l.t!=='Early pregnancy complications & EP'; const tr=btOk?GD(l.bt[0][0]):l.rn?RN+rand[l.rn]:l.rd?GD(l.rd):l.bt?GD(l.bt[0][0]):AM[L.indexOf(l)]?GD(AM[L.indexOf(l)][0]):null; if(tr) o.tr={t:'التفريغ',tier:'core',u:tr};
+  if(l.mn) o.mn={t:'حزمة محمد نبيل',tier:'core',u:MN(l.mn)};
+  {const wi=L.indexOf(l); if(WS[wi]) o.ws={t:'شيت الموقع (شامل)',tier:'core',u:WS[wi]};}
+  o.sh={t:l.sh?'شيت وريد':'Remake',tier:'add',u:l.sh?sheets[l.sh][0]:REMAKE};
+  o.qf={t:'Q-file',tier:'must',u:d.q};
+  o.qb={t:'كويز المحاضرة (بنك الأسئلة)',tier:'must',u:BQ(L.indexOf(l))};
+  return o;
+}
+const GT={
+ hx:{t:'الهيستوري والفحص (Clinical Assistant)',tier:'core',s:{a:['اقرأ الـ Clinical Assistant','https://humsc.net/download/4980/obs-gyne/66232/obsgyne-clinical-assistant-pdf.pdf'],b:['Gyne H&PE (رند)','https://humsc.net/materials/extra/2632a4b9-1a82-45bb-a0aa-720ac92c5649']}},
+ lb:{t:'كيسات اللوج بوك',tier:'must',s:{a:['كيسات Obs موقّعة','files/logbook.pdf'],b:['كيسات Gyne موقّعة','files/logbook.pdf'],c:['Competencies قدام الدكتور','files/logbook.pdf']}},
+ nums:{t:'ملفات الأرقام والنسب',tier:'core',s:{a:['ملفات الأرقام (٣)',TG(2427)]}},
+ rev:{t:'ملفات مراجعة الـ Final',tier:'add',s:{a:['١ · Ovarian, Uterine, Cervical, Vulvar',GD('1lEctyWlcrRR5z8YbMD3fNhUB6JU64e7Q')],b:['٢ · Puberty → PCOS',GD('1stOywfaAUnfp6YNnfNnuV_yY1euymcEM')],c:['٣ · Endometriosis → UTI',GD('1wSsjcGZ7eFVtyyLo_Pwjnj0imBS1GQDn')],d:['٤ · Epilepsy → Puerperium',GD('1Vh23Nb9WSZYT96e3e2bYVvRczV67dP-c')]}},
+ qbm:{t:'سنوات Mini OSCE كاملة + مجرّبات حياة',tier:'must',s:{a:['أوراق Mini OSCE (بنك الأسئلة)',BANK+'#mini'],b:['مجرّبات ميني حياة (بنك الأسئلة)',BANK+'#r'],c:['جداول المقارنة (infections)','https://humsc.net/download/4982/summary/64954/table-genital-infections_rand.pdf']}},
+ qbf:{t:'أوراق Final تجريبية',tier:'must',s:{a:['أوراق Final (بنك الأسئلة)',BANK+'#final'],b:['ملفات سنوات PDF','#soon']}},
+ oral:{t:'تحضير الأورال',tier:'core',s:{a:['Oral Past Exam + Mark Scheme',MN(564)],b:['Oral Gyn & Obs',GD('16iXRsS6y8b80dHhYpIn_Zv0P7N3QIkcE')]}},
+ osce:{t:'OSCE Guides (Obs + Gyne)',tier:'add',s:{a:['OSCE Guides',MN(493)]}},
+ remake:{t:'قراءة الـ Remake كامل',tier:'add',s:{a:['OBGYN Remake',REMAKE]}},
+ nadine:{t:'فيديوهات د. نادين',tier:'opt',s:{a:['Gynecology playlist','https://youtube.com/playlist?list=PLr9YtTTwjhqqjFBjpCNK2iawrx7sH9j21'],b:['Obstetrics playlist','https://youtube.com/playlist?list=PLr9YtTTwjhqqraRD1nkFHerZ6vqpp_nvN']}}
+};
+/* time */
+const W1=Date.UTC(2026,10,14,21); /* Sun 15 Nov 2026 00:00 Amman */
+function nowWeek(){let t=Date.now(); const q=location.search.match(/[?&]today=(\d{4}-\d\d-\d\d)/); if(q) t=Date.parse(q[1]+'T09:00:00+03:00');
+  const w=Math.floor((t-W1)/(7*864e5))+1; return w<1?0:w>8?9:w}
+let P=null, palW=1;
+function blank(){return {v:1,g:0,st:'',w:[[],[],[],[],[],[],[],[]]}}
+function loadP(){try{P=JSON.parse(localStorage.getItem(PL_KEY))}catch(e){} if(!P||!P.w) P=blank(); if(!P.g){try{P.g=+localStorage.getItem('obg-grp')||0}catch(e){}} }
+function saveP(){try{localStorage.setItem(PL_KEY,JSON.stringify(P))}catch(e){}}
+function toast(t,undo){const el=document.getElementById('toast');document.getElementById('toastt').textContent=t;const b=document.getElementById('toastb');b.hidden=!undo;b.onclick=()=>{undo();el.classList.remove('on')};el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),undo?7000:3000)}
+/* card helpers: lecture card {t:'L',r:idx,s:{code:0|1},n:''}; task {t:'T',r:id,s:{..}}; custom {t:'C',x:'',s:{x:0}} */
+function stepDefs(c){ if(c.t==='L') return lecSteps(L[c.r]); if(c.t==='T'){const g=GT[c.r],o={};Object.entries(g.s).forEach(([k,v])=>o[k]={t:v[0],u:v[1],tier:g.tier});return o} return {x:{t:c.x||'مهمة',tier:'opt'}} }
+function mkLec(i,codes){const s={};codes.forEach(k=>{if(lecSteps(L[i])[k]) s[k]=0});return {t:'L',r:i,s,n:''}}
+function mkTask(id){const s={};Object.keys(GT[id].s).forEach(k=>s[k]=0);return {t:'T',r:id,s,n:''}}
+const cardW=c=>c.t==='L'?L[c.r].w:c.t==='T'?1.5:.5;
+function placedLecs(){const set=new Set();P.w.forEach(w=>w.forEach(c=>c.t==='L'&&set.add(c.r)));return set}
+function placedTasks(){const set=new Set();P.w.forEach(w=>w.forEach(c=>c.t==='T'&&set.add(c.r)));return set}
+/* ---- generator ---- */
+const DOCORD=['moath','hadeel','murad','rami','fida','firas','hamzah','dima'];
+function lecOrder(){
+  const hx=L.map((l,i)=>i).filter(i=>/History & Exam/.test(L[i].t));
+  const rest=L.map((l,i)=>i).filter(i=>!hx.includes(i)).sort((a,b)=>DOCORD.indexOf(L[a].d)-DOCORD.indexOf(L[b].d)||a-b);
+  return [...hx,...rest];
+}
+/* steps a site sheet replaces (it holds the slides, transcripts, M.N., committee sheet and the doctor's questions) */
+const WSCOV=['sl','tr','mn','sh','yt','qf'];
+const stMode=()=>(P&&P.st||'').split('|')[3]||'src';
+function codesFor(l,goal,tight,mode){
+  let c;
+  if(mode==='ws'&&WS[L.indexOf(l)]){c=['ws','qb']; if(l.slx&&l.slx[1]) c.splice(1,0,'sd'); return c}
+  if(goal==='high') c=['sl','tr','mn','qf','qb','sh'];
+  else if(goal==='ok') c=['sl',...((l.d==='firas'||l.d==='fida'||l.w>=4)?['tr']:[]),'qf','qb'];
+  else c=['sl','qf','qb'];
+  if(tight&&l.w<=1) c=c.filter(k=>k==='sl'||k==='qf'||k==='qb');
+  if(l.slx&&l.slx[1]) c.splice(1,0,'sd');
+  return c;
+}
+function distribute(idxs,weeks,goal,tight,mode){
+  const tot=idxs.reduce((a,i)=>a+L[i].w,0), per=tot/weeks.length; let acc=0,k=0;
+  idxs.forEach(i=>{ if(acc>=per*(k+1)-.01&&k<weeks.length-1) k++; P.w[weeks[k]-1].push(mkLec(i,codesFor(L[i],goal,tight,mode))); acc+=L[i].w; });
+}
+function generate(r,goal,from,g,mode){
+  mode=mode||'src'; const prev=JSON.stringify(P); P=blank(); P.g=g; P.st=r+'|'+goal+'|'+from+'|'+mode;
+  const S=Math.max(1,Math.min(from,8)), order=lecOrder();
+  let msg='';
+  if(r==='cram'){
+    const startHeavy=Math.max(S,6), early=[];for(let w=S;w<startHeavy;w++)early.push(w);
+    const hx=order.filter(i=>/History & Exam/.test(L[i].t));
+    if(early.length){ hx.forEach(i=>P.w[early[0]-1].push(mkLec(i,codesFor(L[i],goal==='high'?'ok':goal,false,mode)))); P.w[early[0]-1].push(mkTask('hx')); P.w[Math.min(early[0]+1,8)-1].push(mkTask('lb'));
+      early.forEach(w=>P.w[w-1].push({t:'C',x:'اقرأ عن حالات مستشفى الأسبوع قبل الدوام',s:{x:0},n:''})); }
+    const heavyW=[];for(let w=startHeavy;w<=8;w++)heavyW.push(w);
+    const rest=order.filter(i=>!(early.length&&hx.includes(i)));
+    distribute(rest,heavyW,goal==='high'?'ok':goal,heavyW.length<3,mode);
+    P.w[7].push(mkTask('nums'),mkTask('qbm'));
+    if(!early.length) P.w[heavyW[0]-1].push(mkTask('lb'));
+    msg=heavyW.length<3?'الوقت ضيق: المحاضرات الخفيفة (⭐) خليتها إجباري بس: سلايد + Q-file + سنوات.':'';
+  } else {
+    const content=[];for(let w=S;w<=(8-S>=3?7:8);w++)content.push(w);
+    const tight=content.length<=3;
+    distribute(order,content,r==='mid'&&goal==='high'?'ok':goal,tight,mode);
+    P.w[Math.max(S,2)-1].push(mkTask('lb'));
+    if(S===1) P.w[0].push(mkTask('hx'));
+    const rv=P.w[7]; rv.push(mkTask('nums'),mkTask('qbm'),mkTask('oral'));
+    if(goal!=='pass') rv.push(mkTask('rev'));
+    if(goal==='high') rv.push(mkTask('qbf'));
+    msg=tight?'الوقت ضيق: وزّعت كل المحاضرات على الأسابيع الباقية، والخفيفة (⭐) إجباري بس.':'';
+  }
+  saveP(); renderPlan(); focusWeek(); toast('انعملت خطتك'+(msg?' · '+msg:''),()=>{P=JSON.parse(prev);saveP();renderPlan()});
+}
+/* ---- render ---- */
+function focusWeek(){const nw=nowWeek(),w=nw>=1&&nw<=8?nw:(P.w.findIndex(x=>x.length)+1||1);const el=document.getElementById('pw'+w);if(el){const b=document.getElementById('pboard');b.scrollLeft+=el.getBoundingClientRect().left-b.getBoundingClientRect().left-(b.clientWidth-el.offsetWidth)/2+0}}
+function migP(){let ch=0;(P&&P.w||[]).forEach(w=>w.forEach(c=>{if(c.t==='L'&&c.s&&'gm' in c.s){if(!('qb' in c.s))c.s.qb=0;delete c.s.gm;ch=1}}));if(ch)saveP()}
+function renderPlan(){migP();
+  if(!P) loadP();
+  if(!P.g){try{const sg=+localStorage.getItem('obg-grp');if(sg>=1&&sg<=20){P.g=sg;saveP()}}catch(e){}}
+  const nw=nowWeek(), g=P.g;
+  document.getElementById('pgrp').value=g||0;
+  document.getElementById('pnow').innerHTML=nw===0?'الروتيشن بيبلش الأحد ١٥ نوفمبر.':nw===9?'الروتيشن خلص. استعمل الأعمدة كأيام مراجعة للفاينل.':`<b>هلّق أسبوع ${WK[nw-1][0]} من ٨</b>${nw>1?' · الأسابيع اللي فاتت باهتة، وبتقدر تضل تستعملها.':''}`;
+  const st=P.st?P.st.split('|'):[];
+  document.getElementById('ptitle').innerHTML=`خطتي · النسائية والتوليد${g?' · C'+g:''}<small>دليل النسائية · دفعة حياة · ${(d=>d.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]+' '+d.getFullYear())(new Date())}</small>`;
+  let map='', board='', allT=0, allD=0;
+  P.w.forEach((cards,wi)=>{
+    const w=wi+1; let T=0,D=0; cards.forEach(c=>Object.values(c.s).forEach(v=>{T++;D+=v}));
+    allT+=T; allD+=D; const pc=T?Math.round(D/T*100):0, cls=w===nw?'now':(nw>w?'past':'');
+    const hk=g&&w>1?HK[SCH[g][w-2]]:null, th=w>1?thuOf(w-2):null;
+    map+=`<div class="pnode ${cls}" data-pw="${w}"><div class="ring" style="--p:${pc}"><span>${WK[wi][0]}</span></div>${w===1?'محاضرات':hk?`<span class="hos h-${hk}" title="${HN[hk]}" style="display:inline-block;width:14px;height:10px;padding:0;border-radius:3px;margin:0"></span>`:'أسبوع'}<small>${T?D+'/'+T:'—'}</small></div>`;
+    board+=`<div class="pcol ${cls} ${cards.length?'':'empty'}" data-w="${w}" id="pw${w}"><div class="pch3"><b>أسبوع ${WK[wi][0]}</b><span class="pcount">${T?D+'/'+T+' ✓':''}${w===nw?' · هلّق':''}</span></div>
+      <div class="meta">${WK[wi][1]} – ${WK[wi][2]}<br>${w===1?'<span class="hos h-lec">محاضرات أونلاين</span>':hk?`<span class="hos h-${hk}">${HN[hk]}</span>${hk==='alia'?' '+(ALIA[w-2][0].includes(g)?'صباحي أول الأسبوع':'مسائي أول الأسبوع'):''}`:'<span class="by">اختار مجموعتك لتبين المستشفى</span>'}${th?`<br>الخميس: ${th[1]}`:''}${w===8?'<br><b>آخر الروتيشن: Mini-OSCE + أورال</b>':''}</div>
+      ${cards.map((c,ci)=>cardHTML(c,w,ci)).join('')||'<div class="pempty">فاضي</div>'}
+      <button class="go" data-padd="${w}" style="width:100%;justify-content:center;background:var(--paper2);color:var(--ink2);box-shadow:none">+ أضف</button></div>`;
+  });
+  document.getElementById('pmap').innerHTML=map;
+  document.getElementById('pboard').innerHTML=board;
+  renderHints(nw);
+  if(document.getElementById('pal').classList.contains('on')) renderPal();
+}
+function cardHTML(c,w,ci){
+  const defs=stepDefs(c);
+  let title,sub='',cls='';
+  if(c.t==='L'){const l=L[c.r];title=l.t;sub=(l.s==='obs'?'توليد':'نسائية')+' · '+docs[l.d].n+' · '+'★'.repeat(l.w);cls=l.s==='obs'?'obs':'gyn'}
+  else if(c.t==='T'){title=GT[c.r].t;cls='task';sub=TIERN[GT[c.r].tier]}
+  else {title=c.x||'مهمة خاصة';cls='cust'}
+  const keys=Object.keys(c.s), done=keys.length&&keys.every(k=>c.s[k]);
+  const steps=keys.filter(k=>defs[k]).map(k=>{const d=defs[k];return `<label class="st ${c.s[k]?'ok':''}"><input type="checkbox" data-ck="${k}" ${c.s[k]?'checked':''}><span class="tg ${d.tier}" title="${TIERN[d.tier]}"></span><span class="lb">${c.t==='C'?'تم':d.t}</span>${d.u?`<a href="${d.u}" ${d.u[0]==='#'?'':'target="_blank"'} title="افتح">↗</a>`:''}${c.t==='L'?`<button class="rm" data-rm="${k}" title="شيل الخطوة">×</button>`:''}</label>`}).join('');
+  const hasWS=c.t==='L'&&'ws' in c.s, miss=c.t==='L'?Object.keys(defs).filter(k=>!(k in c.s)&&!(hasWS&&WSCOV.includes(k))&&k!=='ws'):[];
+  const swap=c.t==='L'&&defs.ws&&!hasWS?`<button class="wsswap" data-swap="ws">📘 ادرسها من شيت الموقع بدل المصادر</button>`:'';
+  const opts=WK.map((x,i)=>`<option value="${i+1}" ${i+1===w?'selected':''}>أسبوع ${x[0]}</option>`).join('');
+  return `<div class="pc ${cls} ${done?'done':''}" draggable="true" data-w="${w}" data-i="${ci}">
+   <div class="h"><b>${title}</b><button class="x" data-del title="احذف">✕</button></div>${sub?`<div class="sub">${sub}</div>`:''}
+   ${steps}${swap}${miss.length?`<div class="addst">${miss.map(k=>`<button data-as="${k}"><span class="tg ${defs[k].tier}" style="display:inline-block;width:7px;height:7px;border-radius:50%"></span> ${defs[k].t}</button>`).join('')}</div>`:''}
+   <div class="note" contenteditable="true" data-ph="ملاحظة…">${(c.n||'').replace(/</g,'&lt;')}</div>
+   <div class="foot"><select data-mv>${opts}</select>${c.t==='L'?`<button data-info>عن المحاضرة</button>`:''}</div></div>`;
+}
+function renderHints(nw){
+  const H=[], placed=placedLecs(), un=L.length-placed.size;
+  const total=P.w.reduce((a,w)=>a+w.length,0);
+  if(!total){document.getElementById('phints').innerHTML=`<div class="phint">خطتك فاضية. اكبس <b>✨ سوّي لي خطة</b> وجاوب كم سؤال، أو <b>🧩 أضف قطع</b> وركّبها بإيدك.</div>`;return}
+  if(un>0) H.push(`في <b>${un}</b> محاضرة مش بخطتك. <button class="go" data-hint="spread">وزّعهم على الأسابيع ${nw>1&&nw<9?'من هلّق':'الباقية'}</button>`);
+  let miss=0; P.w.forEach(w=>w.forEach(c=>{if(c.t==='L'&&((!('qf' in c.s)&&!('ws' in c.s))||!('qb' in c.s)))miss++}));
+  if(miss) H.push(`${miss} محاضرة ناقصها Q-file أو كويز المحاضرة، وهدول إجباري للامتحانين. <button class="go" data-hint="must">أضفهم</button>`);
+  const pt=placedTasks(); if(!pt.has('qbm')) H.push(`ما في <b>سنوات Mini OSCE</b> بخطتك، والميني آخر الروتيشن. <button class="go" data-hint="qbm">أضفها لأسبوع ٨</button>`);
+  if(!pt.has('lb')) H.push(`اللوج بوك مش بخطتك، وبيتسلّم آخر الروتيشن. <button class="go" data-hint="lb">أضفه</button>`);
+  if(nw>1&&nw<9){let left=0;for(let w=1;w<nw;w++)P.w[w-1].forEach(c=>Object.values(c.s).forEach(v=>{if(!v)left++}));
+    if(left) H.push(`عندك <b>${left}</b> خطوة مش معلّمة بأسابيع فاتت. <button class="go" data-hint="carry">وزّع اللي مش مخلّص على الأسابيع الجاية</button>`);}
+  const ws=P.w.map(w=>w.reduce((a,c)=>a+cardW(c),0)), nz=ws.filter(x=>x>0), avg=nz.length?nz.reduce((a,b)=>a+b,0)/nz.length:0;
+  {const hv=ws.map((x,i)=>avg&&x>avg*1.9&&x>8?WK[i][0]:null).filter(Boolean); if(hv.length) H.push(`${hv.length>1?'أسابيع':'أسبوع'} ${hv.join('، ')} أثقل كثير من الباقي${(P.st||'').startsWith('cram')?' (طبيعي لأنك اخترت زنقات آخر أيام)':'. وزّع شوي عالأسابيع الخفيفة إذا بتقدر'}.`)}
+  document.getElementById('phints').innerHTML=H.length?H.map(h=>`<div class="phint">${h}</div>`).join(''):'<div class="phint good">خطتك مغطية كل المحاضرات والإجباري 👌</div>';
+}
+function hint(k){
+  const nw=nowWeek(), from=nw>1&&nw<9?nw:1; hint._prev=JSON.stringify(P);
+  if(k==='spread'){const placed=placedLecs(), idx=lecOrder().filter(i=>!placed.has(i)), ws=[];for(let w=from;w<=7;w++)ws.push(w); if(!ws.length)ws.push(8);
+    const goal=(P.st.split('|')[1])||'ok'; idx.forEach(()=>{}); distribute(idx,ws,goal,ws.length<=3,stMode())}
+  if(k==='must') P.w.forEach(w=>w.forEach(c=>{if(c.t==='L'){if(!('qf' in c.s)&&!('ws' in c.s))c.s.qf=0;if(!('qb' in c.s))c.s.qb=0}}));
+  if(k==='qbm') P.w[7].push(mkTask('qbm'));
+  if(k==='lb') P.w[Math.max(from,2)-1].push(mkTask('lb'));
+  if(k==='carry'){const moved=[]; for(let w=1;w<nw;w++){P.w[w-1]=P.w[w-1].filter(c=>{const v=Object.values(c.s); if(v.length&&v.some(x=>!x)){moved.push(c);return false} return true})}
+    const ws=[];for(let w=nw;w<=(nw>=7?8:7);w++)ws.push(w); if(!ws.length)ws.push(8);
+    ws.splice(3); const load=ws.map(()=>0);
+    moved.forEach(c=>{let m=0;load.forEach((x,i)=>{if(x<load[m])m=i});P.w[ws[m]-1].push(c);load[m]+=cardW(c)});
+    hint._msg=`انوزّعت ${moved.length} ${moved.length>2&&moved.length<11?'قطع':'قطعة'} مش مخلّصة على أسبوع ${WK[ws[0]-1][0]}${ws.length>1?' لأسبوع '+WK[ws[ws.length-1]-1][0]:''}`}
+  saveP(); renderPlan(); tone(760,.04);
+  if(hint._msg){const m=hint._msg;hint._msg='';toast(m,()=>{P=JSON.parse(hint._prev);saveP();renderPlan()})}
+}
+/* ---- palette ---- */
+let palTab='lec';
+function renderPal(){
+  document.getElementById('palw').innerHTML=WK.map((x,i)=>`<option value="${i+1}" ${i+1===palW?'selected':''}>أسبوع ${x[0]} (${x[1]})</option>`).join('');
+  const b=document.getElementById('palbody');
+  if(palTab==='lec'){const used=placedLecs();
+    b.innerHTML=Object.keys(docs).map(k=>`<h4 style="margin:12px 0 4px">${docs[k].n}</h4>`+L.map((l,i)=>l.d===k?`<div class="pi ${used.has(i)?'used':''}"><span>${l.t} <span class="by">${'★'.repeat(l.w)}</span></span><button class="go" style="margin:0;padding:3px 12px" data-pl="${i}">+</button></div>`:'').join('')).join('');}
+  else if(palTab==='task'){const used=placedTasks();
+    b.innerHTML=Object.entries(GT).map(([k,g])=>`<div class="pi ${used.has(k)?'used':''}"><span><span class="tg ${g.tier}" style="display:inline-block;width:8px;height:8px;border-radius:50%"></span> ${g.t}</span><button class="go" style="margin:0;padding:3px 12px" data-pt="${k}">+</button></div>`).join('');}
+  else b.innerHTML=`<textarea id="pcx" style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:8px;font:inherit" placeholder="مثلاً: حضّر حالة PPH لدكتور الزرقاء"></textarea><button class="btn" id="pcadd" style="margin-top:6px">أضف</button>`;
+}
+function openPal(w){palW=w||palW||Math.min(Math.max(nowWeek(),1),8);document.getElementById('pal').classList.add('on');renderPal();tone(560,.04)}
+/* ---- events ---- */
+const pb=document.getElementById('pboard');
+const cardOf=el=>{const c=el.closest('.pc');return c?{el:c,w:+c.dataset.w,i:+c.dataset.i,c:P.w[+c.dataset.w-1][+c.dataset.i]}:null};
+pb.addEventListener('change',e=>{const x=cardOf(e.target);if(!x)return;
+  if(e.target.dataset.ck){x.c.s[e.target.dataset.ck]=e.target.checked?1:0;saveP();if(e.target.checked)tone(880,.05,.25);renderPlan()}
+  if('mv' in e.target.dataset){const to=+e.target.value;P.w[x.w-1].splice(x.i,1);P.w[to-1].push(x.c);saveP();renderPlan();toast('انتقلت لأسبوع '+WK[to-1][0])}});
+pb.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.padd){openPal(+t.dataset.padd);return}
+  const x=cardOf(t);if(!x)return;
+  if('del' in t.dataset){const prev=JSON.stringify(P);P.w[x.w-1].splice(x.i,1);saveP();renderPlan();toast('انحذفت',()=>{P=JSON.parse(prev);saveP();renderPlan()})}
+  if(t.dataset.rm){e.preventDefault();delete x.c.s[t.dataset.rm];saveP();renderPlan()}
+  const as=t.closest('[data-as]'); if(as){x.c.s[as.dataset.as]=0;saveP();renderPlan()}
+  if(t.closest('[data-swap]')){const prev=JSON.stringify(P);WSCOV.forEach(k=>{if(k in x.c.s&&!x.c.s[k])delete x.c.s[k]});x.c.s=Object.assign({ws:0},x.c.s);if(!('qb' in x.c.s))x.c.s.qb=0;saveP();renderPlan();toast('صارت المحاضرة: شيت الموقع + كويز المحاضرة',()=>{P=JSON.parse(prev);saveP();renderPlan()})}
+  if('info' in t.dataset) openLec(x.c.r);});
+pb.addEventListener('focusout',e=>{if(e.target.classList.contains('note')){const x=cardOf(e.target);if(x){x.c.n=e.target.textContent.trim().slice(0,300);saveP()}}});
+let dragF=null;
+pb.addEventListener('dragstart',e=>{const x=cardOf(e.target);if(!x||e.target.closest('.note,select,input,a,button'))return;dragF=x;x.el.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','c')});
+pb.addEventListener('dragend',()=>{document.querySelectorAll('.pc.drag').forEach(c=>c.classList.remove('drag'));document.querySelectorAll('.pcol.drop').forEach(c=>c.classList.remove('drop'))});
+pb.addEventListener('dragover',e=>{const col=e.target.closest('.pcol');if(!col||!dragF)return;e.preventDefault();document.querySelectorAll('.pcol.drop').forEach(c=>c!==col&&c.classList.remove('drop'));col.classList.add('drop')});
+pb.addEventListener('drop',e=>{const col=e.target.closest('.pcol');if(!col||!dragF)return;e.preventDefault();
+  const to=+col.dataset.w, over=e.target.closest('.pc'); const card=P.w[dragF.w-1].splice(dragF.i,1)[0];
+  let pos=P.w[to-1].length; if(over&&+over.dataset.w===to){pos=+over.dataset.i; if(dragF.w===to&&dragF.i<pos)pos--}
+  P.w[to-1].splice(pos,0,card); dragF=null; saveP(); renderPlan(); tone(600,.03)});
+document.getElementById('pmap').addEventListener('click',e=>{const n=e.target.closest('.pnode');if(n)document.getElementById('pw'+n.dataset.pw).scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
+document.getElementById('phints').addEventListener('click',e=>{const h=e.target.dataset.hint;if(h)hint(h)});
+document.getElementById('pgrp').innerHTML+=Array.from({length:20},(_,i)=>`<option value="${i+1}">C${i+1}</option>`).join('');
+document.getElementById('pgrp').onchange=e=>{P.g=+e.target.value;saveP();try{localStorage.setItem('obg-grp',P.g)}catch(x){}renderPlan()};
+document.getElementById('ppal').onclick=()=>openPal();
+document.getElementById('palx').onclick=()=>document.getElementById('pal').classList.remove('on');
+document.getElementById('palw').onchange=e=>palW=+e.target.value;
+document.getElementById('paltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;palTab=b.dataset.t;document.querySelectorAll('#paltabs button').forEach(x=>x.classList.toggle('on',x===b));renderPal()};
+document.getElementById('palbody').addEventListener('click',e=>{const t=e.target; let added='';
+  if(t.dataset.pl){const i=+t.dataset.pl,gl=(P.st.split('|')[1])||'ok';P.w[palW-1].push(mkLec(i,codesFor(L[i],gl,false,stMode())));added=L[i].t}
+  if(t.dataset.pt){P.w[palW-1].push(mkTask(t.dataset.pt));added=GT[t.dataset.pt].t}
+  if(t.id==='pcadd'){const v=document.getElementById('pcx').value.trim();if(!v)return;P.w[palW-1].push({t:'C',x:v.slice(0,200),s:{x:0},n:''});added=v.slice(0,30)}
+  if(added){saveP();renderPlan();toast('انضافت لأسبوع '+WK[palW-1][0]+': '+added);tone(820,.04)}});
+document.getElementById('pclr').onclick=()=>{const prev=JSON.stringify(P);const g=P.g;P=blank();P.g=g;saveP();renderPlan();toast('انفرّغت الخطة',()=>{P=JSON.parse(prev);saveP();renderPlan()})};
+/* generator modal */
+const genm=document.getElementById('genm'), GA={r:null,g:null,f:null,m:'ws',grp:0};
+function openGen(){const nw=nowWeek(); GA.grp=P.g||0;
+  const cur=Math.max(1,Math.min(nw,8));
+  document.getElementById('gfrom').innerHTML=WK.map((x,i)=>`<button class="gopt wko" data-v="${i+1}"><b>أسبوع ${x[0]}</b>${x[1]}${i+1===nw?' · هلّق':''}</button>`).join('');
+  GA.f=cur;
+  document.getElementById('ggp').innerHTML=Array.from({length:20},(_,i)=>`<button data-g="${i+1}" class="${GA.grp===i+1?'on':''}">C${i+1}</button>`).join('');
+  document.querySelectorAll('#genm .gopt').forEach(b=>{const q=b.parentElement.dataset.q;b.classList.toggle('on',String(GA[q])===b.dataset.v)});
+  document.getElementById('gwarn').textContent=nw===9?'الروتيشن خلص، فأسبوع ٨ مختار: بنحط كل المادة فيه كمراجعة للفاينل.':nw>1&&nw<9?`اليوم بالأسبوع ${WK[nw-1][0]}. إذا بلّشت متأخر عادي: أسبوع ${WK[nw-1][0]} مختار، وبنوزّع المادة على الوقت الضايل.`:'';
+  genm.classList.add('on');tone(600,.04)}
+document.getElementById('pgen').onclick=openGen;
+genm.addEventListener('click',e=>{const o=e.target.closest('.gopt');if(o){const q=o.parentElement.dataset.q;GA[q]=q==='f'?+o.dataset.v:o.dataset.v;o.parentElement.querySelectorAll('.gopt').forEach(x=>x.classList.toggle('on',x===o));tone(700,.03)}
+  const gb=e.target.closest('#ggp button');if(gb){GA.grp=+gb.dataset.g;document.querySelectorAll('#ggp button').forEach(x=>x.classList.toggle('on',x===gb))}
+  if(e.target.closest('[data-genx]')||e.target===genm) genm.classList.remove('on')});
+document.getElementById('gdo').onclick=()=>{if(!GA.r||!GA.g||!GA.f){document.getElementById('gwarn').textContent='جاوب الأسئلة الثلاثة أول.';return}
+  if(GA.grp)try{localStorage.setItem('obg-grp',GA.grp)}catch(e){}
+  genm.classList.remove('on'); generate(GA.r,GA.g,GA.f,GA.grp,GA.m)};
+/* link, backup, pdf */
+const b64u=bytes=>{let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function encodeP(){const raw=new TextEncoder().encode(JSON.stringify(P));
+  if(window.CompressionStream){const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))} return 'j'+b64u(raw)}
+async function decodeP(s){const bytes=ub64(s.slice(1)); let txt;
+  if(s[0]==='z'){const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));txt=await new Response(ds).text()} else txt=new TextDecoder().decode(bytes);
+  const o=JSON.parse(txt); if(!o||!Array.isArray(o.w)||o.w.length!==8) throw 0; return o}
+document.getElementById('plink').onclick=async()=>{const u=location.origin+location.pathname+'#myplan='+(await encodeP());
+  try{await navigator.clipboard.writeText(u);toast('انسخ الرابط ✓ ابعته لحالك على واتساب أو احفظه')}catch(e){prompt('انسخ الرابط:',u)}};
+document.getElementById('pbak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)],{type:'application/json'}));a.download='خطتي-نسائية'+(P.g?'-C'+P.g:'')+'.json';a.click();toast('نزلت النسخة الاحتياطية')};
+document.getElementById('pres').onclick=()=>document.getElementById('presf').click();
+document.getElementById('presf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.w)||o.w.length!==8)throw 0;const prev=JSON.stringify(P);P=o;saveP();renderPlan();toast('رجعت الخطة',()=>{P=JSON.parse(prev);saveP();renderPlan()})}catch(x){toast('الملف مش نسخة خطة')} e.target.value=''};
+function printIntro(){
+  const g=P.g||(()=>{try{return localStorage.getItem('obg-grp')}catch(e){return ''}})()||'';
+  const lecs=P.w.flat().filter(c=>c.t==='L').length, steps=P.w.flat().reduce((a,c)=>a+Object.keys(c.s||{}).length,0), done=P.w.flat().reduce((a,c)=>a+Object.values(c.s||{}).filter(Boolean).length,0);
+  const hosRow=[...document.querySelectorAll('#pboard .pcol')].map((col,i)=>{const h=col.querySelector('.meta .hos');return `<td>${h?h.outerHTML:'—'}</td>`}).join('');
+  const T=(c,t,d)=>{const i=d.indexOf(': ');return `<div class="lg"><span class="tg ${c}"></span><div><b>${t}</b> (${d.slice(0,i)}): ${d.slice(i+2)}</div></div>`};
+  const H=(k,d)=>`<div class="lg"><span class="hos h-${k}">${k==='lec'?'محاضرات أونلاين':HN[k]}</span><div>${d}</div></div>`;
+  document.getElementById('pintro').innerHTML=`
+  <h1>خطتي · النسائية والتوليد${g?' · C'+g:''}</h1>
+  <div class="sub">دليل النسائية · دفعة حياة · طُبعت ${(d=>d.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]+' '+d.getFullYear())(new Date())} · ${lecs} محاضرة · ${done}/${steps} خطوة مخلصة</div>
+  <div class="grid">
+   <div class="box"><h3>شو هاي الورقة؟</h3><ul>
+    <li>خطة دراستك للروتيشن (٨ أسابيع) زي ما رتبتها على الموقع. كل أسبوع بصفحته: تاريخه، مستشفاك، ومحاضرة الخميس.</li>
+    <li>كل بطاقة = محاضرة أو مهمة. تحت اسمها الدكتور ونجوم ثقلها (★★★★★ = الأثقل).</li>
+    <li>تحت كل بطاقة خطواتها، وجنب كل خطوة مربع. علّم ✓ بالقلم لما تخلصها.</li>
+    <li>جنب كل أسبوع: كم خطوة خلصت من المجموع (مثلاً 3/24 ✓). وإذا أسبوع طويل كمل بصفحة ثانية، مكتوب عليه "تكملة".</li>
+    <li>الدوائر فوق بأول صفحة الخطة هي الأسابيع الثمانية، والرقم تحت كل وحدة تقدمك فيها.</li>
+    <li>النسخة الحية على الموقع (بالروابط وبتنحفظ على جهازك): <span class="ltr">aboodananabood55-sketch.github.io/obgyn-guide</span> ← اعمل خطتك.</li>
+   </ul></div>
+   <div class="box"><h3>النقطة الملونة جنب كل خطوة</h3>
+    ${T('must','إجباري','ما بتنجح بدونه: السلايد، Q-file الدكتور، كويز المحاضرة (بنك الأسئلة)، كيسات اللوج بوك.')}
+    ${T('core','أساسي مساعد','بيسد ثغرات السلايد: التفريغ، تسجيل اللجنة، حزمة محمد نبيل.')}
+    ${T('add','تكميلي','للتثبيت والمراجعة: شيت وريد أو الـ Remake.')}
+    ${T('opt','اختياري','إذا عندك وقت: فيديوهات د. نادين.')}
+    <div style="margin-top:6px;border-top:1px dashed var(--line);padding-top:4px">تحت اسم كل محاضرة مكتوب إذا هي <b>توليد</b> ولا <b>نسائية</b>، واسم الدكتور، ونجوم ثقلها. البطاقة اللي حافتها مزدوجة = مهمة (مش محاضرة).</div>
+   </div>
+  </div>
+  <div class="box" style="margin-top:12px"><h3>المستشفيات: المستطيل الملون جنب تاريخ كل أسبوع، والمربعات الصغيرة تحت دوائر الأسابيع</h3>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
+    ${H('lec','الأسبوع الأول: محاضرات على Teams.')}
+    ${H('alia','أكثر مستشفى (٣–٤ أسابيع). شفت صباحي أو مسائي، وبتتبدل نص الأسبوع.')}
+    ${H('hamzah','مورننج ريبورت ٨:٣٠. حالاته Gyne تقريباً كلها.')}
+    ${H('zarqa','مورننج ريبورت ٨:٣٠. حالاته Obs أكثر.')}
+    ${H('talal','الدوام ببلش ٩:٠٠.')}
+    ${H('mafraq','الدوام ببلش ٩:٠٠. المسافة طويلة.')}
+   </div>
+   ${g?`<table><tr><th>الأسبوع</th>${[1,2,3,4,5,6,7,8].map(n=>`<th>${'٠١٢٣٤٥٦٧٨'[n]}</th>`).join('')}</tr><tr><th>مستشفاك</th>${hosRow}</tr></table>`:'<div class="by">اختار مجموعتك بالموقع لتطلع مستشفياتك هون.</div>'}
+  </div>`;
+}
+function printLayout(list){ /* print only: each week = heading + rows of cards; heading glued to its first row */
+  const per=list?2:4; printIntro();
+  document.querySelectorAll('#pboard .pcol').forEach(col=>{
+    if(col.classList.contains('empty')||col.querySelector('.pgrid')) return;
+    const wn=(col.querySelector('.pch3 b')||{}).textContent||'';
+    const head=document.createElement('div'); head.className='pphead';
+    const mt=col.querySelector('.meta'); if(mt) mt.innerHTML=mt.innerHTML.replace(/<br\s*\/?>/g,' · ');
+    [col.querySelector('.pch3'),mt].forEach(e=>e&&head.appendChild(e));
+    const cards=[...col.children].filter(e=>e.classList.contains('pc'));
+    const box=document.createElement('div'); box.className='pgrid';
+    const rows=[]; for(let i=0;i<cards.length;i+=per){const row=document.createElement('div');row.className='prow';cards.slice(i,i+per).forEach(c=>row.appendChild(c));rows.push(row)}
+    for(let k=0;k<rows.length;k+=3){const ch=document.createElement('div');ch.className='pfirst';
+      if(k===0) ch.appendChild(head); else {const t=document.createElement('div');t.className='pcont';t.textContent=wn+' · تكملة';ch.appendChild(t)}
+      rows.slice(k,k+3).forEach(r=>ch.appendChild(r)); box.appendChild(ch)}
+    if(!cards.length) box.appendChild(head);
+    col.prepend(box);
+  });
+}
+window.addEventListener('beforeprint',()=>{if(document.getElementById('v-myplan').classList.contains('on')) printLayout(document.body.classList.contains('plist'))});
+window.addEventListener('afterprint',()=>{if(document.querySelector('#pboard .pgrid')) renderPlan()});
+function printPlan(list){document.body.classList.toggle('plist',list);renderPlan();printLayout(list);
+  setTimeout(()=>{window.print();document.body.classList.remove('plist');renderPlan()},150)}
+document.getElementById('ppdf').onclick=()=>printPlan(false);
+document.getElementById('ppdf2').onclick=()=>printPlan(true);
+async function importLink(data){try{const o=await decodeP(data);const prev=JSON.stringify(P);const had=P.w.some(w=>w.length);P=o;saveP();history.replaceState(null,'','#myplan');renderPlan();
+  toast(had?'فتحت الخطة من الرابط مكان خطتك':'فتحت الخطة من الرابط',had?()=>{P=JSON.parse(prev);saveP();renderPlan()}:null)}catch(e){history.replaceState(null,'','#myplan');toast('الرابط ناقص أو خربان')}}
+loadP();
+
+/* ---------- anonymous feedback ----------
+   Messages go to a private Google Sheet + private Drive folder owned by the site owner (Google Apps Script). Nothing identifying is sent. */
+const FB_URL='https://script.google.com/macros/s/AKfycbzJVkX6ROHxaspHBRF1LhzobormsSkSwEn7lAHtLnphmu3sazXbtF_ORhjZ26LpnpsehA/exec', OWNER_URL='https://docs.google.com/spreadsheets/d/1JIAiv_PQTv_lxutZhf9_x5vPiGYHdY4l0CvoSqV6YDo/edit';
+const fbm=document.getElementById('fbm'), fbst=document.getElementById('fbst');
+document.addEventListener('click',e=>{ if(e.target.closest('[data-fb]')){fbm.classList.add('on');tone(600,.04);setTimeout(()=>document.getElementById('fbt').focus(),50)} if(e.target.closest('[data-fbclose]')||e.target===fbm) fbm.classList.remove('on') });
+const fbfile=document.getElementById('fbfile');
+fbfile.onchange=()=>{const f=[...fbfile.files], tot=f.reduce((a,x)=>a+x.size,0); document.getElementById('fblist').textContent=f.length?f.length+' ملف · '+(tot<1048576?Math.max(1,Math.round(tot/1024))+' كيلوبايت':(tot/1048576).toFixed(1)+' ميغا')+(tot>25*1048576||f.length>10?' (أكثر من المسموح)':''):'مرفقات: صور، فيديو، PDF، أي نوع. لحد ١٠ ملفات و ٢٥ ميغا مع بعض.'};
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(f)});
+document.getElementById('fbf').onsubmit=async e=>{e.preventDefault();
+  const m=document.getElementById('fbt').value.trim(), files=[...fbfile.files], tot=files.reduce((a,x)=>a+x.size,0);
+  if(!m&&!files.length){fbst.textContent='اكتب رسالة أو أرفق ملف.';return}
+  if(files.length>10||tot>25*1048576){fbst.textContent='المرفقات أكثر من ١٠ ملفات أو ٢٥ ميغا. للفيديو الكبير حط رابط درايف بالرسالة.';return}
+  if(FB_URL.startsWith('__')){fbst.textContent='الصندوق بيتفعّل قريباً. لهلّق تواصل واتساب.';return}
+  const btn=document.getElementById('fbsend'); btn.disabled=true; fbst.textContent='جاري الإرسال…';
+  try{const f=[]; for(const x of files) f.push({n:x.name,t:x.type,b:await b64(x)});
+    const r=await fetch(FB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:document.getElementById('fbk').value,m,hp:document.getElementById('fbhp').value,f})});
+    const j=await r.json(); if(!j.ok) throw 0;
+    fbst.textContent='وصلت، شكراً 🤍'; document.getElementById('fbf').reset(); fbfile.onchange(); tone(880,.06); setTimeout(()=>fbm.classList.remove('on'),1600);
+  }catch(err){fbst.textContent='ما انبعتت. جرّب كمان مرة، أو تواصل واتساب.'}
+  btn.disabled=false;
+};
+/* owner-only shortcut: shown after visiting ?owner once. The inbox itself is a private Google Sheet: it opens only for the owner's Google account. */
+try{ if(/[?&]owner\b/.test(location.search)) localStorage.setItem('obg-owner','1'); if(localStorage.getItem('obg-owner')==='1'){const o=document.getElementById('ownerbtn');o.href=OWNER_URL;o.style.display=''} }catch(e){}
+
+/* ---------- routing ---------- */
+const names={myplan:'خطتي',groups:'جدول مجموعتي',notifs:'الإشعارات',home:'الشجرة',start:'ابدأ هنا',rotation:'الدوام',course:'المادة والامتحان',lectures:'المحاضرات',resources:'المصادر',plan:'الخطة',recalls:'المجرّبات',soon:'السنوات',credits:'الشكر'};
+function go(v,anchor){ if(location.hash.slice(1)!==v) location.hash=v; else show(v); if(anchor) setTimeout(()=>{const a=document.getElementById(anchor);a&&a.scrollIntoView({behavior:'smooth',block:a.offsetHeight>innerHeight*.7?'start':'center'})},350)}
+function show(v){
+  let pdata=null; if(v&&v.startsWith('myplan=')){pdata=v.slice(7);v='myplan'}
+  if(!names[v]) v='home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.getElementById('crumb').textContent=v==='home'?'':'· '+names[v];
+  window.scrollTo({top:0,behavior:'instant'});
+  closeLec(); document.getElementById('npanel').classList.remove('on'); if(v==='notifs'){paintN();markSeen()}
+  if(v==='home') setTimeout(drawWires,60);
+  if(v==='lectures') renderLecs();
+  if(v==='myplan'){ if(pdata) importLink(pdata); else {renderPlan(); setTimeout(focusWeek,60)} }
+  if(v!=='myplan') document.getElementById('pal').classList.remove('on');
+  if(v==='course') setTimeout(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),120);
+}
+window.addEventListener('hashchange',()=>{show(location.hash.slice(1));tone(480,.035,.4)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go,t.dataset.anchor)}});
+show(location.hash.slice(1)||'home');
+
+/* ---------- in-app browser notice (WhatsApp / Telegram / Instagram / Facebook…) ---------- */
+(function(){try{
+  const ua=navigator.userAgent||'', iOS=/iPhone|iPad|iPod/.test(ua), And=/Android/.test(ua);
+  const nm=(ua.match(/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Snapchat|musical_ly|TikTok|Telegram|WhatsApp|LinkedInApp|Twitter/i)||[])[0];
+  const awv=And&&/; wv\)/.test(ua), iwv=iOS&&!/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+  if(!(nm||awv||iwv)) return;
+  try{if(sessionStorage.getItem('obg-iab'))return}catch(e){}
+  const names={fban:'فيسبوك',fbav:'فيسبوك',fb_iab:'فيسبوك',fbios:'فيسبوك',instagram:'إنستغرام',messenger:'ماسنجر',snapchat:'سناب',telegram:'تليجرام',whatsapp:'واتساب',tiktok:'تيك توك',musical_ly:'تيك توك','line/':'لاين',linkedinapp:'لينكدإن',twitter:'X'};
+  document.getElementById('iabapp').textContent=nm?names[nm.toLowerCase()]||'تطبيق':'تطبيق (واتساب، تليجرام…)';
+  document.getElementById('iabhow').textContent=iOS?'اكبس ⋯ أو 🧭 واختار «فتح في Safari».':'اكبس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح».';
+  const box=document.getElementById('iab'); box.hidden=false;
+  if(And){const o=document.getElementById('iabopen');o.hidden=false;o.onclick=()=>{location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}}
+  document.getElementById('iabcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('انسخ الرابط ✓ الصقه بكروم أو Safari')}catch(e){prompt('انسخ الرابط والصقه بالمتصفح:',location.href)}};
+  document.getElementById('iabx').onclick=()=>{box.hidden=true;try{sessionStorage.setItem('obg-iab','1')}catch(e){}};
+}catch(e){}})();
+</script>
+<script>
+/* keyboard access: clickable divs (tree nodes, next-branch arrows, lecture cards, logo) become focusable buttons */
+(function(){try{
+  var SEL='[data-go]:not(button):not(a),.lec,.brand';
+  function kb(){document.querySelectorAll(SEL).forEach(function(el){if(!el.hasAttribute('tabindex')){el.tabIndex=0;el.setAttribute('role','button')}})}
+  kb(); var t; new MutationObserver(function(){clearTimeout(t);t=setTimeout(kb,60)}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches(SEL)){e.preventDefault();e.target.click()}});
+}catch(e){}})();
+</script>
+<script>(function(){var K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},L={system:' تلقائي',light:' فاتح',dark:' داكن',title:'المظهر'};function g(){try{var t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system'}catch(e){return 'system'}}function s(t){var r=document.documentElement;if(t==='system'){r.removeAttribute('data-theme');try{localStorage.removeItem(K)}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}}u()}function u(){var b=document.getElementById('thm');if(!b)return;var t=g(),i=b.querySelector('.ti'),l=b.querySelector('.tl');if(i)i.textContent=I[t];if(l)l.textContent=L[t];b.title=L.title+': '+L[t];b.setAttribute('aria-label',b.title)}window.thmIcon=function(){return I[g()]};window.thmLabel=function(){return L[g()]};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#thm');if(b){e.preventDefault();s(O[(O.indexOf(g())+1)%3])}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',u);else u()})()</script></body>
+</html>
