@@ -47,13 +47,18 @@ textarea{width:100%;min-height:60px;font:inherit;font-size:14px;padding:8px;bord
 .card.fv{border-style:dashed;background:var(--warns)}.card.fv table{background:var(--card)}td.mean{color:var(--bad);font-weight:600}
 .inst{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.inst .ci{cursor:default}.inst small.q{color:var(--p)}.noimg{height:80px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:8px;margin-bottom:6px}
 .drill details{margin:4px 0}.chk label span{display:block}
+.card[id],.step[id]{scroll-margin-top:70px}
+#top{position:fixed;right:14px;bottom:16px;width:42px;height:42px;border-radius:50%;border:0;background:var(--p);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none;z-index:9}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:0 0 auto}}
+.go{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.go a{display:block;padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink)}.go a b{display:block;color:var(--p);font-size:16px}.go a small{color:var(--mute)}
+.fig a{display:block}
 @media print{nav,.noprint{display:none!important}}
 </style></head><body>
 <header><h1>OB/GYN Case Approaches</h1><p>Oral cases, history taking and physical examination for the OB/GYN exam</p></header>
 <nav id="nav"><a href="#home" data-r="home">Home</a><a href="#think" data-r="think">How to think</a><a href="#history" data-r="history">History</a><a href="#exam" data-r="exam">Examination</a><a href="#cases" data-r="cases">Cases</a><a href="#practice" data-r="practice">Practice</a><a href="#print" data-r="print">Print / PDF</a></nav>
-<main id="app"></main>
+<main id="app"></main><button id="top" title="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer>Built from the lecture slides, the site sheets and past oral questions. References: sheet · printed page · slide number.</footer>
-<script src="data.js?v=202612132303"></script>
+<script src="data.js?v=202612132325"></script>
 <script>
 const D=window.AP,C=D.cases,F=D.frame,$=s=>document.querySelector(s),app=$('#app');
 const KEY='obg-appr';let S={done:{},sel:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -75,12 +80,12 @@ function filterBar(){const Ls=[...new Set(C.flatMap(c=>c.L))].sort((a,b)=>a-b);
  <select data-k="freq"><option value="">All frequencies</option>${[1,2,3].map(f=>`<option value="${f}" ${FL.freq==f?'selected':''}>${FN[f]}</option>`).join('')}</select>
  <select data-k="L"><option value="">All lectures</option>${Ls.map(l=>`<option value="${l}" ${FL.L==l?'selected':''}>${esc(D.lec[l])}</option>`).join('')}</select>
  <label class="sub"><input type="checkbox" data-k="oral" ${FL.oral?'checked':''}> Asked in past orals</label>
- <input type="search" data-k="q" placeholder="Search cases…" value="${esc(FL.q)}"></div>`}
-function wireFilters(re){app.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;const h=()=>{FL[k]=el.tagName==='BUTTON'?el.dataset.v:el.type==='checkbox'?el.checked:el.value;S.fl=FL;save();re()};
+ <input type="search" data-k="q" placeholder="Search cases…" value="${esc(FL.q)}">${(FL.side||FL.freq||FL.L||FL.oral||FL.q)?'<button class="btn" id="clr">Clear filters</button>':''}</div>`}
+function wireFilters(re){const c=app.querySelector('#clr');if(c)c.onclick=()=>{FL={side:'',freq:'',L:'',q:'',oral:false};S.fl=FL;save();re()};app.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;const h=()=>{FL[k]=el.tagName==='BUTTON'?el.dataset.v:el.type==='checkbox'?el.checked:el.value;S.fl=FL;save();re()};
  if(el.tagName==='BUTTON')el.onclick=h;else if(el.type==='search')el.oninput=h;else el.onchange=h})}
 // ---------- pages ----------
 function home(){setNav('home');const n=C.length,d=Object.keys(S.done).filter(k=>byId[k]).length;
- app.innerHTML=`<div class="card"><h2>Start here</h2><p>Each case here is a typical oral station. It is answered the way the examiners expect: what you say first, what you ask and why, what you look for, what you order, and what you do.</p>
+ app.innerHTML=`<div class="card"><h2>What do you want to study?</h2><div class="go"><a href="#cases"><b>Oral cases</b><small>${n} cases, most common first</small></a><a href="#history"><b>History taking</b><small>Obstetric & gynaecological, step by step</small></a><a href="#exam"><b>Examination</b><small>OSCE stations with pictures</small></a><a href="#practice"><b>Practice</b><small>Oral simulation, history drill, exam self-test</small></a><a href="#think"><b>How to think</b><small>The fixed order for any case</small></a><a href="#print"><b>Print / PDF</b><small>Cases and the two guides</small></a></div></div><div class="card"><h2>Start here</h2><p>Each case here is a typical oral station. It is answered the way the examiners expect: what you say first, what you ask and why, what you look for, what you order, and what you do.</p>
  <ol><li><b>How to think</b> — the fixed order for any obstetric case and any gynaecological case, plus how the oral station works. Read this first.</li>
  <li><b>History</b> — the obstetric and gynaecological history in order, what to ask and why, how to present it, and a focused history for every complaint.</li>
  <li><b>Examination</b> — OSCE stations: the routine you are marked on, what you may find, what the examiner asks, with pictures; plus a one-page checklist.</li>
@@ -129,7 +134,7 @@ function practice(id){setNav('practice');const c=byId[id];if(!c){practiceHome();
  <div class="stage"><div class="q">Quick questions the examiner may add</div>${c.ask.map(a=>`<div class="chk" style="margin:6px 0"><div>${esc(a[0])}</div><button class="btn rv" style="margin:4px 0">Reveal</button><div class="ans"><div class="sub">${esc(a[1])}</div><label><input type="checkbox">I had this</label></div></div>`).join('')}</div>
  <div class="bar"><button class="btn pri" id="fin">Finish and save score</button><span id="sc" class="sub"></span></div></div>`;
  app.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.add('show');b.remove()});
- $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,s=Math.round(ok/all.length*100);S.done[c.id]={s,t:Date.now()};save();$('#sc').textContent=`Score ${s}% (${ok}/${all.length}) — saved.`};scrollTo(0,0)}
+ $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,s=Math.round(ok/all.length*100);S.done[c.id]={s,t:Date.now()};save();$('#sc').innerHTML=`Score ${s}% (${ok}/${all.length}) — saved. `+nextBtns('p',c.id)};scrollTo(0,0)}
 // ---------- print ----------
 function printPage(){setNav('print');
  app.innerHTML=`<div class="card"><h2>Print / PDF</h2><p class="sub">Every PDF uses the sheet layout (A4, framed). Tick cases to make one PDF of your selection, or download everything at once.</p>
@@ -146,7 +151,7 @@ function printPage(){setNav('print');
 // ---------- history ----------
 const H=D.hist,X=D.exam,SD={gen:'General',obs:'Obstetric',gyn:'Gynaecological'};
 let HF=S.hf||'';
-const fig=(id,cls)=>id?`<figure class="fig ${cls||''}"><img loading="lazy" src="img/${id}.jpg" alt="${esc(D.imgm[id]||'')}"><figcaption>${esc(D.imgm[id]||'')}</figcaption></figure>`:'';
+const fig=(id,cls)=>id?`<figure class="fig ${cls||''}"><a href="img/${id}.jpg" target="_blank" title="Open full size"><img loading="lazy" src="img/${id}.jpg" alt="${esc(D.imgm[id]||'')}"></a><figcaption>${esc(D.imgm[id]||'')}</figcaption></figure>`:'';
 const say=t=>t?`<div class="say"><b>SAY</b> ${esc(t)}</div>`:'';
 const chips=a=>(a||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 const drill=a=>a?`<h3>Test yourself</h3><div class="drill">${a.map(d=>`<details><summary>${esc(d[0])}</summary><b>${esc(d[1])}</b></details>`).join('')}</div>`:'';
@@ -180,7 +185,8 @@ function selftest(id){setNav('practice');const s=X.stations.find(x=>x.id===id);i
  ${s.viva.length?`<h3>Viva</h3>`+s.viva.map(v=>`<div class="stage"><div class="q">${esc(v[0])}</div><button class="btn rv">Reveal</button><div class="ans"><div class="sub">${esc(v[1])}</div><div class="chk"><label><input type="checkbox">I had this</label></div></div></div>`).join(''):''}
  <div class="bar"><button class="btn pri" id="fin">Finish and save score</button><span id="sc" class="sub"></span></div></div>`;
  app.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.add('show');b.remove()});
- $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['x:'+s.id]={s:sc,t:Date.now()};save();$('#sc').textContent=`Score ${sc}% — saved.`};scrollTo(0,0)}
+ $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['x:'+s.id]={s:sc,t:Date.now()};save();$('#sc').innerHTML=`Score ${sc}% — saved. `+(()=>{const st=X.stations.filter(x=>x.do.length),j=st.indexOf(s),n=st[j+1];return n?`<a class="btn" href="#xs:${n.id}">Next station →</a>`:`<a class="btn" href="#practice">Back to Practice</a>`})()};scrollTo(0,0)}
+function nextBtns(pre,id){const f=filtered(),i=f.findIndex(c=>c.id===id),n=f[i+1],r=f[Math.random()*f.length|0];return (n?`<a class="btn" href="#${pre}:${n.id}">Next case →</a> `:'')+(r?`<a class="btn" href="#${pre}:${r.id}">Random case</a> `:'')+`<a class="btn" href="#practice">Back to Practice</a>`}
 function checklist(){setNav('exam');const k=X.checklist;
  app.innerHTML=`<div class="card"><div class="sub"><a href="#exam">← Examination</a></div><div class="kick">LAST 15 MINUTES</div><h2>One-page checklist</h2>${tbl(k.seq,'Station','Sequence')}<h3>If everything is normal — say it like this</h3>${k.normal.map(n=>`<div class="say"><b>${esc(n[0])}</b> ${esc(n[1])}</div>`).join('')}</div>`;scrollTo(0,0)}
 function hdrill(id){setNav('practice');const c=byId[id];if(!c){practiceHome();return}
@@ -188,7 +194,7 @@ function hdrill(id){setNav('practice');const c=byId[id];if(!c){practiceHome();re
  <textarea placeholder="Optional: list your questions"></textarea><button class="btn rv">Reveal</button><div class="ans"><div class="chk">${c.hx.map(r=>`<label><input type="checkbox"><span><b>${esc(r[0])}</b> — ${esc(r[1])}</span></label>`).join('')}</div></div>
  <div class="bar"><button class="btn pri" id="fin">Finish and save score</button><span id="sc" class="sub"></span></div></div>`;
  app.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.add('show');b.remove()});
- $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['h:'+c.id]={s:sc,t:Date.now()};save();$('#sc').textContent=`Score ${sc}% — saved.`};scrollTo(0,0)}
+ $('#fin').onclick=()=>{const all=app.querySelectorAll('.chk input'),ok=[...all].filter(x=>x.checked).length,sc=Math.round(ok/all.length*100);S.done['h:'+c.id]={s:sc,t:Date.now()};save();$('#sc').innerHTML=`Score ${sc}% — saved. `+nextBtns('hd',c.id)};scrollTo(0,0)}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('c:'))casePage(h.slice(2));else if(h.startsWith('p:'))practice(h.slice(2));else if(h.startsWith('hd:'))hdrill(h.slice(3));else if(h.startsWith('xs:'))selftest(h.slice(3));else if(h.startsWith('x:')){const[a,b]=h.slice(2).split(':');station(a,b)}else if(h.startsWith('think'))think();else({cases,practice:practiceHome,print:printPage,history:histPage,hfocus,exam:examHome,checklist}[h]||home)()}
-addEventListener('hashchange',route);route();
+addEventListener('scroll',()=>{$('#top').style.display=scrollY>600?'block':'none'});addEventListener('hashchange',route);route();
 </script></body></html>
