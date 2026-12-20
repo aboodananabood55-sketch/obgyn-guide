@@ -73,11 +73,14 @@ header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;f
 :root:not([data-theme="light"]) #pdfp .box div{color:#a59cab!important}
 :root:not([data-theme="light"]) #one button[style]{background:#231c28!important}
 }
+.bar select{max-width:100%}#fq{font:inherit;font-size:13.5px;padding:6px 13px;border-radius:999px;border:1px solid #d9bccd;background:#fff;color:#222;flex:1 1 230px;min-width:0}
+@media screen{:root[data-theme="dark"] #fq{background:#231c28;border-color:#4a3a52;color:#ece5ee}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fq{background:#231c28;border-color:#4a3a52;color:#ece5ee}}
 </style></head><body>
 <header><h1>OB/GYN Image Bank <small>· every exam-relevant image, by lecture</small></h1><button id="thm"><span class="ti">🖥️</span> <span class="tl">System</span></button></header>
 <div class="bar">
 <button data-m="read" class="on">Read</button><button data-m="flash">Flashcards</button><button data-m="quiz">Questions</button>
-<select id="fl"><option value="">All lectures</option></select>
+<input id="fq" type="search" autocomplete="off" placeholder="🔍 Search images (diagnosis, finding, word…)"><select id="fl"><option value="">All lectures</option></select>
 <select id="ft"><option value="">All sources</option><option value="1">From the slides</option><option value="2">Said in the lecture</option><option value="3">From outside</option></select>
 <label><input type="checkbox" id="fs"> Stressed in the lecture only</label><button id="pdfb" title="Print or save the filtered images as a PDF">PDF ⤓</button>
 <span id="cnt" class="score"></span></div>
@@ -95,7 +98,8 @@ header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;f
 const C=window.D||[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};let mode='read',list=[],pos=0,score=[0,0];
 const $=s=>document.querySelector(s);
 [...new Set(C.map(c=>c.lec))].forEach(l=>{const c=C.find(x=>x.lec==l);$('#fl').insertAdjacentHTML('beforeend',`<option value="${l}">${l} · ${c.lt}</option>`)});
-function filt(){const l=$('#fl').value,t=$('#ft').value,s=$('#fs').checked;return C.filter(c=>(!l||c.lec==l)&&(!t||c.tier==t)&&(!s||c.st))}
+C.forEach(c=>c._q=[c.title,c.dx,c.see,c.key,c.lt,c.mod,'L'+c.lec,TN[c.tier]].join(' ').toLowerCase());
+function filt(){const l=$('#fl').value,t=$('#ft').value,s=$('#fs').checked,q=$('#fq').value.toLowerCase().split(/\s+/).filter(Boolean);return C.filter(c=>(!l||c.lec==l)&&(!t||c.tier==t)&&(!s||c.st)&&q.every(w=>c._q.includes(w)))}
 function tags(c){return `<span class="tag">${c.lec} · ${c.lt}</span><span class="tag">${TN[c.tier]}</span><span class="tag">${c.mod}</span>${c.st?'<span class="tag st">Stressed</span>':''}`}
 function links(c){return `<div class="lnk">${c.sheet?`<a target="_blank" href="${c.sheet}">Sheet</a>`:''}${c.slides?`<a target="_blank" href="${c.slides}">Slides</a>`:''}</div>`}
 function back(c){return `<h3>${c.dx}</h3><div><b>See:</b> ${c.see}</div><div class="k"><b>Key:</b> ${c.key}</div>${c.pp.length?`<div class="pp">Past papers: ${c.pp.join(', ')}</div>`:''}${links(c)}`}
@@ -120,7 +124,7 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 $('#pdfb').onclick=()=>{const f=filt();$('#pcount').textContent=f.length+' images with the current filters'+(f.length>120?' — that is a lot; filter by lecture for a smaller file.':'.');$('#pdfp').style.display='flex'};
 $('#pgo').onclick=()=>{let f=filt();const t=document.querySelector('[name=pt]:checked').value,cols=+document.querySelector('[name=pl]:checked').value;if(!f.length)return;
  if(t!=='study'&&$('#pshuf').checked)f=shuffle(f.slice());
- const l=$('#fl'),src=$('#ft');const sub=[l.value?l.options[l.selectedIndex].text:'All lectures',src.value?src.options[src.selectedIndex].text:'All sources',$('#fs').checked?'Stressed only':''].filter(Boolean).join(' · ');
+ const l=$('#fl'),src=$('#ft');const sub=[l.value?l.options[l.selectedIndex].text:'All lectures',src.value?src.options[src.selectedIndex].text:'All sources',$('#fs').checked?'Stressed only':'',$('#fq').value.trim()?'Search: '+$('#fq').value.trim():''].filter(Boolean).join(' · ');
  const head=(x)=>`<div class="ph"><b>OB/GYN Image Bank — ${x}</b><div>${esc(sub)} · ${f.length} images</div></div>`;
  const study=()=>head('Study sheet')+`<div class="g c${cols}">`+f.map((c,i)=>`<div class="it"><img src="${c.img}"><div class="tg">${c.lec} · ${esc(c.lt)} · ${esc(TN[c.tier])}${c.st?' · Stressed':''}</div><h4>${i+1}. ${esc(c.dx)}</h4><div><b>See:</b> ${esc(c.see)}</div><div><b>Key:</b> ${esc(c.key)}</div></div>`).join('')+'</div>';
  const quiz=()=>head('Quiz')+`<div class="g c${cols}">`+f.map((c,i)=>`<div class="it"><img src="${front(c)}"><div><span class="num">Q${i+1}.</span> What is shown? ${cols<3?'What is the next step / key point?':''}</div><div class="ln"></div>${cols<3?'<div class="ln"></div>':''}</div>`).join('')+'</div>';
@@ -128,5 +132,5 @@ $('#pgo').onclick=()=>{let f=filt();const t=document.querySelector('[name=pt]:ch
  $('#pr').innerHTML=t==='study'?study():t==='quiz'?quiz()+key():quiz()+'<div class="key"></div>'+study();
  $('#pdfp').style.display='none';
  const imgs=[...$('#pr').querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>window.print(),200))};
-['#fl','#ft','#fs'].forEach(s=>$(s).onchange=render);render();
+['#fl','#ft','#fs'].forEach(s=>$(s).onchange=render);{let tm;$('#fq').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,250)}}render();
 </script><script>(function(){var K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},L={system:'System',light:'Light',dark:'Dark',title:'Theme'};function g(){try{var t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system'}catch(e){return 'system'}}function s(t){var r=document.documentElement;if(t==='system'){r.removeAttribute('data-theme');try{localStorage.removeItem(K)}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}}u()}function u(){var b=document.getElementById('thm');if(!b)return;var t=g(),i=b.querySelector('.ti'),l=b.querySelector('.tl');if(i)i.textContent=I[t];if(l)l.textContent=L[t];b.title=L.title+': '+L[t];b.setAttribute('aria-label',b.title)}window.thmIcon=function(){return I[g()]};window.thmLabel=function(){return L[g()]};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#thm');if(b){e.preventDefault();s(O[(O.indexOf(g())+1)%3])}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',u);else u()})()</script></body></html>
