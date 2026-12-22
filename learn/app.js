@@ -20,7 +20,7 @@ const on=(k,i)=>!!(S[k][i]&&S[k][i].on);
 function flip(k,i){S[k][i]={on:!on(k,i),u:Date.now()};save();return on(k,i);}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
 /* ---- data ---- */
-window.OGL={index:a=>{IDX=a;route();},add:d=>{D[d.id]=d;},get S(){return S;},save,merge,read,toast,esc,$,$$,KEY,refresh,load,get IDX(){return IDX;},D,pct,on,flip,zoomSrc,get mode(){return mode;},get cur(){return cur;}};
+window.OGL={index:a=>{IDX=a;route();},add:d=>{D[d.id]=d;},get S(){return S;},save,merge,read,toast,esc,$,$$,KEY,refresh,load,get IDX(){return IDX;},D,pct,on,flip,zoomSrc,get mode(){return mode;},get cur(){return cur;},get from(){return from||(S.last?{id:S.last.p,h:'#/l/'+S.last.p}:null);},backBtn(){const f=OGL.from,l=f&&IDX.find(x=>x.id===f.id);return l?`<a class="btn gh sm bkb" data-back href="${esc(f.h||'#/l/'+f.id)}">← Back to ${esc(l.short)}</a>`:'';}};
 function load(id){if(D[id])return Promise.resolve(D[id]);return wait[id]=wait[id]||new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+id+'.js?v='+V;s.onload=()=>ok(D[id]);s.onerror=()=>{delete wait[id];no();};document.head.appendChild(s);});}
 const core=l=>l.s.filter(s=>s[0]!=='credits'&&s[0]!=='quick');
 const shK=(l,i)=>l.id+'.'+l.sh[i],shDone=l=>l.sh?l.sh.filter((_,i)=>on('sh',shK(l,i))).length/l.sh.length:0;
@@ -28,12 +28,12 @@ function pct(l){const c=core(l);return Math.round(100*c.filter(s=>on('done',l.id
 /* ---- home ---- */
 function home(){
  const L=IDX.filter(x=>x.kind!=='topic'),T=IDX.filter(x=>x.kind==='topic');
- const la=S.last&&IDX.find(x=>x.id===S.last.p),ls=la&&la.s.find(s=>s[0]===S.last.s);
+ const la=S.last&&IDX.find(x=>x.id===S.last.p),ls=la&&[...la.s,...(la.ns||[])].find(s=>s[0]===S.last.s);
  const rv=Object.values(S.ann).filter(n=>n.k==='r'&&!n.del&&!n.done).length;
  app.innerHTML=`<div class="hero"><div><h1>Read it once, and understand it.</h1><p>Each lecture is explained for someone meeting it for the first time, built on what was said in the lecture. Behind and running out of days? Open <b>Short on time?</b> and start with the essentials only.</p></div>
  <div class="r"><form class="sbox" id="hs"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search all lectures" aria-label="Search all lectures" enterkeyhint="search"></form>
  ${la?`<a class="cont" href="#/l/${la.id}/${S.last.s}"><span><small>Continue where you stopped</small><b>${esc(la.short)}${ls?': '+esc(ls[1]):''}</b></span><b aria-hidden="true">→</b></a>`:''}</div></div>
- <div class="hsec"><h2>Lectures</h2></div><div class="lecs">${L.map(l=>{const p=pct(l);const sh=shDone(l);return `<div class="lec"><a class="cov" href="#/l/${l.id}" aria-label="${esc(l.title)}"></a><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><div class="tx"><span class="grp">${esc(l.group)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Full lecture'} · ${l.min} min</small><a href="#/l/${l.id}/short">${sh===1?'✓ Essentials done':sh?'Continue essentials':'Short on time? '+l.sm+' min'}</a></div></div></div>`;}).join('')}</div>
+ <div class="hsec"><h2>Lectures</h2></div><div class="lecs">${L.map(l=>{const p=pct(l);const sh=shDone(l);return `<div class="lec"><a class="cov" href="#/l/${l.id}" aria-label="${esc(l.title)}"></a><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><div class="tx"><span class="grp">${esc(l.group)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Full lecture'} · ${l.min} min</small>${l.nm?`<a href="#/l/${l.id}/notes">Notes ${l.nm} min</a>`:''}<a href="#/l/${l.id}/short">${sh===1?'✓ Essentials done':sh?'Continue essentials':'Short '+l.sm+' min'}</a></div></div></div>`;}).join('')}</div>
  <div class="hsec"><h2>Start from the complaint</h2><p>The same knowledge, arranged the way a patient brings it to you.</p></div><div class="cmp">${T.map(l=>`<a href="#/l/${l.id}"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></a>`).join('')}</div>
  ${rv?`<div class="hsec"><h2>Not clear yet</h2></div><a class="res" href="#/notes/revisit"><b>${rv} ${rv===1?'part':'parts'} marked to revisit</b><p>Open the list, and tick each one when you understand it.</p></a>`:''}
  <div class="hsec"><h2>More for this rotation</h2></div><div class="ext"><a class="btn gh" href="${BANK}">Question bank</a><a class="btn gh" href="../approach/">Cases, history and examination</a><a class="btn gh" href="../imagebank/">Image bank</a><a class="btn gh" href="../">Rotation guide</a></div>`;
@@ -41,17 +41,29 @@ function home(){
 }
 /* ---- lecture ---- */
 let cur=null,mode='',recall=false,obs=null;
+/* ---- the exact place in each lecture, so going to My notes, search or the bank and back never starts from the top ---- */
+let P={},ret=false,here='',link=0,from=null;try{P=JSON.parse(sessionStorage.getItem('ogl-place'))||{};}catch(e){}if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){link=Date.now();if(a.hasAttribute('data-back'))ret=true;}},true);
+function spot(){const T=130;for(const c of $$('.doc [data-b]')){const r=c.getBoundingClientRect();if(r.bottom<T||!r.height)continue;const K=[...c.children],i=K.findIndex(k=>{const q=k.getBoundingClientRect();return q.height&&q.bottom>T;});if(i<0)continue;const q=K[i].getBoundingClientRect();return{b:c.dataset.b,i,f:(T-q.top)/q.height};}return null;}
+function keepPlace(){if(!cur||!$('.doc')||OGL.touring)return;const o=P[cur+'|'+mode]={h:here,y:scrollY,s:scrollY>60?spot():null,sh:shOpen,dp:shDeep};from={id:cur,h:here};try{sessionStorage.setItem('ogl-place',JSON.stringify(P));}catch(e){}return o;}
+addEventListener('pagehide',keepPlace);
+function back(o){const g=()=>{if(!o.s){scrollTo(0,o.y||0);return;}const c=$(`[data-b="${o.s.b}"]`),k=c&&c.children[o.s.i];if(!k)return;const r=k.getBoundingClientRect();scrollTo(0,scrollY+r.top+o.s.f*r.height-130);};g();let y=scrollY,n=0;const t=setInterval(()=>{if(++n>4||Math.abs(scrollY-y)>3){clearInterval(t);return;}g();y=scrollY;},180);}
+let first=true;
 async function lecture(id,sec){
  const meta=IDX.find(x=>x.id===id);if(!meta){home();return;}
  if(!D[id]){app.innerHTML='<p class="empty">Opening the lecture…</p>';try{await load(id);}catch(e){app.innerHTML='<p class="empty">The lecture did not load. Check your connection. <button class="btn sm" onclick="location.reload()">Try again</button></p>';return;}}
  if(!location.hash.startsWith('#/l/'+id))return;
  const same=cur===id&&$('.doc');cur=id;const d=D[id];
- let want=sec==='quick'||sec==='short'?sec:'study';if((want==='quick'&&!d.s.some(s=>s.id==='quick'))||(want==='short'&&!d.short_))want='study';
- const ch=want!==mode||!same;if(ch){mode=want;draw(d,meta);}
- if(sec&&sec!=='quick'&&sec!=='short')jump(sec);else if(ch){const p=S.pos[id];if(!same&&want==='study'&&!sec&&p&&d.s.findIndex(s=>s.id===p.s)>0&&meta.kind!=='topic'){jump(p.s);toast('Opened where you stopped.');}else scrollTo(0,0);}
+ let want=sec==='quick'||sec==='short'?sec:sec==='notes'||/^nt-/.test(sec||'')?'notes':'study';if((want==='notes'&&!d.notes)||(want==='quick'&&!d.s.some(s=>s.id==='quick'))||(want==='short'&&!d.short_))want='study';
+ const ch=want!==mode||!same;const pl=P[id+'|'+want],bk=ch&&pl&&(ret||(!first&&Date.now()-link>600)||first&&pl.h===location.hash||!sec||['quick','short','notes'].includes(sec));ret=false;first=false;if(ch){if(bk&&want==='short'){shOpen=pl.sh;shDeep=pl.dp;}mode=want;draw(d,meta);}
+ if(bk)back(pl);else if(sec&&!['quick','short','notes'].includes(sec))jump(sec);else if(ch){const p=S.pos[id];if(!same&&want==='study'&&!sec&&p&&d.s.findIndex(s=>s.id===p.s)>0&&meta.kind!=='topic'){jump(p.s);toast('Opened where you stopped.');}else scrollTo(0,0);}
 }
 function jump(sec){const e=document.getElementById('s-'+sec);if(e){e.scrollIntoView();setTimeout(()=>{if(Math.abs(e.getBoundingClientRect().top-58)>40)e.scrollIntoView();},350);}}
-const modes=d=>`<div class="modes noann">${d.short_?`<div class="seg"><a href="#/l/${d.id}/short" class="${mode==='short'?'on':''}">Short on time?</a><a href="#/l/${d.id}" data-mode="study" class="${mode==='study'?'on':''}">Full lecture</a><a href="#/l/${d.id}/quick" class="${mode==='quick'?'on':''}">Exam day</a></div>`:''}${mode==='study'?'<button class="tg toc sp" id="toc" aria-label="Contents">☰</button>':''}</div>`;
+/* ---- text size of the reading area only; bars and menus stay as they are ---- */
+let Z=1;try{Z=Math.min(1.8,Math.max(.6,+localStorage.getItem('obg-learn-z')||1));}catch(e){}
+const setZ=()=>document.documentElement.style.setProperty('--rz',Z);setZ();
+function zoomText(k){const top=130,B=$$('.doc [data-b]>*,.doc h2').filter(e=>e.offsetHeight),e=B.find(x=>x.getBoundingClientRect().bottom>top),r=e&&e.getBoundingClientRect(),f=r&&(top-r.top)/r.height;Z=k?Math.min(1.8,Math.max(.6,Math.round((Z+k*.1)*10)/10)):1;try{localStorage.setItem('obg-learn-z',Z);}catch(x){}const de=document.documentElement;de.style.overflowAnchor='none';setTimeout(()=>{de.style.overflowAnchor='';},400);setZ();$$('.zv').forEach(v=>v.textContent=Math.round(Z*100)+'%');if(e&&scrollY>40){const q=e.getBoundingClientRect();scrollBy(0,q.top+f*q.height-top);}}
+const modes=d=>`<div class="modes noann">${d.short_?`<div class="seg"><a href="#/l/${d.id}/short" class="${mode==='short'?'on':''}"><span class="lg">Short on time?</span><span class="smo">Short</span></a>${d.notes?`<a href="#/l/${d.id}/notes" class="${mode==='notes'?'on':''}"><span class="lg">Lecture notes</span><span class="smo">Notes</span></a>`:''}<a href="#/l/${d.id}" data-mode="study" class="${mode==='study'?'on':''}"><span class="lg">Full lecture</span><span class="smo">Full</span></a><a href="#/l/${d.id}/quick" class="${mode==='quick'?'on':''}"><span class="lg">Exam day</span><span class="smo">Exam</span></a></div>`:''}<div class="zm sp" role="group" aria-label="Text size"><button type="button" data-zm="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-zm="0" class="zv" title="Back to normal size">${Math.round(Z*100)}%</button><button type="button" data-zm="1" title="Bigger text" aria-label="Bigger text">A+</button></div>${mode==='study'||mode==='notes'?'<button class="tg toc" id="toc" aria-label="Contents">☰</button>':''}</div>`;
 /* ---- Short on time: essentials first, then deeper only if she or he wants ---- */
 let shOpen=null,shDeep=false;
 function drawShort(d,meta){const ids=Object.keys(d.short_),k=i=>d.id+'.'+i,isD=i=>on('sh',k(i)),n=ids.filter(isD).length,all=n===ids.length;
@@ -62,13 +74,13 @@ function drawShort(d,meta){const ids=Object.keys(d.short_),k=i=>d.id+'.'+i,isD=i
  app.innerHTML=`<article class="doc shd"><div class="crumb noann"><a href="#/">Home</a> › ${esc(meta.group)}</div><h1>${esc(d.title)}</h1>${modes(d)}<div class="prg noann"><div class="bar"><i style="width:${Math.round(100*n/ids.length)}%"></i></div><small>${all?`Essentials done${read?` · ${read} full parts read`:''}`:n?`${n} of ${ids.length} done · about ${left} min left`:`${ids.length} short parts · about ${left} min`}</small></div>${n||all?'':'<p class="lead" style="margin:14px 0 4px">Only what you cannot go to the exam without. Open more under any part if you feel like it, or just press on.</p>'}${end}<div class="shl">${ids.map(card).join('')}</div>${all&&shOpen===null?`<div class="acts noann"><button class="tg" id="pdf">Save as PDF</button></div>`:''}</article>`;
  document.title=d.short+' · essentials';$$('[data-full]').forEach(x=>x.addEventListener('toggle',()=>{const f=$('.fp',x);if(x.open&&!f.firstChild){const s=d.s.find(z=>z.id===x.dataset.full);f.innerHTML=`<div data-b="${d.id}.${s.id}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k(s.id))?'on':''}" data-done="${k(s.id)}">${on('done',k(s.id))?'✓ Read':'Mark as read'}</button></div>`;OGL.paint&&OGL.paint();}}));dispatchEvent(new Event('ogl-draw'));}
 function draw(d,meta){
- const topic=meta.kind==='topic',cs=d.s.filter(s=>s.id!=='credits'&&s.id!=='quick'),qk=d.s.find(s=>s.id==='quick'),cr=d.s.find(s=>s.id==='credits');
+ const topic=meta.kind==='topic',nt=mode==='notes',cs=nt?d.notes:d.s.filter(s=>s.id!=='credits'&&s.id!=='quick'),qk=d.s.find(s=>s.id==='quick'),cr=d.s.find(s=>s.id==='credits');
  const L=IDX.filter(x=>x.kind!=='topic'),nx=L[L.findIndex(x=>x.id===d.id)+1];
- const sect=(s,i)=>{const k=d.id+'.'+s.id;return `<section class="s" id="s-${s.id}" data-s="${s.id}"><h2><i class="noann">${i+1}</i><span>${esc(s.t)}</span></h2><div data-b="${k}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k)?'on':''}" data-done="${k}">${on('done',k)?'✓ Read':'Mark as read'}</button><button class="ck rv" data-rvs="${k}">⚑ Revisit later</button></div></section>`;};
+ const sect=(s,i)=>{const k=d.id+'.'+s.id;return `<section class="s" id="s-${s.id}" data-s="${s.id}"><h2><i class="noann">${i+1}</i><span>${esc(s.t)}</span></h2><div data-b="${k}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k)?'on':''}" data-done="${k}">${on('done',k)?'✓ Read':'Mark as read'}</button><button class="ck rv" data-rvs="${k}">⚑ Revisit later</button>${s.f?`<a class="ck fx" href="#/l/${d.id}/${s.f}">Explained in full</a>`:''}</div></section>`;};
  let body;if(mode==='short'){drawShort(d,meta);return;}
  if(mode==='quick'&&qk){const t=document.createElement('div');t.innerHTML=cs.map(s=>s.h).join('');const ck=$$('.chk',t);
   body=`<section class="s" id="s-quick"><h2><span>${esc(qk.t)}</span></h2><div data-b="${d.id}.quick">${qk.h}</div></section>${ck.length?`<section class="s" id="s-self"><h2><span>Test yourself: ${ck.length} short questions</span></h2><div data-b="${d.id}.qself">${ck.map(x=>x.outerHTML).join('')}</div></section>`:''}`;}
- else body=`<div class="intro" data-b="${d.id}.intro">${d.intro}</div>`+cs.map(sect).join('');
+ else body=(nt?'':`<div class="intro" data-b="${d.id}.intro">${d.intro}</div>`)+cs.map(sect).join('');
  const from=meta.from?meta.from.split(',').map(x=>IDX.find(y=>y.id===x)).filter(Boolean):[];
  app.innerHTML=`<div class="lay"><aside class="side noann" id="side"><b class="h">${topic?'On this page':'In this lecture'}</b>${cs.map((s,i)=>`<a href="#/l/${d.id}/${s.id}" data-t="${s.id}" class="${on('done',d.id+'.'+s.id)?'done':''}"><i>${on('done',d.id+'.'+s.id)?'✓':i+1}</i><span>${esc(s.t)}</span></a>`).join('')}</aside>
  <article class="doc ${recall?'recall':''}"><div class="crumb noann"><a href="#/">Home</a> › ${topic?'Start from the complaint':esc(meta.group)}</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p>
@@ -79,10 +91,10 @@ function draw(d,meta){
  ${cr?`<details class="cred"><summary>${esc(cr.t)}</summary><div>${cr.h}</div></details>`:''}</article></div>`;
  document.title=d.short+' · OB/GYN Study';spy();dispatchEvent(new Event('ogl-draw'));
 }
-function spy(){if(obs)obs.disconnect();if(mode!=='study')return;const vis={};
+function spy(){if(obs)obs.disconnect();if(mode!=='study'&&mode!=='notes')return;const vis={};
  obs=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.s]=e.isIntersecting);const f=$$('section.s').find(s=>vis[s.dataset.s]);if(!f)return;const id=f.dataset.s;
   $$('.side a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));
-  if(scrollY>200&&(!S.last||S.last.p!==cur||S.last.s!==id)){S.last={p:cur,s:id,u:Date.now()};S.pos[cur]={s:id,u:Date.now()};save();}},{rootMargin:'-215px 0px -55% 0px'});
+  if(!OGL.touring&&scrollY>200&&(!S.last||S.last.p!==cur||S.last.s!==id)){S.last={p:cur,s:id,u:Date.now()};if(mode==='study')S.pos[cur]={s:id,u:Date.now()};save();}},{rootMargin:'-215px 0px -55% 0px'});
  $$('section.s').forEach(s=>obs.observe(s));}
 function reS(i){drawShort(D[cur],IDX.find(x=>x.id===cur));const e=i&&document.getElementById('sh-'+i);if(e){const t=e.getBoundingClientRect().top;scrollBy(0,t-130);}else scrollTo(0,0);}
 function toc(o){const s=$('#side');if(!s)return;s.classList.toggle('open',o);$$('.scrim').forEach(x=>x.remove());if(o){const c=document.createElement('div');c.className='scrim';c.onclick=()=>toc(false);document.body.appendChild(c);}}
@@ -91,6 +103,7 @@ document.addEventListener('click',e=>{const t=e.target,b=q=>t.closest(q);let x;
  if(x=b('[data-sh]')){shOpen=x.dataset.sh;reS(shOpen);return;}
  if(x=b('[data-got]')){const i=x.dataset.got,key=cur+'.'+i,ids=Object.keys(D[cur].short_);if(!on('sh',key))flip('sh',key);shOpen=ids.slice(ids.indexOf(i)+1).find(z=>shDeep||!on('sh',cur+'.'+z))||(shDeep?null:ids.find(z=>!on('sh',cur+'.'+z)))||null;reS(shOpen);return;}
  if(b('[data-deep]')){shDeep=true;shOpen=Object.keys(D[cur].short_)[0];reS(shOpen);return;}
+ if(x=b('[data-zm]')){zoomText(+x.dataset.zm);return;}
  if(b('#pdf')){OGL.printBox();return;}
  if(b('#rc')){recall=!recall;$('.doc').classList.toggle('recall',recall);const r=$('#rc');r.classList.toggle('on',recall);r.textContent=recall?'Show words':'Hide key words';r.setAttribute('aria-pressed',recall);$$('.k.on').forEach(k=>k.classList.remove('on'));if(recall)toast('Key words are covered. Say the word, then tap to check.');return;}
  if(b('#toc')){toc(true);return;}
@@ -116,7 +129,7 @@ const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.le
 const reE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const has=(t,w)=>w.length<=3?new RegExp('\\b'+reE(w)+'\\b','i').test(t):t.includes(w);
 async function search(q){
- app.innerHTML=`<div class="pgw"><h1>Search</h1><form class="sbox"><span aria-hidden="true">🔍</span><input type="search" id="sq" placeholder="A word, a drug, a stage, an abbreviation" value="${esc(q)}" aria-label="Search" enterkeyhint="search"></form><div id="sr"><p class="empty" style="margin-top:14px">Type a word to see every lecture and section that mentions it.</p></div></div>`;
+ app.innerHTML=`<div class="pgw">${from?OGL.backBtn():''}<h1>Search</h1><form class="sbox"><span aria-hidden="true">🔍</span><input type="search" id="sq" placeholder="A word, a drug, a stage, an abbreviation" value="${esc(q)}" aria-label="Search" enterkeyhint="search"></form><div id="sr"><p class="empty" style="margin-top:14px">Type a word to see every lecture and section that mentions it.</p></div></div>`;
  document.title='Search · OB/GYN Study';const i=$('#sq');let t;i.closest('form').onsubmit=e=>{e.preventDefault();i.blur();};if(!q)i.focus();
  i.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{history.replaceState(null,'','#/search/'+encodeURIComponent(i.value.trim()));run(i.value);},160);};if(q)run(q);}
 async function run(q){q=q.trim().toLowerCase();const o=$('#sr');if(q.length<2){o.innerHTML='';return;}let X;try{X=await sidx();}catch(e){o.innerHTML='<p class="empty">Search needs a connection the first time.</p>';return;}
@@ -137,10 +150,10 @@ addEventListener('ogl-draw',()=>{let f;try{f=sessionStorage.getItem('ogl-find');
 /* ---- router ---- */
 function refresh(){const y=scrollY,h=location.hash.split('/');if(h[1]==='l'&&D[h[2]]&&$('.doc')){dispatchEvent(new Event('ogl-marks'));$$('[data-done]').forEach(b=>{const o=on('done',b.dataset.done);b.classList.toggle('on',o);b.textContent=o?'✓ Read':'Mark as read';});}
  else if(h[1]!=='search'&&!$('.modal')){route();scrollTo(0,y);}}
-function route(){if(!IDX.length)return;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
+function route(){if(!IDX.length)return;if(here&&here!==location.hash)keepPlace();const was=cur;here=location.hash;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
  $$('.top [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===p));$('#tools').hidden=p!=='l';
  if(p==='l'){lecture(h[1],h[2]);return;}
- cur=null;mode='';shOpen=null;shDeep=false;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes')dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));else{document.title='OB/GYN Study';home();}
+ first=false;cur=null;mode='';shOpen=null;shDeep=false;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes'){if(was)OGL.nf=was;dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));}else{document.title='OB/GYN Study';home();}
  scrollTo(0,0);}
 addEventListener('hashchange',route);
 /* a new version loads by itself, but never while something is being written */
