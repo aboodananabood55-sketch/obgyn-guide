@@ -1,0 +1,129 @@
+/* OB/GYN Study: router, pages, saved state. State key obg-learn-v1 must never be renamed; page and section ids are permanent. */
+(function(){'use strict';
+const KEY='obg-learn-v1',BANK='https://aboodananabood55-sketch.github.io/obgyn-bank/';
+const V=(document.currentScript.src.split('v=')[1]||'');
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=$('#app');let IDX=[];const D={},wait={};
+/* ---- state: every item carries u (time), so two devices merge item by item ---- */
+const blank=()=>({v:1,done:{},rev:{},ann:{},last:null});let S=blank();
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.v===1?Object.assign(blank(),x):blank();}catch(e){return blank();}};
+function merge(a,b){let ch=false;for(const k of['done','rev','ann'])for(const i in(b[k]||{})){const x=a[k][i],y=b[k][i];if(!x||(y.u||0)>(x.u||0)){a[k][i]=y;ch=true;}}
+ if(b.last&&(!a.last||b.last.u>a.last.u)){a.last=b.last;ch=true;}return ch;}
+S=read();let warned=0;
+function save(quiet){merge(S,read());try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){if(!warned++)toast('This browser is not letting the site save. Free some space or leave private mode.');}
+ if(!quiet)dispatchEvent(new Event('ogl-save'));}
+addEventListener('storage',e=>{if(e.key===KEY&&merge(S,read()))refresh();});
+const on=(k,i)=>!!(S[k][i]&&S[k][i].on);
+function flip(k,i){S[k][i]={on:!on(k,i),u:Date.now()};save();return on(k,i);}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
+/* ---- data ---- */
+window.OGL={index:a=>{IDX=a;route();},add:d=>{D[d.id]=d;},get S(){return S;},save,merge,read,toast,esc,$,$$,KEY,refresh,load,get IDX(){return IDX;},D,pct};
+function load(id){if(D[id])return Promise.resolve(D[id]);return wait[id]=wait[id]||new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+id+'.js?v='+V;s.onload=()=>ok(D[id]);s.onerror=()=>{delete wait[id];no();};document.head.appendChild(s);});}
+const core=l=>l.s.filter(s=>s[0]!=='credits'&&s[0]!=='quick');
+function pct(l){const c=core(l);return Math.round(100*c.filter(s=>on('done',l.id+'.'+s[0])).length/c.length);}
+/* ---- home ---- */
+function home(){
+ const L=IDX.filter(x=>x.kind!=='topic'),T=IDX.filter(x=>x.kind==='topic');
+ const la=S.last&&IDX.find(x=>x.id===S.last.p),ls=la&&la.s.find(s=>s[0]===S.last.s);
+ const rv=[];IDX.forEach(l=>l.s.forEach(s=>{if(on('rev',l.id+'.'+s[0]))rv.push([l,s]);}));
+ app.innerHTML=`<div class="hero"><div><h1>Read it once, and understand it.</h1><p>Each lecture is explained for someone meeting it for the first time, built on what was said in the lecture. On exam day, switch the same page to Quick review.</p></div>
+ <div class="r"><form class="sbox" id="hs"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search all lectures" aria-label="Search all lectures" enterkeyhint="search"></form>
+ ${la?`<a class="cont" href="#/l/${la.id}/${S.last.s}"><span><small>Continue where you stopped</small><b>${esc(la.short)}${ls?': '+esc(ls[1]):''}</b></span><b aria-hidden="true">→</b></a>`:''}</div></div>
+ <div class="hsec"><h2>Lectures</h2></div><div class="lecs">${L.map(l=>{const p=pct(l);return `<a class="lec" href="#/l/${l.id}"><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><div class="tx"><span class="grp">${esc(l.group)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Not started'}</small><small>about ${l.min} min</small></div></div></a>`;}).join('')}</div>
+ <div class="hsec"><h2>Start from the complaint</h2><p>The same knowledge, arranged the way a patient brings it to you.</p></div><div class="cmp">${T.map(l=>`<a href="#/l/${l.id}"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></a>`).join('')}</div>
+ ${rv.length?`<div class="hsec"><h2>Marked to review later</h2></div>${rv.map(([l,s])=>`<a class="res" href="#/l/${l.id}/${s[0]}"><b>${esc(s[1])}</b><p>${esc(l.short)}</p></a>`).join('')}`:''}
+ <div class="hsec"><h2>More for this rotation</h2></div><div class="ext"><a class="btn gh" href="${BANK}">Question bank</a><a class="btn gh" href="../approach/">Cases, history and examination</a><a class="btn gh" href="../imagebank/">Image bank</a><a class="btn gh" href="../">Rotation guide</a></div>`;
+ $('#hs').onsubmit=e=>{e.preventDefault();const q=e.target.querySelector('input').value.trim();location.hash='#/search/'+encodeURIComponent(q);};
+}
+/* ---- lecture ---- */
+let cur=null,mode='study',recall=false,obs=null;
+async function lecture(id,sec){
+ const meta=IDX.find(x=>x.id===id);if(!meta){home();return;}
+ if(!D[id]){app.innerHTML='<p class="empty">Opening the lecture…</p>';try{await load(id);}catch(e){app.innerHTML='<p class="empty">The lecture did not load. Check your connection. <button class="btn sm" onclick="location.reload()">Try again</button></p>';return;}}
+ if(!location.hash.startsWith('#/l/'+id))return;
+ const same=cur===id&&$('.doc');cur=id;const d=D[id];
+ if(sec==='quick'&&mode!=='quick'){mode='quick';draw(d,meta);}else if(sec&&sec!=='quick'&&mode==='quick'){mode='study';draw(d,meta);}else if(!same)draw(d,meta);
+ if(sec&&sec!=='quick')jump(sec);else if(!same||sec==='quick')scrollTo(0,0);
+}
+function jump(sec){const e=document.getElementById('s-'+sec);if(e){e.scrollIntoView();setTimeout(()=>{if(Math.abs(e.getBoundingClientRect().top-58)>40)e.scrollIntoView();},350);}}
+function draw(d,meta){
+ const topic=meta.kind==='topic',cs=d.s.filter(s=>s.id!=='credits'&&s.id!=='quick'),qk=d.s.find(s=>s.id==='quick'),cr=d.s.find(s=>s.id==='credits');
+ const L=IDX.filter(x=>x.kind!=='topic'),nx=L[L.findIndex(x=>x.id===d.id)+1];
+ const sect=(s,i)=>{const k=d.id+'.'+s.id;return `<section class="s" id="s-${s.id}" data-s="${s.id}"><h2><i class="noann">${i+1}</i><span>${esc(s.t)}</span></h2><div data-b="${k}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k)?'on':''}" data-done="${k}">${on('done',k)?'✓ Read':'Mark as read'}</button><button class="ck rv ${on('rev',k)?'on':''}" data-rev="${k}">${on('rev',k)?'🔖 Will review':'🔖 Review later'}</button></div></section>`;};
+ let body;
+ if(mode==='quick'&&qk){const t=document.createElement('div');t.innerHTML=cs.map(s=>s.h).join('');const ck=$$('.chk',t);
+  body=`<section class="s" id="s-quick"><h2><span>${esc(qk.t)}</span></h2><div data-b="${d.id}.quick">${qk.h}</div></section>${ck.length?`<section class="s" id="s-self"><h2><span>Test yourself: ${ck.length} short questions</span></h2><div data-b="${d.id}.qself">${ck.map(x=>x.outerHTML).join('')}</div></section>`:''}`;}
+ else body=`<div class="intro" data-b="${d.id}.intro">${d.intro}</div>`+cs.map(sect).join('');
+ const from=meta.from?meta.from.split(',').map(x=>IDX.find(y=>y.id===x)).filter(Boolean):[];
+ app.innerHTML=`<div class="lay"><aside class="side noann" id="side"><b class="h">${topic?'On this page':'In this lecture'}</b>${cs.map((s,i)=>`<a href="#/l/${d.id}/${s.id}" data-t="${s.id}" class="${on('done',d.id+'.'+s.id)?'done':''}"><i>${on('done',d.id+'.'+s.id)?'✓':i+1}</i><span>${esc(s.t)}</span></a>`).join('')}</aside>
+ <article class="doc ${recall?'recall':''}"><div class="crumb noann"><a href="#/">Home</a> › ${topic?'Start from the complaint':esc(meta.group)}</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p>
+ <div class="modes noann">${qk?`<div class="seg"><a href="#/l/${d.id}" data-mode="study" class="${mode==='study'?'on':''}">Study</a><a href="#/l/${d.id}/quick" class="${mode==='quick'?'on':''}">Quick review</a></div>`:''}<button class="tg ${recall?'on':''}" id="rc" aria-pressed="${recall}">${recall?'Show words':'Hide words'}</button><button class="tg toc sp" id="toc">Contents</button></div>
+ ${topic||mode==='quick'?'':`<div class="key noann"><span><em class="st">Red</em> stressed in the lecture</span><span><button class="ask" tabindex="-1">★×2</button> asked in past papers (tap it)</span><span style="color:var(--gry)">Grey box: less important</span></div>`}
+ ${body}
+ <div class="after noann"><h2>${topic?'Go deeper':'Now practise'}</h2><div class="row">${from.map(x=>`<a class="btn" href="#/l/${x.id}">${esc(x.short)}: full lecture</a>`).join('')}${meta.qn?`<a class="btn" href="${BANK}#L:${d.id}">${meta.qn} past-paper questions</a>`:''}${meta.case?`<a class="btn gh" href="../approach/#c:${meta.case}">Oral case</a>`:''}<a class="btn gh" href="../approach/#history">History taking</a>${topic?'':`<a class="btn gh" href="../imagebank/">Image bank</a>`}</div>${nx&&!topic?`<p style="margin:16px 0 0">Next lecture: <a href="#/l/${nx.id}">${esc(nx.title)}</a></p>`:''}</div>
+ ${cr?`<details class="cred"><summary>${esc(cr.t)}</summary><div>${cr.h}</div></details>`:''}</article></div>`;
+ document.title=d.short+' · OB/GYN Study';spy();dispatchEvent(new Event('ogl-draw'));
+}
+function spy(){if(obs)obs.disconnect();if(mode==='quick')return;const vis={};
+ obs=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.s]=e.isIntersecting);const f=$$('section.s').find(s=>vis[s.dataset.s]);if(!f)return;const id=f.dataset.s;
+  $$('.side a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));
+  if(scrollY>200&&(!S.last||S.last.p!==cur||S.last.s!==id)){S.last={p:cur,s:id,u:Date.now()};save();}},{rootMargin:'-130px 0px -62% 0px'});
+ $$('section.s').forEach(s=>obs.observe(s));}
+function toc(o){const s=$('#side');if(!s)return;s.classList.toggle('open',o);$$('.scrim').forEach(x=>x.remove());if(o){const c=document.createElement('div');c.className='scrim';c.onclick=()=>toc(false);document.body.appendChild(c);}}
+document.addEventListener('click',e=>{const t=e.target,b=q=>t.closest(q);let x;
+ if(x=b('[data-done]')){const o=flip('done',x.dataset.done);x.classList.toggle('on',o);x.textContent=o?'✓ Read':'Mark as read';const s=x.dataset.done.split('.')[1],a=$(`.side a[data-t="${s}"]`);if(a){a.classList.toggle('done',o);a.firstChild.textContent=o?'✓':$$('.side a').indexOf(a)+1;}return;}
+ if(x=b('[data-rev]')){const o=flip('rev',x.dataset.rev);x.classList.toggle('on',o);x.textContent=o?'🔖 Will review':'🔖 Review later';if(o)toast('Added to “Marked to review later” on the home page.');return;}
+ if(b('#rc')){recall=!recall;$('.doc').classList.toggle('recall',recall);const r=$('#rc');r.classList.toggle('on',recall);r.textContent=recall?'Show words':'Hide words';r.setAttribute('aria-pressed',recall);$$('.k.on').forEach(k=>k.classList.remove('on'));if(recall)toast('Key words are covered. Say the word, then tap to check.');return;}
+ if(b('#toc')){toc(true);return;}
+ if(x=b('.side a')){toc(false);if(x.getAttribute('href')===location.hash){e.preventDefault();jump(x.dataset.t);}return;}
+ if((x=b('a.go,a.btn'))&&x.getAttribute('href')===location.hash){e.preventDefault();route();return;}
+ if((x=b('.recall .k'))&&!getSelection().toString()){e.preventDefault();x.classList.toggle('on');return;}
+ if(x=b('img[data-zoom]')){zoom(x);return;}
+ if(b('.zoom')){history.state&&history.state.z?history.back():closeZoom();return;}
+});
+function zoom(im){const z=document.createElement('div');z.className='zoom noann';const c=im.closest('figure').querySelector('figcaption');z.innerHTML=`<div><img src="${im.src}" alt=""><p>${c?c.innerHTML.replace(/<button.*?<\/button>/g,''):''}</p></div>`;document.body.appendChild(z);history.pushState({z:1},'');}
+function closeZoom(){$$('.zoom').forEach(z=>z.remove());}
+addEventListener('popstate',closeZoom);
+addEventListener('keydown',e=>{if(e.key==='Escape'){toc(false);if($('.zoom'))history.back();dispatchEvent(new Event('ogl-esc'));}});
+/* ---- search ---- */
+const SYN=[['leak','leaking','incontinence','wet'],['smear','pap','cytology','screening'],['prolapse','bulge','descent','cystocele','rectocele'],['pee','urine','micturition','void','voiding'],['womb','uterus','uterine'],['neck of womb','cervix','cervical'],['oab','overactive bladder'],['sui','stress incontinence','stress urinary incontinence'],['uui','urge incontinence','urge urinary incontinence'],['do','detrusor overactivity'],['uds','urodynamic'],['pfmt','pelvic floor muscle training'],['tvt','tension-free vaginal tape','retropubic'],['tot','transobturator'],['hpv','human papillomavirus'],['cin','cervical intraepithelial neoplasia','dysplasia'],['scc','squamous cell carcinoma'],['figo','stage','staging'],['popq','pop-q'],['gh','genital hiatus'],['pb','perineal body'],['tvl','total vaginal length'],['gnrh','gonadotrophin-releasing hormone'],['ocp','contraceptive pill','coc','cocp'],['ivf','in-vitro fertilisation'],['nsaid','painkiller','anti-inflammatory'],['dysmenorrhea','dysmenorrhoea','painful periods','period pain'],['dyspareunia','pain during intercourse','pain at intercourse'],['bleeding','haemorrhage','hemorrhage'],['estrogen','oestrogen'],['tumor','tumour','cancer','carcinoma'],['fibroid','leiomyoma'],['botox','botulinum'],['burch','colposuspension'],['mesh','tape','sling'],['anticholinergic','antimuscarinic','oxybutynin'],['chocolate cyst','endometrioma'],['infertility','subfertility','subfertile','conceive'],['kidney','ureter','hydronephrosis','uraemia']];
+let SX=null;
+async function sidx(){if(SX)return SX;await Promise.all(IDX.map(l=>load(l.id)));SX=[];const voc={};
+ IDX.forEach(l=>D[l.id].s.forEach(s=>{if(s.id==='credits')return;const e=document.createElement('div');e.innerHTML=s.h.replace(/<\/(td|th|p|li|h3|summary|figcaption|div)>/g,'$& ');$$('button,svg',e).forEach(x=>x.remove());
+  $$('.k,.st,h3,td:first-child',e).forEach(k=>{const w=k.textContent.trim().replace(/[.:,;]$/,'');if(w.length>3&&w.length<42&&!/^[\d<>+−-]/.test(w)){const q=w.toLowerCase();voc[q]=voc[q]||w;}});
+  const tx=e.textContent.replace(/\s+/g,' ').trim();SX.push({l,s,tx,lo:tx.toLowerCase(),ti:s.t.toLowerCase()});}));SX.voc=voc;return SX;}
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c;}return p[b.length];};
+const reE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const has=(t,w)=>w.length<=3?new RegExp('\\b'+reE(w)+'\\b','i').test(t):t.includes(w);
+async function search(q){
+ app.innerHTML=`<div class="pgw"><h1>Search</h1><form class="sbox"><span aria-hidden="true">🔍</span><input type="search" id="sq" placeholder="A word, a drug, a stage, an abbreviation" value="${esc(q)}" aria-label="Search" enterkeyhint="search"></form><div id="sr"><p class="empty" style="margin-top:14px">Type a word to see every lecture and section that mentions it.</p></div></div>`;
+ document.title='Search · OB/GYN Study';const i=$('#sq');let t;i.closest('form').onsubmit=e=>{e.preventDefault();i.blur();};if(!q)i.focus();
+ i.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{history.replaceState(null,'','#/search/'+encodeURIComponent(i.value.trim()));run(i.value);},160);};if(q)run(q);}
+async function run(q){q=q.trim().toLowerCase();const o=$('#sr');if(q.length<2){o.innerHTML='';return;}let X;try{X=await sidx();}catch(e){o.innerHTML='<p class="empty">Search needs a connection the first time.</p>';return;}
+ if(!$('#sq')||$('#sq').value.trim().toLowerCase()!==q)return;
+ const whole=SYN.find(g=>g.includes(q));let toks=whole?[q]:q.split(/\s+/).filter(w=>w.length>1);let alt={};toks.forEach(w=>{const g=SYN.find(g=>g.some(x=>x===w||(w.length>4&&x.startsWith(w))));alt[w]=g?[w,...g.filter(x=>x!==w)]:[w];});
+ const score=x=>{let n=0;for(const w of toks){let b=0;alt[w].forEach((a,i)=>{const f=i?0.35:1;if(has(x.ti,a))b=Math.max(b,12*f);if(has(x.lo,a)){const c=x.lo.split(a).length-1;b=Math.max(b,(2+Math.min(c,6))*f);}});if(!b)return 0;n+=b;}return n;};
+ let r=X.map(x=>[score(x),x]).filter(a=>a[0]),fix='';
+ if(!r.length){const ws=new Set(X.flatMap(x=>x.lo.match(/[a-z-]{4,}/g)||[]));const c=toks.map(w=>{let b=w,m=w.length>6?3:2;ws.forEach(v=>{const d=lev(w,v);if(d<m){m=d;b=v;}});return b;});if(c.join(' ')!==toks.join(' ')){fix=c.join(' ');toks=c;alt={};c.forEach(w=>alt[w]=[w]);r=X.map(x=>[score(x),x]).filter(a=>a[0]);}}
+ r.sort((a,b)=>b[0]-a[0]);
+ const all=[...new Set(toks.flatMap(w=>alt[w]))].sort((a,b)=>b.length-a.length),re=new RegExp('('+all.map(a=>a.length<=3?'\\b'+reE(a)+'\\b':reE(a)).join('|')+')','gi'),hi=s=>esc(s).replace(re,'<mark>$1</mark>');
+ const rel=Object.keys(X.voc).filter(v=>v!==q&&all.some(a=>has(v,a))).sort((a,b)=>a.length-b.length).slice(0,12).map(v=>X.voc[v]);
+ const by={};r.forEach(a=>(by[a[1].l.id]=by[a[1].l.id]||[]).push(a[1]));
+ o.innerHTML=(fix?`<p style="margin:12px 0 0">Nothing for “${esc(q)}”. Showing <b>${esc(fix)}</b>.</p>`:'')+(rel.length?`<div class="rel"><span style="align-self:center;color:var(--mu)">Related:</span>${rel.map(w=>`<button type="button" data-w="${esc(w)}">${hi(w)}</button>`).join('')}</div>`:'')+
+ (r.length?Object.keys(by).sort((a,b)=>r.findIndex(z=>z[1].l.id===a)-r.findIndex(z=>z[1].l.id===b)).map(id=>`<div class="rh">${esc(by[id][0].l.title)}</div>`+by[id].slice(0,7).map(x=>{re.lastIndex=0;const m=re.exec(x.tx),p=m?m.index:0,a=Math.max(0,x.tx.lastIndexOf(' ',Math.max(0,p-60)));return `<a class="res" href="#/l/${id}/${x.s.id}" data-find="${esc(m?m[0]:'')}"><b>${hi(x.s.t)}</b><p>${a?'… ':''}${hi(x.tx.slice(a,a+190))} …</p></a>`;}).join('')).join(''):`<p class="empty" style="margin-top:14px">Nothing found for “${esc(q)}”. The site has ${IDX.filter(x=>x.kind!=='topic').length} lectures so far, so it may be in one that is not here yet.</p>`);
+ $$('[data-w]',o).forEach(b=>b.onclick=()=>{$('#sq').value=b.dataset.w;$('#sq').oninput();scrollTo(0,0);});
+ $$('[data-find]',o).forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('ogl-find',a.dataset.find);}catch(e){}}));}
+addEventListener('ogl-draw',()=>{let f;try{f=sessionStorage.getItem('ogl-find');sessionStorage.removeItem('ogl-find');}catch(e){}if(!f)return;setTimeout(()=>{const sec=location.hash.split('/')[3],h=sec&&document.getElementById('s-'+sec);if(!h)return;const w=document.createTreeWalker(h,4);let n;while(n=w.nextNode())if(n.nodeValue.toLowerCase().includes(f.toLowerCase())&&!n.parentElement.closest('svg,h2')){const el=n.parentElement.closest('tr,li,p,figure,summary,h3,.box')||n.parentElement,dt=el.closest('details');if(dt)dt.open=true;el.scrollIntoView({block:'center'});el.classList.add('flash');break;}},420);});
+/* ---- router ---- */
+function refresh(){const y=scrollY,h=location.hash.split('/');if(h[1]==='l'&&D[h[2]]&&$('.doc')){dispatchEvent(new Event('ogl-marks'));$$('[data-done]').forEach(b=>{const o=on('done',b.dataset.done);b.classList.toggle('on',o);b.textContent=o?'✓ Read':'Mark as read';});$$('[data-rev]').forEach(b=>{const o=on('rev',b.dataset.rev);b.classList.toggle('on',o);b.textContent=o?'🔖 Will review':'🔖 Review later';});}
+ else if(h[1]!=='search'&&!$('.modal')){route();scrollTo(0,y);}}
+function route(){if(!IDX.length)return;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
+ $$('.top [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===p));$('#tools').hidden=p!=='l';
+ if(p==='l'){lecture(h[1],h[2]);return;}
+ cur=null;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes')dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));else{document.title='OB/GYN Study';home();}
+ scrollTo(0,0);}
+addEventListener('hashchange',route);
+/* theme, shared with the other rotation sites */
+(function(){const K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},b=$('#thm');const g=()=>{try{const t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system';}catch(e){return'system';}};const u=()=>{b.firstElementChild.textContent=I[g()];b.title='Appearance: '+g();b.setAttribute('aria-label',b.title);};b.onclick=()=>{const t=O[(O.indexOf(g())+1)%3];try{t==='system'?localStorage.removeItem(K):localStorage.setItem(K,t);}catch(e){}t==='system'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',t);u();toast('Appearance: '+t);};u();})();
+})();

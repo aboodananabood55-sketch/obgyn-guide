@@ -1,0 +1,23 @@
+/* Optional Google sign-in and sync. The site works fully without it. Web config is public by design; access is limited by database rules. */
+(function(){'use strict';
+window.OGFB={apiKey:'AIzaSyCqIIGQLwMe50xNCxt5YaoRNwuE5hZz14c',authDomain:'obgyn-study.firebaseapp.com',projectId:'obgyn-study',storageBucket:'obgyn-study.firebasestorage.app',messagingSenderId:'492267534275',appId:'1:492267534275:web:58b8e464d95ad4b77e2f76'};
+const{$,esc,toast,merge,save}=OGL,btn=$('#acct');let auth,db,user=null,un=null,tm=null,msg='',ready=null;
+const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+const boot=()=>ready=ready||(async()=>{const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';await js(b+'app-compat.js');await Promise.all([js(b+'auth-compat.js'),js(b+'firestore-compat.js')]);firebase.initializeApp(OGFB);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(state);})().catch(e=>{ready=null;throw e;});
+const doc=()=>db.collection('users').doc(user.uid),pack=()=>JSON.stringify(OGL.S);
+const inapp=/FBAN|FBAV|Instagram|WhatsApp|Telegram|Line\/|; wv\)/i.test(navigator.userAgent);
+async function push(){if(!user)return;const me=user;try{await db.runTransaction(async t=>{const r=doc(),s=await t.get(r);if(s.exists)try{merge(OGL.S,JSON.parse(s.data().learn||'{}'));}catch(e){}t.set(r,{learn:pack(),updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});});if(me===user){msg='Saved to your account at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});show();}}catch(e){msg='Could not reach your account just now. Everything is safe on this device and will be sent later.';show();clearTimeout(tm);tm=setTimeout(push,30000);}}
+addEventListener('ogl-save',()=>{if(user){clearTimeout(tm);tm=setTimeout(push,1500);}});addEventListener('online',()=>user&&push());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&user&&tm){clearTimeout(tm);push();}});
+function state(u){user=u;if(un){un();un=null;}btn.classList.toggle('in',!!u);btn.textContent=u?(u.displayName||u.email).split(' ')[0].slice(0,12):'Sign in';
+ try{u?localStorage.setItem('obg-learn-in','1'):localStorage.removeItem('obg-learn-in');}catch(e){}
+ if(u){push();un=doc().onSnapshot(s=>{if(s.metadata.hasPendingWrites||!s.exists)return;try{if(merge(OGL.S,JSON.parse(s.data().learn||'{}'))){save(true);OGL.refresh();}}catch(e){}},()=>{});}show();}
+function show(){const m=$('#am');if(!m)return;$('.mb',m).innerHTML=user?`<h2>Your account</h2><p>Signed in as ${esc(user.email)}</p><p style="color:var(--mu)">${esc(msg||'Your progress, notes and highlights are kept in your account.')}</p><div class="row"><button class="btn gh" data-o>Sign out</button><button class="btn" data-c>Close</button></div>`
+ :`<h2>Keep your work on every device</h2><p>Sign in with Google and your progress, notes and highlights follow you to your phone, tablet and laptop. Without an account they stay on this device only.</p>${inapp?'<p><b>Google does not allow sign-in inside WhatsApp or Telegram. Open this page in Chrome or Safari first.</b></p>':''}<p id="ae" style="color:var(--red)"></p><div class="row"><button class="btn" data-g>Continue with Google</button><button class="btn gh" data-c>Not now</button></div>`;
+ $('[data-c]',m).onclick=()=>m.remove();const g=$('[data-g]',m),o=$('[data-o]',m);
+ if(o)o.onclick=()=>auth.signOut().then(()=>{m.remove();toast('Signed out. Your work is still on this device.');});
+ if(g){const err=t=>{const e=$('#ae');if(e)e.textContent=t;};boot().catch(()=>err('Sign-in could not load. Check your connection.'));
+  g.onclick=()=>{if(!auth){err('One moment, still loading. Try again.');return;}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).then(()=>{m.remove();toast('Signed in. Your work is being saved to your account.');}).catch(e=>err({'auth/popup-closed-by-user':'The Google window was closed.','auth/cancelled-popup-request':'The Google window was closed.','auth/popup-blocked':'The browser blocked the Google window. Allow pop-ups for this site, then try again.','auth/network-request-failed':'No connection.','auth/unauthorized-domain':'This address is not allowed to sign in yet.'}[e.code]||'Sign-in did not work. Try again in Chrome or Safari.'));};}}
+btn.onclick=()=>{const m=document.createElement('div');m.className='modal noann';m.id='am';m.innerHTML='<div class="mb"></div>';m.onclick=e=>{if(e.target===m)m.remove();};document.body.appendChild(m);show();};
+let was;try{was=localStorage.getItem('obg-learn-in');}catch(e){}if(was)boot().catch(()=>{});
+})();
