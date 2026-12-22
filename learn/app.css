@@ -176,3 +176,9 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 @media(max-width:720px){.fdp{inset-inline-end:10px}.fdl{max-height:34vh}.tg.fd{padding:6px 7px}}@media(max-width:350px){.tg.fd{padding:5px 4px}.tg.fd svg{width:17px}}
 @media print{.fdp,.fov{display:none!important}}
 .hv button.on{color:var(--sf)}.hg>h3{font:600 20px/1.3 var(--hd);margin:26px 0 12px}.m a{white-space:nowrap}
+/* hide and show the list of parts (wide screens); the number stays when a part is read */
+.side .sdh{display:flex;align-items:center;gap:6px;margin:0 0 6px}.side .sdh b.h{margin:0}#sd{border:0;background:none;color:var(--mu);width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;padding:0;cursor:pointer}#sd:hover{background:var(--acs);color:var(--ac2)}
+.side a{grid-template-columns:20px 1fr 16px}.side a.done::after,.shr.ok::after{content:"✓";color:var(--grn);font-weight:700}.side a.done i{color:inherit;opacity:.8}.shr.ok::after{margin-left:auto}
+@media(min-width:1001px){.noside .lay{grid-template-columns:40px minmax(0,1fr)}.noside .side{overflow:visible;padding:0}.noside .side a,.noside .side b.h{display:none}.noside .lay>.doc{margin-inline:auto}}
+@media(max-width:1000px){#sd{display:none}.side .sdh b.h{margin-left:10px}}
+.shr.ok{grid-template-columns:30px 1fr 18px}
