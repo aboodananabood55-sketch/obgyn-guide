@@ -150,7 +150,11 @@ addEventListener('ogl-draw',()=>{let f;try{f=sessionStorage.getItem('ogl-find');
 /* ---- router ---- */
 function refresh(){const y=scrollY,h=location.hash.split('/');if(h[1]==='l'&&D[h[2]]&&$('.doc')){dispatchEvent(new Event('ogl-marks'));$$('[data-done]').forEach(b=>{const o=on('done',b.dataset.done);b.classList.toggle('on',o);b.textContent=o?'✓ Read':'Mark as read';});}
  else if(h[1]!=='search'&&!$('.modal')){route();scrollTo(0,y);}}
-function route(){if(!IDX.length)return;if(here&&here!==location.hash)keepPlace();const was=cur;here=location.hash;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
+/* the arrow at the top leaves the page and returns to the one before it, not to the previous part of the same lecture */
+const pk=h=>{const a=h.replace(/^#\/?/,'').split('/');return a[0]==='l'?'l/'+a[1]:a[0]||'home';};let ST=[];try{ST=JSON.parse(sessionStorage.getItem('ogl-stack'))||[];}catch(e){}
+function trail(){const a=here,b=location.hash||'#/';if(a&&pk(a)!==pk(b)&&!OGL.touring){if(ST.length&&pk(ST[ST.length-1])===pk(b))ST.pop();else ST.push(a);if(ST.length>30)ST.shift();}if(pk(b)==='home')ST=[];try{sessionStorage.setItem('ogl-stack',JSON.stringify(ST));}catch(e){}$('#bk').hidden=pk(b)==='home';}
+$('#bk').onclick=()=>{const t=ST[ST.length-1]||'#/';ret=true;location.hash=t;};
+function route(){if(!IDX.length)return;trail();if(here&&here!==location.hash)keepPlace();const was=cur;here=location.hash;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
  $$('.top [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===p));$('#tools').hidden=p!=='l';
  if(p==='l'){lecture(h[1],h[2]);return;}
  first=false;cur=null;mode='';shOpen=null;shDeep=false;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes'){if(was)OGL.nf=was;dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));}else{document.title='OB/GYN Study';home();}
