@@ -6,11 +6,13 @@ const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).queryS
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=$('#app');let IDX=[];const D={},wait={};
 /* ---- state: every item carries u (time), so two devices merge item by item ---- */
-const blank=()=>({v:1,done:{},rev:{},ann:{},last:null});let S=blank();
+const blank=()=>({v:1,done:{},rev:{},ann:{},sh:{},pos:{},last:null});let S=blank();
 const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.v===1?Object.assign(blank(),x):blank();}catch(e){return blank();}};
-function merge(a,b){let ch=false;for(const k of['done','rev','ann'])for(const i in(b[k]||{})){const x=a[k][i],y=b[k][i];if(!x||(y.u||0)>(x.u||0)){a[k][i]=y;ch=true;}}
+function merge(a,b){let ch=false;for(const k of['done','rev','ann','sh','pos'])for(const i in(b[k]||{})){const x=a[k][i],y=b[k][i];if(!x||(y.u||0)>(x.u||0)){a[k][i]=y;ch=true;}}
  if(b.last&&(!a.last||b.last.u>a.last.u)){a.last=b.last;ch=true;}return ch;}
 S=read();let warned=0;
+/* old section bookmarks become revisit marks */
+for(const k in S.rev)if(S.rev[k].on&&!S.ann['rv-'+k])S.ann['rv-'+k]={id:'rv-'+k,k:'r',b:k,sec:k.split('.')[1],x:'',t:S.rev[k].u,u:S.rev[k].u};
 function save(quiet){merge(S,read());try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){if(!warned++)toast('This browser is not letting the site save. Free some space or leave private mode.');}
  if(!quiet)dispatchEvent(new Event('ogl-save'));}
 addEventListener('storage',e=>{if(e.key===KEY&&merge(S,read()))refresh();});
@@ -18,63 +20,79 @@ const on=(k,i)=>!!(S[k][i]&&S[k][i].on);
 function flip(k,i){S[k][i]={on:!on(k,i),u:Date.now()};save();return on(k,i);}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
 /* ---- data ---- */
-window.OGL={index:a=>{IDX=a;route();},add:d=>{D[d.id]=d;},get S(){return S;},save,merge,read,toast,esc,$,$$,KEY,refresh,load,get IDX(){return IDX;},D,pct};
+window.OGL={index:a=>{IDX=a;route();},add:d=>{D[d.id]=d;},get S(){return S;},save,merge,read,toast,esc,$,$$,KEY,refresh,load,get IDX(){return IDX;},D,pct,on,flip,zoomSrc,get mode(){return mode;},get cur(){return cur;}};
 function load(id){if(D[id])return Promise.resolve(D[id]);return wait[id]=wait[id]||new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+id+'.js?v='+V;s.onload=()=>ok(D[id]);s.onerror=()=>{delete wait[id];no();};document.head.appendChild(s);});}
 const core=l=>l.s.filter(s=>s[0]!=='credits'&&s[0]!=='quick');
+const shK=(l,i)=>l.id+'.'+l.sh[i],shDone=l=>l.sh?l.sh.filter((_,i)=>on('sh',shK(l,i))).length/l.sh.length:0;
 function pct(l){const c=core(l);return Math.round(100*c.filter(s=>on('done',l.id+'.'+s[0])).length/c.length);}
 /* ---- home ---- */
 function home(){
  const L=IDX.filter(x=>x.kind!=='topic'),T=IDX.filter(x=>x.kind==='topic');
  const la=S.last&&IDX.find(x=>x.id===S.last.p),ls=la&&la.s.find(s=>s[0]===S.last.s);
- const rv=[];IDX.forEach(l=>l.s.forEach(s=>{if(on('rev',l.id+'.'+s[0]))rv.push([l,s]);}));
- app.innerHTML=`<div class="hero"><div><h1>Read it once, and understand it.</h1><p>Each lecture is explained for someone meeting it for the first time, built on what was said in the lecture. On exam day, switch the same page to Quick review.</p></div>
+ const rv=Object.values(S.ann).filter(n=>n.k==='r'&&!n.del&&!n.done).length;
+ app.innerHTML=`<div class="hero"><div><h1>Read it once, and understand it.</h1><p>Each lecture is explained for someone meeting it for the first time, built on what was said in the lecture. Behind and running out of days? Open <b>Short on time?</b> and start with the essentials only.</p></div>
  <div class="r"><form class="sbox" id="hs"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search all lectures" aria-label="Search all lectures" enterkeyhint="search"></form>
  ${la?`<a class="cont" href="#/l/${la.id}/${S.last.s}"><span><small>Continue where you stopped</small><b>${esc(la.short)}${ls?': '+esc(ls[1]):''}</b></span><b aria-hidden="true">→</b></a>`:''}</div></div>
- <div class="hsec"><h2>Lectures</h2></div><div class="lecs">${L.map(l=>{const p=pct(l);return `<a class="lec" href="#/l/${l.id}"><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><div class="tx"><span class="grp">${esc(l.group)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Not started'}</small><small>about ${l.min} min</small></div></div></a>`;}).join('')}</div>
+ <div class="hsec"><h2>Lectures</h2></div><div class="lecs">${L.map(l=>{const p=pct(l);const sh=shDone(l);return `<div class="lec"><a class="cov" href="#/l/${l.id}" aria-label="${esc(l.title)}"></a><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><div class="tx"><span class="grp">${esc(l.group)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Full lecture'} · ${l.min} min</small><a href="#/l/${l.id}/short">${sh===1?'✓ Essentials done':sh?'Continue essentials':'Short on time? '+l.sm+' min'}</a></div></div></div>`;}).join('')}</div>
  <div class="hsec"><h2>Start from the complaint</h2><p>The same knowledge, arranged the way a patient brings it to you.</p></div><div class="cmp">${T.map(l=>`<a href="#/l/${l.id}"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></a>`).join('')}</div>
- ${rv.length?`<div class="hsec"><h2>Marked to review later</h2></div>${rv.map(([l,s])=>`<a class="res" href="#/l/${l.id}/${s[0]}"><b>${esc(s[1])}</b><p>${esc(l.short)}</p></a>`).join('')}`:''}
+ ${rv?`<div class="hsec"><h2>Not clear yet</h2></div><a class="res" href="#/notes/revisit"><b>${rv} ${rv===1?'part':'parts'} marked to revisit</b><p>Open the list, and tick each one when you understand it.</p></a>`:''}
  <div class="hsec"><h2>More for this rotation</h2></div><div class="ext"><a class="btn gh" href="${BANK}">Question bank</a><a class="btn gh" href="../approach/">Cases, history and examination</a><a class="btn gh" href="../imagebank/">Image bank</a><a class="btn gh" href="../">Rotation guide</a></div>`;
  $('#hs').onsubmit=e=>{e.preventDefault();const q=e.target.querySelector('input').value.trim();location.hash='#/search/'+encodeURIComponent(q);};
 }
 /* ---- lecture ---- */
-let cur=null,mode='study',recall=false,obs=null;
+let cur=null,mode='',recall=false,obs=null;
 async function lecture(id,sec){
  const meta=IDX.find(x=>x.id===id);if(!meta){home();return;}
  if(!D[id]){app.innerHTML='<p class="empty">Opening the lecture…</p>';try{await load(id);}catch(e){app.innerHTML='<p class="empty">The lecture did not load. Check your connection. <button class="btn sm" onclick="location.reload()">Try again</button></p>';return;}}
  if(!location.hash.startsWith('#/l/'+id))return;
  const same=cur===id&&$('.doc');cur=id;const d=D[id];
- if(sec==='quick'&&mode!=='quick'){mode='quick';draw(d,meta);}else if(sec&&sec!=='quick'&&mode==='quick'){mode='study';draw(d,meta);}else if(!same)draw(d,meta);
- if(sec&&sec!=='quick')jump(sec);else if(!same||sec==='quick')scrollTo(0,0);
+ let want=sec==='quick'||sec==='short'?sec:'study';if((want==='quick'&&!d.s.some(s=>s.id==='quick'))||(want==='short'&&!d.short_))want='study';
+ const ch=want!==mode||!same;if(ch){mode=want;draw(d,meta);}
+ if(sec&&sec!=='quick'&&sec!=='short')jump(sec);else if(ch){const p=S.pos[id];if(!same&&want==='study'&&!sec&&p&&d.s.findIndex(s=>s.id===p.s)>0&&meta.kind!=='topic'){jump(p.s);toast('Opened where you stopped.');}else scrollTo(0,0);}
 }
 function jump(sec){const e=document.getElementById('s-'+sec);if(e){e.scrollIntoView();setTimeout(()=>{if(Math.abs(e.getBoundingClientRect().top-58)>40)e.scrollIntoView();},350);}}
+const modes=d=>`<div class="modes noann">${d.short_?`<div class="seg"><a href="#/l/${d.id}/short" class="${mode==='short'?'on':''}">Short on time?</a><a href="#/l/${d.id}" data-mode="study" class="${mode==='study'?'on':''}">Full lecture</a><a href="#/l/${d.id}/quick" class="${mode==='quick'?'on':''}">Exam day</a></div>`:''}${mode==='study'?'<button class="tg toc sp" id="toc" aria-label="Contents">☰</button>':''}</div>`;
+/* ---- Short on time: essentials first, then deeper only if she or he wants ---- */
+let shOpen=null,shDeep=false;
+function drawShort(d,meta){const ids=Object.keys(d.short_),k=i=>d.id+'.'+i,isD=i=>on('sh',k(i)),n=ids.filter(isD).length,all=n===ids.length;
+ if(!shOpen||!ids.includes(shOpen))shOpen=ids.find(i=>!isD(i))||null;const left=Math.max(1,Math.round((ids.length-n)*meta.sm/ids.length)),read=ids.filter(i=>on('done',k(i))).length,rest=meta.s.filter(s=>s[0]!=='credits'&&s[0]!=='quick'&&!on('done',k(s[0])));
+ const card=(i,x)=>{const c=d.short_[i],t=d.s.find(s=>s.id===i).t,o=shOpen===i;if(!o)return `<button class="shr ${isD(i)?'ok':''}" data-sh="${i}"><i>${isD(i)?'✓':x+1}</i><span>${esc(t)}</span></button>`;const ck=shDeep&&(()=>{const e=document.createElement('div');e.innerHTML=d.s.find(s=>s.id===i).h;return $$('.chk',e).slice(0,1).map(z=>z.outerHTML).join('');})();
+  return `<section class="shc" id="sh-${i}"><h2><i>${x+1}</i><span>${esc(t)}</span></h2><div data-b="${d.id}.sh-${i}"><p class="big">${c.L}</p>${c.W?`<details class="dd" ${shDeep?'open':''}><summary>Why?</summary><p>${c.W}</p></details>`:''}${c.M?`<details class="dd" ${shDeep?'open':''}><summary>One more thing worth knowing</summary><p>${c.M}</p></details>`:''}</div>${ck||''}<details class="dd full" data-full="${i}"><summary>Show the full part</summary><div class="fp"></div></details><div class="row noann"><button class="btn" data-got="${i}">${isD(i)?'Close':x===ids.length-1||n===ids.length-1?'Got it, finish':'Got it, next'}</button></div></section>`;};
+ const end=all&&!shOpen?`<div class="fin"><h2>You have the essentials.</h2><p>You covered the most important points of all ${ids.length} parts. If you have to stop here, this is what matters most.</p><div class="opt">${shDeep?'':`<button data-deep><b>Go one step deeper</b><span>The same parts with the reasons, one more fact and a question each. About ${Math.round(meta.sm*1.2)} min.</span></button>`}<a href="#/l/${d.id}/quick"><b>Test yourself</b><span>The numbers, and what past papers keep asking.</span></a>${rest.length?`<a href="#/l/${d.id}/${rest[0][0]}"><b>Read the full lecture</b><span>${read?`${rest.length} parts left. You already read ${read}.`:'Now that you know the outline, it goes faster.'}</span></a>`:''}<a href="#/"><b>Next lecture</b><span>Take the essentials of another one.</span></a></div></div>`:'';
+ app.innerHTML=`<article class="doc shd"><div class="crumb noann"><a href="#/">Home</a> › ${esc(meta.group)}</div><h1>${esc(d.title)}</h1>${modes(d)}<div class="prg noann"><div class="bar"><i style="width:${Math.round(100*n/ids.length)}%"></i></div><small>${all?`Essentials done${read?` · ${read} full parts read`:''}`:n?`${n} of ${ids.length} done · about ${left} min left`:`${ids.length} short parts · about ${left} min`}</small></div>${n||all?'':'<p class="lead" style="margin:14px 0 4px">Only what you cannot go to the exam without. Open more under any part if you feel like it, or just press on.</p>'}${end}<div class="shl">${ids.map(card).join('')}</div>${all&&shOpen===null?`<div class="acts noann"><button class="tg" id="pdf">Save as PDF</button></div>`:''}</article>`;
+ document.title=d.short+' · essentials';$$('[data-full]').forEach(x=>x.addEventListener('toggle',()=>{const f=$('.fp',x);if(x.open&&!f.firstChild){const s=d.s.find(z=>z.id===x.dataset.full);f.innerHTML=`<div data-b="${d.id}.${s.id}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k(s.id))?'on':''}" data-done="${k(s.id)}">${on('done',k(s.id))?'✓ Read':'Mark as read'}</button></div>`;OGL.paint&&OGL.paint();}}));dispatchEvent(new Event('ogl-draw'));}
 function draw(d,meta){
  const topic=meta.kind==='topic',cs=d.s.filter(s=>s.id!=='credits'&&s.id!=='quick'),qk=d.s.find(s=>s.id==='quick'),cr=d.s.find(s=>s.id==='credits');
  const L=IDX.filter(x=>x.kind!=='topic'),nx=L[L.findIndex(x=>x.id===d.id)+1];
- const sect=(s,i)=>{const k=d.id+'.'+s.id;return `<section class="s" id="s-${s.id}" data-s="${s.id}"><h2><i class="noann">${i+1}</i><span>${esc(s.t)}</span></h2><div data-b="${k}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k)?'on':''}" data-done="${k}">${on('done',k)?'✓ Read':'Mark as read'}</button><button class="ck rv ${on('rev',k)?'on':''}" data-rev="${k}">${on('rev',k)?'🔖 Will review':'🔖 Review later'}</button></div></section>`;};
- let body;
+ const sect=(s,i)=>{const k=d.id+'.'+s.id;return `<section class="s" id="s-${s.id}" data-s="${s.id}"><h2><i class="noann">${i+1}</i><span>${esc(s.t)}</span></h2><div data-b="${k}">${s.h}</div><div class="sf noann"><button class="ck ${on('done',k)?'on':''}" data-done="${k}">${on('done',k)?'✓ Read':'Mark as read'}</button><button class="ck rv" data-rvs="${k}">⚑ Revisit later</button></div></section>`;};
+ let body;if(mode==='short'){drawShort(d,meta);return;}
  if(mode==='quick'&&qk){const t=document.createElement('div');t.innerHTML=cs.map(s=>s.h).join('');const ck=$$('.chk',t);
   body=`<section class="s" id="s-quick"><h2><span>${esc(qk.t)}</span></h2><div data-b="${d.id}.quick">${qk.h}</div></section>${ck.length?`<section class="s" id="s-self"><h2><span>Test yourself: ${ck.length} short questions</span></h2><div data-b="${d.id}.qself">${ck.map(x=>x.outerHTML).join('')}</div></section>`:''}`;}
  else body=`<div class="intro" data-b="${d.id}.intro">${d.intro}</div>`+cs.map(sect).join('');
  const from=meta.from?meta.from.split(',').map(x=>IDX.find(y=>y.id===x)).filter(Boolean):[];
  app.innerHTML=`<div class="lay"><aside class="side noann" id="side"><b class="h">${topic?'On this page':'In this lecture'}</b>${cs.map((s,i)=>`<a href="#/l/${d.id}/${s.id}" data-t="${s.id}" class="${on('done',d.id+'.'+s.id)?'done':''}"><i>${on('done',d.id+'.'+s.id)?'✓':i+1}</i><span>${esc(s.t)}</span></a>`).join('')}</aside>
  <article class="doc ${recall?'recall':''}"><div class="crumb noann"><a href="#/">Home</a> › ${topic?'Start from the complaint':esc(meta.group)}</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p>
- <div class="modes noann">${qk?`<div class="seg"><a href="#/l/${d.id}" data-mode="study" class="${mode==='study'?'on':''}">Study</a><a href="#/l/${d.id}/quick" class="${mode==='quick'?'on':''}">Quick review</a></div>`:''}<button class="tg ${recall?'on':''}" id="rc" aria-pressed="${recall}">${recall?'Show words':'Hide words'}</button><button class="tg toc sp" id="toc">Contents</button></div>
+ ${modes(d)}<div class="acts noann"><button class="tg ${recall?'on':''}" id="rc" aria-pressed="${recall}">${recall?'Show words':'Hide key words'}</button><button class="tg" id="pdf">Save as PDF</button></div>
  ${topic||mode==='quick'?'':`<div class="key noann"><span><em class="st">Red</em> stressed in the lecture</span><span><button class="ask" tabindex="-1">★×2</button> asked in past papers (tap it)</span><span style="color:var(--gry)">Grey box: less important</span></div>`}
  ${body}
  <div class="after noann"><h2>${topic?'Go deeper':'Now practise'}</h2><div class="row">${from.map(x=>`<a class="btn" href="#/l/${x.id}">${esc(x.short)}: full lecture</a>`).join('')}${meta.qn?`<a class="btn" href="${BANK}#L:${d.id}">${meta.qn} past-paper questions</a>`:''}${meta.case?`<a class="btn gh" href="../approach/#c:${meta.case}">Oral case</a>`:''}<a class="btn gh" href="../approach/#history">History taking</a>${topic?'':`<a class="btn gh" href="../imagebank/">Image bank</a>`}</div>${nx&&!topic?`<p style="margin:16px 0 0">Next lecture: <a href="#/l/${nx.id}">${esc(nx.title)}</a></p>`:''}</div>
  ${cr?`<details class="cred"><summary>${esc(cr.t)}</summary><div>${cr.h}</div></details>`:''}</article></div>`;
  document.title=d.short+' · OB/GYN Study';spy();dispatchEvent(new Event('ogl-draw'));
 }
-function spy(){if(obs)obs.disconnect();if(mode==='quick')return;const vis={};
+function spy(){if(obs)obs.disconnect();if(mode!=='study')return;const vis={};
  obs=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.s]=e.isIntersecting);const f=$$('section.s').find(s=>vis[s.dataset.s]);if(!f)return;const id=f.dataset.s;
   $$('.side a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));
-  if(scrollY>200&&(!S.last||S.last.p!==cur||S.last.s!==id)){S.last={p:cur,s:id,u:Date.now()};save();}},{rootMargin:'-130px 0px -62% 0px'});
+  if(scrollY>200&&(!S.last||S.last.p!==cur||S.last.s!==id)){S.last={p:cur,s:id,u:Date.now()};S.pos[cur]={s:id,u:Date.now()};save();}},{rootMargin:'-215px 0px -55% 0px'});
  $$('section.s').forEach(s=>obs.observe(s));}
+function reS(i){drawShort(D[cur],IDX.find(x=>x.id===cur));const e=i&&document.getElementById('sh-'+i);if(e){const t=e.getBoundingClientRect().top;scrollBy(0,t-130);}else scrollTo(0,0);}
 function toc(o){const s=$('#side');if(!s)return;s.classList.toggle('open',o);$$('.scrim').forEach(x=>x.remove());if(o){const c=document.createElement('div');c.className='scrim';c.onclick=()=>toc(false);document.body.appendChild(c);}}
 document.addEventListener('click',e=>{const t=e.target,b=q=>t.closest(q);let x;
  if(x=b('[data-done]')){const o=flip('done',x.dataset.done);x.classList.toggle('on',o);x.textContent=o?'✓ Read':'Mark as read';const s=x.dataset.done.split('.')[1],a=$(`.side a[data-t="${s}"]`);if(a){a.classList.toggle('done',o);a.firstChild.textContent=o?'✓':$$('.side a').indexOf(a)+1;}return;}
- if(x=b('[data-rev]')){const o=flip('rev',x.dataset.rev);x.classList.toggle('on',o);x.textContent=o?'🔖 Will review':'🔖 Review later';if(o)toast('Added to “Marked to review later” on the home page.');return;}
- if(b('#rc')){recall=!recall;$('.doc').classList.toggle('recall',recall);const r=$('#rc');r.classList.toggle('on',recall);r.textContent=recall?'Show words':'Hide words';r.setAttribute('aria-pressed',recall);$$('.k.on').forEach(k=>k.classList.remove('on'));if(recall)toast('Key words are covered. Say the word, then tap to check.');return;}
+ if(x=b('[data-sh]')){shOpen=x.dataset.sh;reS(shOpen);return;}
+ if(x=b('[data-got]')){const i=x.dataset.got,key=cur+'.'+i,ids=Object.keys(D[cur].short_);if(!on('sh',key))flip('sh',key);shOpen=ids.slice(ids.indexOf(i)+1).find(z=>shDeep||!on('sh',cur+'.'+z))||(shDeep?null:ids.find(z=>!on('sh',cur+'.'+z)))||null;reS(shOpen);return;}
+ if(b('[data-deep]')){shDeep=true;shOpen=Object.keys(D[cur].short_)[0];reS(shOpen);return;}
+ if(b('#pdf')){OGL.printBox();return;}
+ if(b('#rc')){recall=!recall;$('.doc').classList.toggle('recall',recall);const r=$('#rc');r.classList.toggle('on',recall);r.textContent=recall?'Show words':'Hide key words';r.setAttribute('aria-pressed',recall);$$('.k.on').forEach(k=>k.classList.remove('on'));if(recall)toast('Key words are covered. Say the word, then tap to check.');return;}
  if(b('#toc')){toc(true);return;}
  if(x=b('.side a')){toc(false);if(x.getAttribute('href')===location.hash){e.preventDefault();jump(x.dataset.t);}return;}
  if((x=b('a.go,a.btn'))&&x.getAttribute('href')===location.hash){e.preventDefault();route();return;}
@@ -82,6 +100,7 @@ document.addEventListener('click',e=>{const t=e.target,b=q=>t.closest(q);let x;
  if(x=b('img[data-zoom]')){zoom(x);return;}
  if(b('.zoom')){history.state&&history.state.z?history.back():closeZoom();return;}
 });
+function zoomSrc(u){const z=document.createElement('div');z.className='zoom noann';z.innerHTML=`<div><img src="${u}" alt=""></div>`;document.body.appendChild(z);history.pushState({z:1},'');}
 function zoom(im){const z=document.createElement('div');z.className='zoom noann';const c=im.closest('figure').querySelector('figcaption');z.innerHTML=`<div><img src="${im.src}" alt=""><p>${c?c.innerHTML.replace(/<button.*?<\/button>/g,''):''}</p></div>`;document.body.appendChild(z);history.pushState({z:1},'');}
 function closeZoom(){$$('.zoom').forEach(z=>z.remove());}
 addEventListener('popstate',closeZoom);
@@ -116,14 +135,18 @@ async function run(q){q=q.trim().toLowerCase();const o=$('#sr');if(q.length<2){o
  $$('[data-find]',o).forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('ogl-find',a.dataset.find);}catch(e){}}));}
 addEventListener('ogl-draw',()=>{let f;try{f=sessionStorage.getItem('ogl-find');sessionStorage.removeItem('ogl-find');}catch(e){}if(!f)return;setTimeout(()=>{const sec=location.hash.split('/')[3],h=sec&&document.getElementById('s-'+sec);if(!h)return;const w=document.createTreeWalker(h,4);let n;while(n=w.nextNode())if(n.nodeValue.toLowerCase().includes(f.toLowerCase())&&!n.parentElement.closest('svg,h2')){const el=n.parentElement.closest('tr,li,p,figure,summary,h3,.box')||n.parentElement,dt=el.closest('details');if(dt)dt.open=true;el.scrollIntoView({block:'center'});el.classList.add('flash');break;}},420);});
 /* ---- router ---- */
-function refresh(){const y=scrollY,h=location.hash.split('/');if(h[1]==='l'&&D[h[2]]&&$('.doc')){dispatchEvent(new Event('ogl-marks'));$$('[data-done]').forEach(b=>{const o=on('done',b.dataset.done);b.classList.toggle('on',o);b.textContent=o?'✓ Read':'Mark as read';});$$('[data-rev]').forEach(b=>{const o=on('rev',b.dataset.rev);b.classList.toggle('on',o);b.textContent=o?'🔖 Will review':'🔖 Review later';});}
+function refresh(){const y=scrollY,h=location.hash.split('/');if(h[1]==='l'&&D[h[2]]&&$('.doc')){dispatchEvent(new Event('ogl-marks'));$$('[data-done]').forEach(b=>{const o=on('done',b.dataset.done);b.classList.toggle('on',o);b.textContent=o?'✓ Read':'Mark as read';});}
  else if(h[1]!=='search'&&!$('.modal')){route();scrollTo(0,y);}}
 function route(){if(!IDX.length)return;toc(false);dispatchEvent(new Event('ogl-esc'));const h=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}}),p=h[0];
  $$('.top [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===p));$('#tools').hidden=p!=='l';
  if(p==='l'){lecture(h[1],h[2]);return;}
- cur=null;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes')dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));else{document.title='OB/GYN Study';home();}
+ cur=null;mode='';shOpen=null;shDeep=false;if(p==='search')search(h.slice(1).join('/'));else if(p==='notes')dispatchEvent(new CustomEvent('ogl-notes',{detail:h[1]}));else{document.title='OB/GYN Study';home();}
  scrollTo(0,0);}
 addEventListener('hashchange',route);
+/* a new version loads by itself, but never while something is being written */
+const VV=V;async function fresh(){try{const t=await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/app\.js\?v=([\w.]+)/);if(m&&m[1]!==VV&&!(OGL.busy&&OGL.busy())&&!location.hash.startsWith('#/search')){try{if(sessionStorage.getItem('ogl-v')===m[1])return;sessionStorage.setItem('ogl-v',m[1]);sessionStorage.setItem('ogl-y',scrollY);}catch(e){}location.reload();}}catch(e){}}
+setInterval(fresh,240000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();});
+addEventListener('ogl-draw',()=>{let y;try{y=sessionStorage.getItem('ogl-y');sessionStorage.removeItem('ogl-y');}catch(e){}if(y)setTimeout(()=>scrollTo(0,+y),500);});
 /* theme, shared with the other rotation sites */
 (function(){const K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},b=$('#thm');const g=()=>{try{const t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system';}catch(e){return'system';}};const u=()=>{b.firstElementChild.textContent=I[g()];b.title='Appearance: '+g();b.setAttribute('aria-label',b.title);};b.onclick=()=>{const t=O[(O.indexOf(g())+1)%3];try{t==='system'?localStorage.removeItem(K):localStorage.setItem(K,t);}catch(e){}t==='system'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',t);u();toast('Appearance: '+t);};u();})();
 })();

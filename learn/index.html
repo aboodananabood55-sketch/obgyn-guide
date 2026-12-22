@@ -8,7 +8,7 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head><body>
 <header class="top"><div class="in">
  <a class="brand" href="#/"><img src="../icon.svg" alt="" width="30" height="30"><b>OB/GYN Study</b></a>
@@ -18,13 +18,8 @@
  <button class="nb acct" id="acct" type="button">Sign in</button></nav>
 </div></header>
 <main id="app"></main>
-<div id="selbar" class="selbar noann" hidden><button data-a="say" type="button">🔊 Read aloud</button><button data-a="tr" type="button">🌐 Translate</button><button data-a="note" type="button">📝 Note</button></div>
-<div id="tools" class="tools noann"><div class="in">
- <div class="seg" id="speed" role="group" aria-label="Reading speed"><button data-r="0.65" type="button">Slow</button><button data-r="0.95" class="on" type="button">Normal</button><button data-r="1.2" type="button">Fast</button></div>
- <button id="stop" type="button" title="Stop reading" disabled>■<span> Stop</span></button><i class="sep"></i>
- <button class="hm on" data-m="hl" type="button" title="Highlight" aria-label="Highlight">🖍</button><button class="hm" data-m="ul" type="button" title="Underline" aria-label="Underline"><u>U</u></button>
- <button class="hc c-y" data-c="y" type="button" title="Yellow" aria-label="Yellow"></button><button class="hc c-g" data-c="g" type="button" title="Green" aria-label="Green"></button><button class="hc c-b" data-c="b" type="button" title="Blue" aria-label="Blue"></button><button class="hc c-p" data-c="p" type="button" title="Purple" aria-label="Purple"></button>
-</div></div>
+<div id="selbar" class="selbar noann" hidden><button data-a="say" type="button">🔊 Read aloud</button><button data-a="tr" type="button">🌐 Translate</button><button data-a="note" type="button">📝 Note</button><button data-a="hl" type="button"><b class="hh">H</b> Highlight</button><button data-a="ul" type="button"><b class="uu">U</b> Underline</button><button data-a="rv" type="button">⚑ Revisit</button><button data-a="copy" type="button">Copy</button></div>
+<div id="tools" class="tools noann" hidden></div>
 <div id="toast" class="toast" role="status"></div>
-<script src="app.js?v=1"></script><script src="data/index.js?v=1"></script><script src="tools.js?v=1"></script><script src="sync.js?v=1" defer></script>
+<script src="app.js?v=2"></script><script src="data/index.js?v=2"></script><script src="tools.js?v=2"></script><script src="print.js?v=2"></script><script src="sync.js?v=2" defer></script>
 </body></html>
