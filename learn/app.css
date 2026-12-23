@@ -195,3 +195,5 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 @media(max-width:380px){.modes{flex-wrap:nowrap;gap:3px}.modes .seg a{padding:6px 4px;font-size:13.3px}.modes .tg{padding:5px 3px}.modes .tg svg{width:17px;height:17px}.modes .zm button{padding-inline:3px;font-size:13.3px;min-width:0}}
 
 .cxp{margin:-4px 0 14px;color:var(--mu)}@media(max-width:560px){.hv{display:grid;grid-template-columns:1fr 1fr}}
+/* waiting for the AI */
+.aiw{display:flex;align-items:center;gap:9px;font-size:calc(14px*var(--z,1));color:var(--mu);padding:6px 0 9px}.aiw i{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ac) 25%,transparent);border-top-color:var(--ac);animation:aispin .9s linear infinite}@keyframes aispin{to{transform:rotate(360deg)}}@keyframes aifade{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.aiw i{animation:aifade 1.6s ease-in-out infinite!important}}.air{border:0;background:none;padding:2px 4px;color:var(--ac);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
