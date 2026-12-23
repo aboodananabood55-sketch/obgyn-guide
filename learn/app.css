@@ -184,3 +184,12 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 .shr.ok{grid-template-columns:30px 1fr 18px}
 .after .row>.btn{white-space:normal!important;max-width:100%;min-width:0;height:auto;text-align:center;overflow-wrap:anywhere}
 #pr .pcr{break-inside:avoid}
+/* reading mode and full screen */
+.tg.vw{display:inline-grid;place-items:center;padding:6px 9px}.tg.vw[hidden]{display:none}.tg.vw svg,.rdc svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.reading .top,.reading .modes,.reading #tools,.reading .side,.reading .crumb,.reading .acts,.reading .key{display:none!important}.reading{scroll-padding-top:14px}.reading body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}.reading #app{padding-top:calc(20px + env(safe-area-inset-top))}.reading .lay{display:block}.reading .lay>.doc{margin-inline:auto}.reading .stopr{bottom:calc(14px + env(safe-area-inset-bottom));right:auto;left:14px}.reading .toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+.rdc{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:29;display:flex;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:13px;padding:4px;box-shadow:0 4px 16px rgba(20,8,20,.18);transition:opacity .4s}.rdc[hidden]{display:none}.rdc button{border:0;background:none;color:var(--ac2);font:600 15px/1 var(--hd);min-width:42px;height:42px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;cursor:pointer}.rdc button:hover{background:var(--acs)}.rdc.dim{opacity:.42;box-shadow:none}.rdc.dim span{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rdc button{color:var(--ink)}}:root[data-theme=dark] .rdc button{color:var(--ink)}
+@media print{.rdc{display:none!important}}
+@media(min-width:581px){#fsa{display:none}}
+@media(max-width:580px){.modes.mf #fsm{display:none}.modes{gap:4px}.modes .seg a{padding:6px 6px}.modes .tg{padding:6px 7px}.modes .zm button{padding-inline:5px}}
+@media(max-width:380px){.modes{flex-wrap:nowrap;gap:3px}.modes .seg a{padding:6px 4px;font-size:13.3px}.modes .tg{padding:5px 3px}.modes .tg svg{width:17px;height:17px}.modes .zm button{padding-inline:3px;font-size:13.3px;min-width:0}}
