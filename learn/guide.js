@@ -30,7 +30,7 @@ const S=[
  {t:'Practise after reading',e:one('.after'),h:()=>'<p>At the end of each lecture: its past-paper questions, its oral cases, history taking, and its pictures.</p>'},
  {t:'My notes',e:one('.top [data-r=notes]'),h:()=>'<p>All your notes, highlights and marked parts. From inside a lecture it opens on that lecture first; choose “All lectures” for the rest. <b>Back to…</b> returns you to the same line you were reading.</p>'},
  {t:'Go back',e:one('#bk'),h:()=>'<p>This arrow takes you out of the lecture, or back to the page you were on, at the same line.</p>'},
- {t:'Find a lecture',e:()=>null,h:()=>'<p>On the home page, choose how the lectures are arranged: <b>By doctor</b>, <b>By subject</b> or <b>By number</b>. Press a doctor or a subject to see only those lectures. Below them you can <b>start from the complaint</b>, the way a patient comes to you.</p>'},
+ {t:'Find a lecture',e:()=>null,h:()=>'<p>On the home page, choose how the lectures are arranged: <b>By doctor</b>, <b>By subject</b> or <b>By number</b>. Press a doctor or a subject to see only those lectures. The fourth choice, <b>By complaint</b>, starts from what the patient says: what to ask, what to look for, what to do.</p>'},
  {t:'Search',e:one('.top [data-r=search]'),h:()=>'<p>Find any word in <b>all</b> lectures at once. It also understands abbreviations and related words.</p>'},
  {t:'Sign in (optional)',e:one('#acct'),h:()=>'<p>With a Google account your work follows you to your phone, tablet and laptop. Without it, everything is still saved on this device.</p>'},
  {t:'That is all',e:one('#help'),h:()=>'<p>You do not need to remember it. This <b>?</b> stays here, and you can open any step again.</p>'}].filter(s=>(!s.wide||innerWidth>1000)&&(!s.fs||OGL.view.can));

@@ -193,3 +193,5 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 @media(min-width:581px){#fsa{display:none}}
 @media(max-width:580px){.modes.mf #fsm{display:none}.modes{gap:4px}.modes .seg a{padding:6px 6px}.modes .tg{padding:6px 7px}.modes .zm button{padding-inline:5px}}
 @media(max-width:380px){.modes{flex-wrap:nowrap;gap:3px}.modes .seg a{padding:6px 4px;font-size:13.3px}.modes .tg{padding:5px 3px}.modes .tg svg{width:17px;height:17px}.modes .zm button{padding-inline:3px;font-size:13.3px;min-width:0}}
+
+.cxp{margin:-4px 0 14px;color:var(--mu)}@media(max-width:560px){.hv{display:grid;grid-template-columns:1fr 1fr}}

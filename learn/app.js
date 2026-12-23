@@ -27,22 +27,23 @@ const shK=(l,i)=>l.id+'.'+l.sh[i],shDone=l=>l.sh?l.sh.filter((_,i)=>on('sh',shK(
 function pct(l){const c=core(l);return Math.round(100*c.filter(s=>on('done',l.id+'.'+s[0])).length/c.length);}
 /* ---- home ---- */
 const card=l=>{const p=pct(l),sh=shDone(l);return `<div class="lec"><a class="cov" href="#/l/${l.id}" aria-label="${esc(l.title)}"></a><div class="pic" style="background-image:url(img/${l.img}.jpg)"></div><b class="no">${l.no}</b><div class="tx"><span class="grp">${esc(HV==='doc'?l.group:l.doc)}</span><h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p><div class="bar"><i style="width:${p}%"></i></div><div class="m"><small>${p?p+'% read':'Full lecture'} · ${l.min} min</small>${l.nm?`<a href="#/l/${l.id}/notes">Notes ${l.nm} min</a>`:''}<a href="#/l/${l.id}/short">${sh===1?'✓ Essentials done':sh?'Continue essentials':'Short '+l.sm+' min'}</a></div></div></div>`;};
-function lecs(L){const by=HV==='no'?[]:[...new Set(L.map(l=>l[HV]))];if(!by.includes(HG))HG='';const n=g=>L.filter(l=>l[HV]===g).length;
- $('#lx').innerHTML=`<div class="seg hv" role="group" aria-label="Arrange the lectures">${HVS.map(v=>`<button type="button" data-v="${v[0]}" class="${v[0]===HV?'on':''}" aria-pressed="${v[0]===HV}">${v[1]}</button>`).join('')}</div>`
-  +(by.length?`<div class="hgr" role="group" aria-label="Choose">${['',...by].map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="${g===HG}"><b>${g?esc(g):'All'}</b><small>${g?n(g):L.length} ${(g?n(g):L.length)===1?'lecture':'lectures'}</small></button>`).join('')}</div>`:'')
-  +(by.length?by.filter(g=>!HG||g===HG).map(g=>`<section class="hg"><h3>${esc(g)}</h3><div class="lecs">${L.filter(l=>l[HV]===g).map(card).join('')}</div></section>`).join(''):`<div class="lecs">${L.map(card).join('')}</div>`);
- $$('#lx .hv button').forEach(b=>b.onclick=()=>{HV=b.dataset.v;HG='';try{localStorage.setItem('obg-learn-home',HV);}catch(e){}lecs(L);});$$('#lx .hgr button').forEach(b=>b.onclick=()=>{HG=b.dataset.g;const x=$('#lx .hgr').scrollLeft;lecs(L);$('#lx .hgr').scrollLeft=x;});}
+function lecs(L){const cx=HV==='cx';if(cx)L=IDX.filter(x=>x.kind==='topic').map(x=>({...x,cx:cxg(x.id)}));const by=HV==='no'?[]:cx?[...CXG.map(g=>g[0]),'More'].filter(g=>L.some(l=>l.cx===g)):[...new Set(L.map(l=>l[HV]))];if(!by.includes(HG))HG='';const n=g=>L.filter(l=>l[HV]===g).length;
+ $('#lx').innerHTML=`<div class="seg hv" role="group" aria-label="Arrange the lectures">${HVS.map(v=>`<button type="button" data-v="${v[0]}" class="${v[0]===HV?'on':''}" aria-pressed="${v[0]===HV}">${v[1]}</button>`).join('')}</div>`+(cx?'<p class="cxp">Choose what the patient says. One short page: what to ask, what to look for, what to do.</p>':'')
+  +(by.length?`<div class="hgr" role="group" aria-label="Choose">${['',...by].map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="${g===HG}"><b>${g?esc(g):'All'}</b><small>${g?n(g):L.length} ${(cx?'complaint':'lecture')+((g?n(g):L.length)===1?'':'s')}</small></button>`).join('')}</div>`:'')
+  +(by.length?by.filter(g=>!HG||g===HG).map(g=>`<section class="hg"><h3>${esc(g)}</h3><div class="${cx?'cmp':'lecs'}">${L.filter(l=>l[HV]===g).map(cx?cxc:card).join('')}</div></section>`).join(''):`<div class="lecs">${L.map(card).join('')}</div>`);
+ $$('#lx .hv button').forEach(b=>b.onclick=()=>{HV=b.dataset.v;HG='';if(location.hash==='#/complaints')history.replaceState(null,'','#/');try{localStorage.setItem('obg-learn-home',HV);}catch(e){}lecs(IDX.filter(x=>x.kind!=='topic'));});$$('#lx .hgr button').forEach(b=>b.onclick=()=>{HG=b.dataset.g;const x=$('#lx .hgr').scrollLeft;lecs(L);$('#lx .hgr').scrollLeft=x;});}
 let HG='',HV='doc';try{HV=localStorage.getItem('obg-learn-home')||'doc';}catch(e){}
-const HVS=[['doc','By doctor'],['group','By subject'],['no','By number']];
+const HVS=[['doc','By doctor'],['group','By subject'],['no','By number'],['cx','By complaint']];
+const CXG=[['Early pregnancy','early vomit booking normal rash rhneg twins'],['Later pregnancy','late bp fit itch urine breath leg sugar moves small noheart'],['Labour and birth','labour water preterm overdue'],['After the birth','postbleed fever mood breast'],['Periods and bleeding','heavy noperiod pain postcoital pmb'],['Other gynaecology','conceive method sudden cyst discharge ulcer vulva leak lump']];
+const cxg=id=>(CXG.find(g=>g[1].split(' ').includes(id))||['More'])[0],cxc=l=>`<a href="#/l/${l.id}"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></a>`;
 function home(){
- const L=IDX.filter(x=>x.kind!=='topic'),T=IDX.filter(x=>x.kind==='topic');
+ const L=IDX.filter(x=>x.kind!=='topic');if(location.hash==='#/complaints'){HV='cx';HG='';}
  const la=S.last&&IDX.find(x=>x.id===S.last.p),ls=la&&[...la.s,...(la.ns||[])].find(s=>s[0]===S.last.s);
  const rv=Object.values(S.ann).filter(n=>n.k==='r'&&!n.del&&!n.done).length;
  app.innerHTML=`<div class="hero"><div><h1>Read it once, and understand it.</h1><p>Each lecture is explained for someone meeting it for the first time, built on what was said in the lecture. Behind and running out of days? Open <b>Short on time?</b> and start with the essentials only.</p></div>
  <div class="r"><form class="sbox" id="hs"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search all lectures" aria-label="Search all lectures" enterkeyhint="search"></form>
  ${la?`<a class="cont" href="#/l/${la.id}/${S.last.s}"><span><small>Continue where you stopped</small><b>${esc(la.short)}${ls?': '+esc(ls[1]):''}</b></span><b aria-hidden="true">→</b></a>`:''}</div></div>
- <div class="hsec"><h2>Lectures</h2></div><div id="lx"></div>
- <div class="hsec"><h2>Start from the complaint</h2><p>The same knowledge, arranged the way a patient brings it to you.</p></div><div class="cmp">${T.map(l=>`<a href="#/l/${l.id}"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></a>`).join('')}</div>
+ <div class="hsec"><h2>Choose a lecture, or a complaint</h2></div><div id="lx"></div>
  ${rv?`<div class="hsec"><h2>Not clear yet</h2></div><a class="res" href="#/notes/revisit"><b>${rv} ${rv===1?'part':'parts'} marked to revisit</b><p>Open the list, and tick each one when you understand it.</p></a>`:''}
  <div class="hsec"><h2>More for this rotation</h2></div><div class="ext"><a class="btn gh" href="${BANK}">Question bank</a><a class="btn gh" href="../approach/">Cases, history and examination</a><a class="btn gh" href="../imagebank/">Image bank</a><a class="btn gh" href="../">Rotation guide</a></div>`;
  lecs(L);
@@ -92,7 +93,7 @@ function draw(d,meta){
  else body=(nt?'':`<div class="intro" data-b="${d.id}.intro">${d.intro}</div>`)+cs.map(sect).join('');
  const from=meta.from?meta.from.split(',').map(x=>IDX.find(y=>y.id===x)).filter(Boolean):[];
  app.innerHTML=`<div class="lay"><aside class="side noann" id="side"><div class="sdh"><button type="button" id="sd" aria-controls="side"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9.5 5v14"/></svg></button><b class="h">${topic?'On this page':'In this lecture'}</b></div>${cs.map((s,i)=>`<a href="#/l/${d.id}/${s.id}" data-t="${s.id}" class="${on('done',d.id+'.'+s.id)?'done':''}"><i>${i+1}</i><span>${esc(s.t)}</span></a>`).join('')}</aside>
- <article class="doc ${recall?'recall':''}"><div class="crumb noann"><a href="#/">Home</a> › ${topic?'Start from the complaint':esc(meta.group)}</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p>
+ <article class="doc ${recall?'recall':''}"><div class="crumb noann"><a href="#/">Home</a> › ${topic?'<a href="#/complaints">By complaint</a>':esc(meta.group)}</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p>
  ${modes(d)}<div class="acts noann"><button class="tg ${recall?'on':''}" id="rc" aria-pressed="${recall}">${recall?'Show words':'Hide key words'}</button><button class="tg" id="pdf">Save as PDF</button><button class="tg" id="fsa" type="button" hidden>Full screen</button></div>
  ${topic||mode==='quick'?'':`<div class="key noann"><span><em class="st">Red</em> stressed in the lecture</span><span><button class="ask" tabindex="-1">★×2</button> asked in past papers (tap it)</span><span style="color:var(--gry)">Grey box: less important</span></div>`}
  ${body}
