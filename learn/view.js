@@ -12,7 +12,7 @@ const lab=(b,t,o)=>{b.title=t;b.setAttribute('aria-label',t);b.setAttribute('ari
 function sync(){const d=!!$('.doc'),r=on&&d,f=fs(),was=H.classList.contains('reading');H.classList.toggle('reading',r);c.hidden=!r;if(r&&!was)wake();
  const a=$('#rdm');a&&lab(a,'Reading mode: hide all the bars',on);for(const b of[$('#fsm'),$('[data-v=full]',c)])if(b){b.hidden=!can;b.innerHTML=f?IC.small:IC.full;lab(b,f?'Leave full screen':'Full screen',f);}const t=$('#fsa');if(t){t.hidden=!can;t.textContent=f?'Leave full screen':'Full screen';}}
 /* the line under the eyes must not move when the bars come and go */
-function keep(fn){const T=$('.modes'),top=Math.max(20,T&&T.offsetHeight?T.getBoundingClientRect().bottom+4:20),e=$$('.doc [data-b]>*,.doc h2').find(x=>x.offsetHeight&&x.getBoundingClientRect().bottom>top),y=e&&e.getBoundingClientRect().top,st=scrollY;fn();if(e&&st>40)scrollBy({top:e.getBoundingClientRect().top-y,behavior:'instant'});dispatchEvent(new Event('resize'));}
+function keep(fn){const T=$('.modes'),top=Math.max(20,T&&T.offsetHeight?T.getBoundingClientRect().bottom+4:20),e=$$('.doc h1,.doc h2,.doc h3,.doc p,.doc li,.doc tr,.doc summary,.doc figcaption,.doc img,.doc svg').find(x=>{const r=x.getBoundingClientRect();return r.height>8&&r.bottom>top+6&&!x.closest('.modes,.ov');}),b=e&&e.getBoundingClientRect(),y=b&&b.top,q=b&&y<top?(top-y)/b.height:0,st=scrollY;fn();if(e&&st>40){const n=e.getBoundingClientRect();scrollBy({top:n.top+q*n.height-(q?top:y),behavior:'instant'});}dispatchEvent(new Event('resize'));}
 function read(o){if(o===on)return;keep(()=>{on=o;try{sessionStorage.setItem(K,o?'1':'0');}catch(e){}if(o){const x=$('#tools [data-m=""]');if(x&&document.body.classList.contains('drawing'))x.click();OGL.closePop&&OGL.closePop();OGL.find&&OGL.find.close();const s=$('#side.open');if(s)dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));}sync();});}
 document.addEventListener('click',e=>{const b=e.target.closest('#rdm,#fsm,#fsa,.rdc button');if(!b)return;if(b.id==='fsm'||b.id==='fsa'||b.dataset.v==='full'){full();wake();}else read(b.id==='rdm'?!on:false);});
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{sync();if(on)wake();});
@@ -21,5 +21,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&$('.doc')&&!fs()&&!$('.m
 let py=0;addEventListener('scroll',()=>{if(!on)return;const y=scrollY;if(y<py-60){wake();py=y;}else if(y>py)py=y;},{passive:true});
 c.addEventListener('pointerenter',wake);c.addEventListener('focusin',wake);
 new MutationObserver(sync).observe($('#app'),{childList:true});sync();
-OGL.view={read,full,can,get reading(){return on;}};
+OGL.view={read,full,can,keep,get reading(){return on;}};
 })();
