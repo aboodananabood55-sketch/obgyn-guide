@@ -210,6 +210,9 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 .split .tools,.split .stopr,.split .rdc,.split .toast{margin-bottom:var(--sb)}.split .tools{right:var(--sw)}.split .stopr{margin-right:var(--sw)}.split .rdc{margin-right:var(--sw)}.split .toast{left:calc((100vw - var(--sw))/2)}
 .split .side.open{right:var(--sw);bottom:var(--sb);width:min(330px,calc((100vw - var(--sw))*.9))}.split .rvp{right:var(--sw);bottom:var(--sb);width:min(370px,calc((100vw - var(--sw))*.94))}.split .fdp{inset-inline-end:calc(var(--sw) + 10px);width:min(390px,calc(100vw - var(--sw) - 20px))}.split .side:not(.open){max-height:calc(100vh - var(--sb) - 150px)}.split .gt{width:min(372px,calc(100vw - var(--sw) - 16px))}
 .split .selbar{max-width:calc(100vw - var(--sw) - 12px)}.sbelow .fdl{max-height:calc(100vh - var(--sb) - 250px)}.sbelow .top{display:none}.sbelow .modes{top:0}
-@media(max-width:1180px){.modes{gap:5px}.modes .tg{padding:6px 8px}.modes .seg a{padding-inline:9px}}
+@media(max-width:830px){.modes .lg{display:none}.modes .smo{display:inline}}@media(max-width:1180px){.modes{gap:5px}.modes .tg{padding:6px 8px}.modes .seg a{padding-inline:9px}}
 @media(max-width:580px){.modes #spb{display:none}.modes{gap:4px}.modes .seg a{padding:6px 6px}.modes .tg{padding:6px 7px}}@media(max-width:380px){.modes{gap:3px}.modes .seg a{padding:6px 4px}.modes .tg{padding:5px 3px}}@media(max-width:350px){.modes .seg a{padding:6px 5px 6px 4px}}@media(min-width:581px){#spa{display:none}}
 @media print{.spl{display:none!important}.split body{padding-right:0!important}.split body::after{display:none}}
+@media(max-width:460px){.top .nb{padding-inline:5px}#acct{max-width:86px;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:1001px) and (max-width:1030px){.modes{gap:3px}.modes .tg{padding:6px}}
+@media(min-width:361px) and (max-width:400px){.top .nb{padding-inline:3px}#acct{max-width:62px;padding-inline:5px}}
