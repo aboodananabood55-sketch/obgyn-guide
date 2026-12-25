@@ -29,7 +29,7 @@ function ready(f,n){let w=null;try{w=f.contentWindow;if(!w.__DP)w=null;}catch(e)
 function theme(){const f=$('iframe',p);try{const r=f.contentDocument.documentElement,t=H.getAttribute('data-theme');t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme');}catch(e){}}
 new MutationObserver(theme).observe(H,{attributes:true,attributeFilter:['data-theme']});
 const lab=()=>{const m=here();$$('[data-split]').forEach(b=>{b.hidden=!m;b.classList.toggle('on',shown);b.setAttribute('aria-pressed',shown);const t=shown?'Close the questions':'Past-paper questions beside the text';b.title=t;b.setAttribute('aria-label',t);const s=$('span',b);if(s)s.textContent=shown?'Close the questions':'Solve past papers beside';});};
-function sync(){const m=here(),w=on&&!!m&&!!$('.doc')&&!OGL.touring;if(w)frame(m);if(w!==shown){OGL.view.keep(()=>{shown=w;p.hidden=!w;lay();});}lab();}
+function sync(){const m=here(),w=on&&!!m&&!!$('.doc')&&(!OGL.touring||OGL.tourSplit);if(w)frame(m);if(w!==shown){OGL.view.keep(()=>{shown=w;p.hidden=!w;lay();});}lab();}
 function open(o){on=o;try{sessionStorage.setItem(SS,o?'1':'0');}catch(e){}if(o){OGL.closePop&&OGL.closePop();OGL.find&&OGL.find.close();if($('#side.open'))dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));}sync();}
 document.addEventListener('click',e=>{if(e.target.closest('[data-split]')){open(!shown);return;}const b=e.target.closest('.spt [data-s]');if(!b)return;if(b.dataset.s==='x')open(false);else if(b.dataset.s==='back'){const m=here(),f=$('iframe',p);if(m&&f)home(f,m,URL_+'#'+cat(m));}else OGL.view.keep(()=>{set.d=dir()==='side'?'below':'side';store();lay();});});
 /* drag the line; the lecture is laid out again when the finger leaves it */
