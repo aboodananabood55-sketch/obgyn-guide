@@ -126,7 +126,7 @@ const learn=(()=>{const CK='obg-learn-cloud',J=t=>{try{return JSON.parse(t||'{}'
  return{push,pics,now:()=>udoc().get().then(s=>s.exists&&pull(s)),listen:()=>udoc().onSnapshot(s=>{if(!s.metadata.hasPendingWrites&&s.exists)pull(s).catch(()=>{});},()=>{})};})();
 const ACT=SITE==='learn'?learn:box(SITE);
 /* a card that is being edited or moved is not replaced */
-const typing=()=>!!(window.HUBSITE&&HUBSITE.busy&&HUBSITE.busy());
+const typing=()=>!!(window.TOURING||window.HUBSITE&&HUBSITE.busy&&HUBSITE.busy());
 async function push(){clearTimeout(tm);tm=null;if(!on)return;if(busy||typing()){dirty(3000);return;}busy=true;const u=on;try{await ACT.push();if(on===u)said(true);}catch(e){report('save to account',e);said(false);if(on===u)dirty(SITE==='learn'?30000:60000);}busy=false;}
 /* the bank and the small sites send at most once a minute (the free plan counts every save); the study site shortly after the last change */
 function dirty(ms,again){if(!on)return;if(again){clearTimeout(tm);tm=null;}if(!tm)tm=setTimeout(push,ms||60000);}
@@ -163,7 +163,7 @@ const css=`.hubb svg,.hubm svg,.hubd svg{width:20px;height:20px;fill:none;stroke
 .hubn{position:fixed;z-index:110;inset-inline:0;margin:auto;bottom:calc(74px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));background:var(--hb);border:1px solid var(--hl);border-radius:14px;box-shadow:0 12px 40px rgba(30,10,25,.28);padding:13px 15px}.hubn p{margin:0 0 10px}.hubn .hb{padding:8px 15px;min-height:40px}
 .reading .hubn{display:none}@media print{.hubb,.hubm,.hubd,.hubn{display:none!important}}`;
 const dark='{--hb:#241b22;--hi:#f1e7ee;--hm:#bba9b5;--hl:#46363f;--ha:#dfa3c4;--hs:#35272f}',dcss=`:root[data-theme=dark] :is(.hubm,.hubd,.hubn)${dark}:root[data-theme=dark] .hubd .er{color:#ffb4ab}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.hubm,.hubd,.hubn)${dark}:root:not([data-theme=light]) .hubd .er{color:#ffb4ab}}`;
-{const s=document.createElement('style');s.textContent=css+dcss+(TOP?'':'[data-hub],.sitebar{display:none!important}');document.head.appendChild(s);}
+{const s=document.createElement('style');s.textContent=css+dcss+(TOP?'':'[data-hub],[data-tour],.sitebar{display:none!important}');document.head.appendChild(s);}
 const name=()=>(user.displayName||user.email||T.acct).split(' ')[0].slice(0,12);
 /* buttons in the pages: data-hub = all sites, data-acct = account (data-acct="long" for the wide one) */
 function label(){const put=(b,t)=>{if(b.textContent!==t)b.textContent=t;};document.querySelectorAll('[data-hub]').forEach(b=>{if(!b.firstElementChild){b.innerHTML=svg('grid')+'<span></span>';b.type='button';b.classList.add('hubb');b.title=T.all;b.setAttribute('aria-label',T.all);b.setAttribute('aria-haspopup','true');}put(b.lastElementChild,b.dataset.hub||T.all);});

@@ -78,7 +78,7 @@ h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:6
 .btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);box-shadow:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cmp td:first-child{font-weight:600;white-space:nowrap}
-@media (max-width:1100px){.iconbtn .lbl{display:none}}@media (max-width:860px){#treeb{display:none}}@media (max-width:640px){.bar #acct,.bar .hubb span{display:none}}.hubb svg{color:var(--plum)}#acct{color:var(--plum);border-color:var(--plum);white-space:nowrap}.iconbtn{white-space:nowrap}.bar .brand{min-width:0}
+@media (max-width:1100px){.iconbtn .lbl{display:none}}@media (max-width:860px){#treeb{display:none}}@media (max-width:640px){.bar #acct,.bar .hubb span{display:none}}.hubb svg{color:var(--plum)}#acct{color:var(--plum);border-color:var(--plum);white-space:nowrap}.iconbtn{white-space:nowrap}.bar .brand{min-width:0}.trb{color:var(--plum)}@media (max-width:460px){.bar .brand{font-size:0!important;gap:0!important}}
 @media (max-width:900px){.crumbs{display:none}}
 @media (min-width:521px) and (max-width:900px){.brand{white-space:nowrap}}
 @media (max-width:520px){.crumbs{display:none}.brand{font-size:16px}.bar{padding:10px 12px;gap:8px}.iconbtn{padding:5px 10px;font-size:13px}}
@@ -474,6 +474,7 @@ td.ltr{display:table-cell}
   <span class="crumbs" id="crumb"></span>
   <span class="sp"></span>
   <button class="iconbtn" data-hub="كل المواقع"></button>
+  <button class="iconbtn" data-tour><i>?</i></button>
   <button class="iconbtn" id="bell" title="الإشعارات" style="position:relative">🔔<span class="lbl"> الإشعارات</span><span id="bdg" class="bdg" hidden></span></button>
   <button class="iconbtn" data-fb title="صندوق مجهول: شكوى، نقد، إضافة، تعليق">✉️<span class="lbl"> صندوق الملاحظات</span></button>
   <button class="iconbtn" onclick="go('groups')" title="جدول مجموعتي">🗓️<span class="lbl"> مجموعتي</span></button>
@@ -906,7 +907,7 @@ td.ltr{display:table-cell}
   <h2 class="title">خطتي للنسائية</h2>
   <p class="lead">ركّب خطتك بإيدك: محاضرات ومهام بتحطها بالأسبوع اللي بدك إياه، وكل خطوة إلها مربع ✓ وزر يفتحها. أو اكبس "سوّي لي خطة" وجاوب كم سؤال. بتنحفظ على جهازك لحالها.</p>
   <div class="note" id="psave">💾 <b>خطتك بتنحفظ تلقائياً</b> على هالجهاز وهالمتصفح، وبتلاقيها لما ترجع. <b>إذا فاتح الموقع من رابط بالواتساب أو التليجرام</b>، افتحه بكروم أو Safari قبل ما تعمل خطتك، لأن متصفح التطبيق إله ذاكرة لحاله. وإذا مسحت بيانات المتصفح، أو بدك تفتحها على جهاز ثاني، احتفظ فيها بطريقة من هدول:
-    <ul class="clean" style="margin:6px 0 0"><li><b>🔗 رابط خطتي:</b> رابط فيه الخطة كاملة، ابعته لحالك على واتساب أو احفظه.</li><li><b>💾 نسخة احتياطية:</b> ملف صغير على جهازك، وبترجّعه من <b>📂 استرجاع نسخة</b>.</li><li><b>📄 PDF:</b> نسخة للطباعة أو للتلفون (بيفتح نافذة الطباعة: اختار Save as PDF). هاد للقراءة بس، ما بيرجّع الخطة للموقع.</li></ul></div>
+    <ul class="clean" style="margin:6px 0 0"><li><b>👤 حسابك:</b> سجّل دخول بحساب Google من فوق، وبتلاقي خطتك على كل أجهزتك لحالها.</li><li><b>🔗 رابط خطتي:</b> رابط فيه الخطة كاملة، ابعته لحالك على واتساب أو احفظه.</li><li><b>💾 نسخة احتياطية:</b> ملف صغير على جهازك، وبترجّعه من <b>📂 استرجاع نسخة</b>.</li><li><b>📄 PDF:</b> نسخة للطباعة أو للتلفون (بيفتح نافذة الطباعة: اختار Save as PDF). هاد للقراءة بس، ما بيرجّع الخطة للموقع.</li></ul></div>
   <div class="ptools">
     <button class="btn" id="pgen">✨ سوّي لي خطة</button>
     <button class="btn ghost" id="ppal">🧩 أضف قطع</button>
@@ -1449,9 +1450,9 @@ function nowWeek(){let t=Date.now(); const q=location.search.match(/[?&]today=(\
 let P=null, palW=1;
 function blank(){return {v:1,g:0,st:'',w:[[],[],[],[],[],[],[],[]]}}
 function loadP(){try{P=JSON.parse(localStorage.getItem(PL_KEY))}catch(e){} if(!P||!P.w) P=blank(); if(!P.g){try{P.g=+localStorage.getItem('obg-grp')||0}catch(e){}} }
-function saveP(){try{localStorage.setItem(PL_KEY,JSON.stringify(P))}catch(e){}}
+function saveP(){if(window.TOURING)return;try{localStorage.setItem(PL_KEY,JSON.stringify(P))}catch(e){}}
 /* hub.js: the plan of the same account from another device or tab */
-window.HUBSITE={busy:()=>!!dragF||!!(document.activeElement&&document.activeElement.classList.contains('note')),take(x){if(x&&x.w){P=x;renderPlan()}}};
+window.HUBSITE={busy:()=>!!dragF||!!(document.activeElement&&document.activeElement.classList.contains('note')),take(x){if(x&&x.w&&!window.TOURING){P=x;renderPlan()}}};
 function toast(t,undo){const el=document.getElementById('toast');document.getElementById('toastt').textContent=t;const b=document.getElementById('toastb');b.hidden=!undo;b.onclick=()=>{undo();el.classList.remove('on')};el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),undo?7000:3000)}
 /* card helpers: lecture card {t:'L',r:idx,s:{code:0|1},n:''}; task {t:'T',r:id,s:{..}}; custom {t:'C',x:'',s:{x:0}} */
 function stepDefs(c){ if(c.t==='L') return lecSteps(L[c.r]); if(c.t==='T'){const g=GT[c.r],o={};Object.entries(g.s).forEach(([k,v])=>o[k]={t:v[0],u:v[1],tier:g.tier});return o} return {x:{t:c.x||'مهمة',tier:'opt'}} }
@@ -1800,5 +1801,6 @@ show(location.hash.slice(1)||'home');
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches(SEL)){e.preventDefault();e.target.click()}});
 }catch(e){}})();
 </script>
-<script>(function(){var K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},L={system:' تلقائي',light:' فاتح',dark:' داكن',title:'المظهر'};function g(){try{var t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system'}catch(e){return 'system'}}function s(t){var r=document.documentElement;if(t==='system'){r.removeAttribute('data-theme');try{localStorage.removeItem(K)}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}}u()}function u(){var b=document.getElementById('thm');if(!b)return;var t=g(),i=b.querySelector('.ti'),l=b.querySelector('.tl');if(i)i.textContent=I[t];if(l)l.textContent=L[t];b.title=L.title+': '+L[t];b.setAttribute('aria-label',b.title)}window.thmIcon=function(){return I[g()]};window.thmLabel=function(){return L[g()]};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#thm');if(b){e.preventDefault();s(O[(O.indexOf(g())+1)%3])}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',u);else u()})()</script></body>
+<script>(function(){var K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},L={system:' تلقائي',light:' فاتح',dark:' داكن',title:'المظهر'};function g(){try{var t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system'}catch(e){return 'system'}}function s(t){var r=document.documentElement;if(t==='system'){r.removeAttribute('data-theme');try{localStorage.removeItem(K)}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}}u()}function u(){var b=document.getElementById('thm');if(!b)return;var t=g(),i=b.querySelector('.ti'),l=b.querySelector('.tl');if(i)i.textContent=I[t];if(l)l.textContent=L[t];b.title=L.title+': '+L[t];b.setAttribute('aria-label',b.title)}window.thmIcon=function(){return I[g()]};window.thmLabel=function(){return L[g()]};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#thm');if(b){e.preventDefault();s(O[(O.indexOf(g())+1)%3])}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',u);else u()})()</script><script src="tour.js?v=1"></script>
+</body>
 </html>
