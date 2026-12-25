@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<meta charset="UTF-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><script src="hub.js?v=1" data-site="guide"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل النسائية والتوليد · دفعة حياة</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -78,7 +78,7 @@ h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:6
 .btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);box-shadow:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cmp td:first-child{font-weight:600;white-space:nowrap}
-@media (max-width:860px){.iconbtn .lbl{display:none}}
+@media (max-width:1100px){.iconbtn .lbl{display:none}}@media (max-width:860px){#treeb{display:none}}@media (max-width:640px){.bar #acct,.bar .hubb span{display:none}}.hubb svg{color:var(--plum)}#acct{color:var(--plum);border-color:var(--plum);white-space:nowrap}.iconbtn{white-space:nowrap}.bar .brand{min-width:0}
 @media (max-width:900px){.crumbs{display:none}}
 @media (min-width:521px) and (max-width:900px){.brand{white-space:nowrap}}
 @media (max-width:520px){.crumbs{display:none}.brand{font-size:16px}.bar{padding:10px 12px;gap:8px}.iconbtn{padding:5px 10px;font-size:13px}}
@@ -473,11 +473,13 @@ td.ltr{display:table-cell}
   <div class="brand" onclick="go('home')"><span class="seed"></span>دليل النسائية والتوليد</div>
   <span class="crumbs" id="crumb"></span>
   <span class="sp"></span>
+  <button class="iconbtn" data-hub="كل المواقع"></button>
   <button class="iconbtn" id="bell" title="الإشعارات" style="position:relative">🔔<span class="lbl"> الإشعارات</span><span id="bdg" class="bdg" hidden></span></button>
   <button class="iconbtn" data-fb title="صندوق مجهول: شكوى، نقد، إضافة، تعليق">✉️<span class="lbl"> صندوق الملاحظات</span></button>
   <button class="iconbtn" onclick="go('groups')" title="جدول مجموعتي">🗓️<span class="lbl"> مجموعتي</span></button>
   <button class="iconbtn" id="snd" title="الصوت">🔈</button><button class="iconbtn" id="thm" title="المظهر"><span class="ti">🖥️</span></button>
-  <button class="iconbtn" onclick="go('home')" title="الشجرة">🌳<span class="lbl"> الشجرة</span></button>
+  <button class="iconbtn" id="treeb" onclick="go('home')" title="الشجرة">🌳<span class="lbl"> الشجرة</span></button>
+  <button class="iconbtn" id="acct" data-acct>تسجيل دخول</button>
 </div>
 
 <div class="iab" id="iab" hidden><div><b>📱 فاتح الموقع من جوا <span id="iabapp">تطبيق</span>؟</b> هون خطتك ممكن ما تنحفظ وتضيع. افتحه بالمتصفح: <span id="iabhow"></span></div><div class="iabb"><button class="go" id="iabopen" hidden>افتح بكروم</button><button class="go" id="iabcopy">انسخ الرابط</button><button class="iabx" id="iabx" title="سكّر">✕</button></div></div>
@@ -999,7 +1001,7 @@ td.ltr{display:table-cell}
 
 <div class="modal" id="fbm"><div class="box">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">✉️ صندوق الملاحظات</h3><button class="iconbtn" data-fbclose>✕</button></div>
-  <p class="by">مجهول بالكامل: ما بينحفظ اسم ولا إيميل ولا رقم. الرسالة بتوصل لصاحب الموقع بس.</p>
+  <p class="by">مجهول بالكامل: ما بينحفظ اسم ولا إيميل ولا رقم. الرسالة بتوصل لصاحب الموقع بس. وإذا صار عطل بالموقع، بينبعت لحاله تقرير تقني قصير عشان يتصلّح، بدون اسمك أو إجاباتك أو ملاحظاتك.</p>
   <form id="fbf">
     <div class="row"><label>النوع: <select id="fbk"><option>تعليق</option><option>إضافة أو اقتراح</option><option>نقد</option><option>شكوى</option><option>رابط خربان</option></select></label></div>
     <textarea id="fbt" maxlength="20000" placeholder="اكتب رسالتك هون…"></textarea>
@@ -1448,6 +1450,8 @@ let P=null, palW=1;
 function blank(){return {v:1,g:0,st:'',w:[[],[],[],[],[],[],[],[]]}}
 function loadP(){try{P=JSON.parse(localStorage.getItem(PL_KEY))}catch(e){} if(!P||!P.w) P=blank(); if(!P.g){try{P.g=+localStorage.getItem('obg-grp')||0}catch(e){}} }
 function saveP(){try{localStorage.setItem(PL_KEY,JSON.stringify(P))}catch(e){}}
+/* hub.js: the plan of the same account from another device or tab */
+window.HUBSITE={busy:()=>!!dragF||!!(document.activeElement&&document.activeElement.classList.contains('note')),take(x){if(x&&x.w){P=x;renderPlan()}}};
 function toast(t,undo){const el=document.getElementById('toast');document.getElementById('toastt').textContent=t;const b=document.getElementById('toastb');b.hidden=!undo;b.onclick=()=>{undo();el.classList.remove('on')};el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),undo?7000:3000)}
 /* card helpers: lecture card {t:'L',r:idx,s:{code:0|1},n:''}; task {t:'T',r:id,s:{..}}; custom {t:'C',x:'',s:{x:0}} */
 function stepDefs(c){ if(c.t==='L') return lecSteps(L[c.r]); if(c.t==='T'){const g=GT[c.r],o={};Object.entries(g.s).forEach(([k,v])=>o[k]={t:v[0],u:v[1],tier:g.tier});return o} return {x:{t:c.x||'مهمة',tier:'opt'}} }
