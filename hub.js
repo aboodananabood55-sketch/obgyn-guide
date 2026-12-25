@@ -49,7 +49,7 @@ const report=(()=>{const U=window.__ERRURL||(/\.github\.io$/.test(location.hostn
   const s=(e.error&&e.error.stack||'')+(e.filename||'');if(!e.message||/^Script error/.test(e.message)||alien(s)||net.test(e.message)||e.filename&&!e.filename.startsWith(location.origin))return;send('script',e.message,frame(e.error)||(e.filename||'').split('/').pop()+':'+e.lineno);},true);
  addEventListener('unhandledrejection',e=>{const r=e.reason,m=r&&(r.message||r.code)||String(r),s=r&&r.stack||'';if(!r||alien(s)||net.test(m)||net.test(r.name)||!s&&typeof r==='object'&&!r.message)return;send('promise',(r.name&&r.name!=='Error'?r.name+': ':'')+m,frame(r));});
  if(F)window.fetch=function(a,o){const p=F(a,o);p.then(r=>{try{if(r.status>=400&&(!o||!/HEAD/i.test(o.method||''))&&new URL(r.url).origin===location.origin)send('missing file','fetch '+r.status+' '+new URL(r.url).pathname);}catch(x){}},()=>{});return p;};
- return(t,e,w)=>{const m=e&&(e.code||e.message)||String(e);if(!net.test(m)&&!net.test(e&&e.message||''))send(t,m+(e&&e.code&&e.message&&!e.message.includes(e.code)?' '+e.message:''),w);};})();
+ const out=(t,e,w)=>{const m=e&&(e.code||e.message)||String(e);if(!net.test(m)&&!net.test(e&&e.message||''))send(t,m+(e&&e.code&&e.message&&!e.message.includes(e.code)?' '+e.message:''),w);};out.url=U;out.raw=o=>{if(U&&F)F(U,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).catch(()=>{});};return out;})();
 
 /* ================= storage ================= */
 const SITE=me.dataset.site,ROOT=new URL('.',me.src).href,TOP=top===self,AR=document.documentElement.lang==='ar',raw=Storage.prototype.setItem;
@@ -73,6 +73,16 @@ const acct=()=>P(AK)||{},old=()=>{const o=P(OK);if(!o)return null;if(Date.now()-
  if(a.todo==='back'){const o=P(OK);if(o){const put=(k,f)=>{if(!o.d[k])return;let x;try{x=JSON.parse(o.d[k]);}catch(e){return;}const c=P(k);W(k,c?f(c,x):x);};
    try{put(LK,(c,x)=>{joinLearn(c,x);return c;});for(const n in BOX)put(BOX[n].key,(c,x)=>({...c,...BOX[n].join({},c,x)}));X('obg-learn-cloud');X(OK);}catch(e){}}}
  W(AK,{uid:a.uid,done:a.todo});})();
+
+/* ================= anonymous visit count (for the owner) =================
+   Once a day per device, and once for each site it opens that day. Sent: the site, the kind of device, and whether the device is new. No id, no name, no address, no page: the sheet holds only totals per day.
+   The device itself remembers the day (key obg-visit {f:first day, d:last day, s:[sites of that day]}), so nothing has to be known about it. */
+(function(){if(!TOP||navigator.webdriver&&!window.__ERRURL)return;const U=report.url;if(!U||G('obg-owner')==='1')return;const VK='obg-visit',day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'}),v=P(VK)||{};
+ const before=v.f||[...KEYS,'obg-seen','obg-grp','obg-theme','obg-tour','obg-learn-guide','obg-learn-home','obg-snd','obgb-cloud'].some(k=>G(k)!==null);/* used the sites before the count began: not a new device */
+ if(v.d===day&&(v.s||[]).includes(SITE))return;
+ setTimeout(()=>{if(!navigator.onLine)return;const x=P(VK)||{},first=x.d!==day,s=first?[]:x.s||[];if(s.includes(SITE))return;try{W(VK,{f:x.f||day,d:day,s:[...s,SITE]});}catch(e){return;}
+  const ua=navigator.userAgent,dv=/iPad/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?(/Mobile/.test(ua)?'Android phone':'Android tablet'):/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Other';
+  report.raw({k:'__hit',s:SITE,a:first?1:0,n:first&&!before?1:0,c:x.f?0:1,d:dv});},4000);})();
 
 /* ================= words ================= */
 const T=AR?{all:'كل المواقع',here:'إنت هون',in:'تسجيل دخول',acct:'حسابك',inn:'سجّل دخول',inl:'حساب واحد لكل المواقع',
