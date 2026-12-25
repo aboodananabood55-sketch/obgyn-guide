@@ -188,6 +188,7 @@ function note(){document.querySelector('.hubn.o')?.remove();const o=old();if(!TO
 document.addEventListener('click',e=>{const t=e.target,h=t.closest('[data-hub]');if(h){e.preventDefault();menu(h);return;}if(t.closest('[data-acct],[data-acct-open]')){open();return;}if(!t.closest('.hubm'))shut();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(shut()||document.getElementById('am'))){document.getElementById('am')?.remove();e.stopPropagation();}},true);addEventListener('resize',shut);addEventListener('hashchange',shut);
 function dom(){label();const a=document.getElementById('app');if(a)new MutationObserver(label).observe(a,{childList:true});note();const x=acct();if(x.done){if(x.done==='back')tell(T.backed);if(TOP)W(AK,{uid:x.uid});}if(G(IN))boot().catch(()=>{});}
-document.readyState==='loading'?document.addEventListener('DOMContentLoaded',dom):dom();
+/* the menu works before a heavy page (the image bank) has finished loading; the study site waits for its own scripts */
+let ran=false;const go=()=>{if(!ran){ran=true;dom();}};if(document.readyState!=='loading')go();else{const t=setInterval(()=>{if(SITE!=='learn'&&document.querySelector('[data-hub]')&&document.querySelector('#grid,#nav+*,main'))go();if(ran)clearInterval(t);},100);document.addEventListener('DOMContentLoaded',()=>{clearInterval(t);go();label();});}
 window.HUB={push,open,report,get user(){return user;},get on(){return !!on;}};
 })();
