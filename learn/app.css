@@ -216,3 +216,6 @@ th .st,th .k{color:inherit}.tree span,.tree b{overflow-wrap:anywhere}
 @media(max-width:460px){.top .nb{padding-inline:5px}#acct{max-width:86px;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:1001px) and (max-width:1030px){.modes{gap:3px}.modes .tg{padding:6px}}
 @media(min-width:361px) and (max-width:400px){.top .nb{padding-inline:3px}#acct{max-width:62px;padding-inline:5px}}
+
+/* all sites button + room for it on phones */
+.top .hubb svg{fill:currentColor;stroke:none;color:var(--ac)}@media(max-width:520px){.top .brand b{display:none}}.split .hubn{right:var(--sw);width:min(560px,calc(100vw - var(--sw) - 20px));margin-bottom:var(--sb)}
