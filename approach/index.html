@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><script src="../hub.js?v=1" data-site="oral"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OB/GYN Case Approaches</title><link rel="icon" href="../icon.svg">
 <style>
 :root{--p:#7a2a5c;--p2:#a2477f;--bg:#faf6f8;--card:#fff;--ink:#222;--mute:#6b6470;--line:#e6d3de;--soft:#f4e9ef;--ok:#2f7d4f;--oks:#e3f4e8;--bad:#b23a2e;--bads:#fbe3e1;--warn:#9a6a00;--warns:#fff4d6;--blue:#2c5f8a;--blues:#e6f0f8}
@@ -53,7 +53,7 @@ textarea{width:100%;min-height:60px;font:inherit;font-size:14px;padding:8px;bord
 .go{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.go a{display:block;padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink)}.go a b{display:block;color:var(--p);font-size:16px}.go a small{color:var(--mute)}
 .fig a{display:block}
 @media print{nav,.noprint{display:none!important}}
-header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#thm:hover{background:rgba(255,255,255,.26)}header h1{padding-inline-end:100px}@media (max-width:520px){#thm .tl{display:none}header h1{padding-inline-end:44px}}@media print{#thm{display:none}}
+header{position:relative}.hr{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:6px}.hr button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}.hr button:hover{background:rgba(255,255,255,.26)}header h1{padding-inline-end:190px}@media (max-width:520px){.hr .tl{display:none}header h1{padding-inline-end:120px}}@media print{.hr{display:none}}nav .hubb{position:sticky;inset-inline-start:0;z-index:1;flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--p);background:var(--card);color:var(--p);cursor:pointer}@media (max-width:640px){nav .hubb{box-shadow:-12px 0 0 var(--card),6px 0 8px -2px var(--card)}}
 .sbox{display:flex;gap:8px;margin:4px 0 2px}.sbox input{flex:1;font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .sres{display:grid;gap:8px}.sres a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;text-decoration:none;color:var(--ink)}.sres a:hover{border-color:var(--p2)}
 .sres small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;line-height:1.45}.sres .tag{margin-inline-end:6px}mark{background:#f6d77a;color:#1a1320;border-radius:3px;padding:0 1px}
@@ -65,16 +65,18 @@ td,th{overflow-wrap:anywhere}select{max-width:100%}.btn{white-space:normal;text-
 .pgx{font-size:.75em;margin-inline-start:8px;padding:1px 8px;border-radius:999px;border:1px dashed currentColor;opacity:.75;font-weight:400}
 .pgr{padding:12px 0;border-top:1px solid var(--line)}.pgr>span{display:block;margin-top:4px}.pgr>a{display:inline-block;margin-top:4px}.pgl li{margin:7px 0}
 </style></head><body>
-<header><h1>OB/GYN Case Approaches</h1><p>Oral cases, history taking and physical examination for the OB/GYN exam</p><button id="thm"><span class="ti">🖥️</span> <span class="tl">System</span></button></header>
-<nav id="nav"><a href="#home" data-r="home">Home</a><a href="#s:" data-r="search">🔍 Search</a><a href="#think" data-r="think">How to think</a><a href="#history" data-r="history">History</a><a href="#exam" data-r="exam">Examination</a><a href="#cases" data-r="cases">Cases</a><a href="#practice" data-r="practice">Practice</a><a href="#print" data-r="print">Print / PDF</a></nav>
+<header><h1>OB/GYN Case Approaches</h1><p>Oral cases, history taking and physical examination for the OB/GYN exam</p><span class="hr"><button id="acct" data-acct>Sign in</button><button id="thm"><span class="ti">🖥️</span> <span class="tl">System</span></button></span></header>
+<nav id="nav"><button data-hub="Sites"></button><a href="#home" data-r="home">Home</a><a href="#s:" data-r="search">🔍 Search</a><a href="#think" data-r="think">How to think</a><a href="#history" data-r="history">History</a><a href="#exam" data-r="exam">Examination</a><a href="#cases" data-r="cases">Cases</a><a href="#practice" data-r="practice">Practice</a><a href="#print" data-r="print">Print / PDF</a></nav>
 <main id="app"></main><button id="top" title="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer>Built from the lecture slides, the site sheets and past oral questions. References: sheet · printed page · slide number.</footer>
 <script src="data.js?v=202612202115"></script>
-<script src="preg.js?v=202612231300"></script>
+<script src="preg.js?v=202612251500"></script>
 <script>
 const D=window.AP,C=D.cases,F=D.frame,$=s=>document.querySelector(s),app=$('#app');
 const KEY='obg-appr';let S={done:{},sel:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* hub.js: practice done on another device of the same account; a page that is being practised is not redrawn */
+window.HUBSITE={take(x){if(x&&x.done){S.done=x.done;S.sel=x.sel||{};S.pq=x.pq||{};if(!location.hash||location.hash==='#home')route()}}};
 const FN={1:'Most common',2:'Common',3:'Less common'},SN={obs:'Obstetrics',gyn:'Gynaecology'};
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));const steps=[...F.obs.steps,...F.gyn.steps];const stepById=Object.fromEntries(steps.map(s=>[s.id,s]));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -111,7 +113,7 @@ function home(){setNav('home');const n=C.length,d=Object.keys(S.done).filter(k=>
  <li><b>Cases</b> — ${n} cases, from the most common to the less common. Each one links back to the steps of the general approach.</li>
  <li><b>Practice</b> — an oral simulation: read the stem, say your answer, reveal the model answer and tick what you said.</li>
  <li><b>Print / PDF</b> — one case, a selection, or everything in one PDF.</li></ol>
- <div class="prog"><i style="width:${n?d/n*100:0}%"></i></div><div class="sub">Practised ${d} of ${n} cases (saved on this device only).</div></div>
+ <div class="prog"><i style="width:${n?d/n*100:0}%"></i></div><div class="sub">Practised ${d} of ${n} cases (saved on this device, and in your account if you sign in).</div></div>
  <div class="card"><h2>Most common first</h2><div class="list">${C.filter(c=>c.freq===1).slice(0,8).map(ci).join('')}</div><p><a href="#cases">All cases →</a></p></div>
  <div class="card"><h3>Sources</h3><p class="sub">Every point comes from the lecture slides and our site sheets; each case lists the exact sheet page and slide. Frequency comes from the past oral questions, what the lectures stressed, and how often the case is seen in hospital. Where some doctors teach a rule that differs from the slides, both are shown.</p></div>`}
 function ci(c){return `<a class="ci" href="#c:${c.id}"><b>${esc(c.t)}</b><small>${esc(c.stem)}</small>${tags(c)}</a>`}
@@ -144,7 +146,7 @@ function casePage(id){setNav('cases');const c=byId[id];if(!c){cases();return}con
 // ---------- practice ----------
 const STG=[['hx','History','What would you ask in the history, and why?'],['ex','Examination','What would you look for on examination?'],['inv','Investigations','Which investigations would you order?'],['mx','Management','How would you manage her?']];
 function practiceHome(){setNav('practice');const f=filtered();
- app.innerHTML=`<div class="card"><h2>Practice: oral simulation</h2><p class="sub">Read the case and say your answer out loud (or type it). Then reveal the model answer and tick what you covered. Your score per case is saved on this device.</p>${filterBar()}
+ app.innerHTML=`<div class="card"><h2>Practice: oral simulation</h2><p class="sub">Read the case and say your answer out loud (or type it). Then reveal the model answer and tick what you covered. Your score per case is saved on this device, and in your account if you sign in.</p>${filterBar()}
  <div class="bar"><button class="btn pri" id="rnd" ${f.length?'':'disabled'}>Random case from this filter</button><span class="sub">${f.length} cases</span></div></div><div class="card"><h3>Full oral case</h3><div class="list">${f.map(ci).join('').replace(/href="#c:/g,'href="#p:')}</div></div><div class="card"><h3>Past obstetric history</h3><p class="sub">One patient with four earlier pregnancies: ask, reveal, then present her.</p><div class="bar"><a class="btn pri" href="#preg:go">Take her history${S.done.pobs?' ✓':''}</a></div></div><div class="card"><h3>History drill</h3><p class="sub">Stem → you take a focused history → reveal and tick.</p><div class="chips">${f.map(c=>`<a href="#hd:${c.id}">${esc(c.t)}${S.done['h:'+c.id]?' ✓':''}</a>`).join('')}</div></div><div class="card"><h3>Examination self-test</h3><div class="chips">${X.stations.filter(x=>x.do.length).map(x=>`<a href="#xs:${x.id}">${esc(x.t)}${S.done['x:'+x.id]?' ✓':''}</a>`).join('')}</div></div>`;
  wireFilters(practiceHome);$('#rnd').onclick=()=>{const g=filtered();location.hash='#p:'+g[Math.random()*g.length|0].id}}
 function practice(id){setNav('practice');const c=byId[id];if(!c){practiceHome();return}let k=0;
