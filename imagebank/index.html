@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(function(){try{var t=localStorage.getItem('obg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script><script src="../hub.js?v=1" data-site="images"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OB/GYN Image Bank</title><style>
 :root{--plum:#7a2a5c;--bg:#faf6f8;--mute:#777;color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:var(--bg);color:#222}
 header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
@@ -34,7 +34,7 @@ header{background:var(--plum);color:#fff;padding:12px 14px}header h1{margin:0;fo
  #pr .key{break-before:page}#pr .key table{width:100%;border-collapse:collapse;font-size:9pt}#pr .key td{border-bottom:1px solid #eee;padding:1.5mm 2mm;vertical-align:top}#pr .key td:first-child{width:12mm;font-weight:700;color:#7a2a5c}
  #pr .tg{font-size:7.5pt;color:#6b3a59}
 }
-header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#thm:hover{background:rgba(255,255,255,.26)}header h1{padding-inline-end:100px}@media (max-width:520px){#thm .tl{display:none}header h1{padding-inline-end:44px}}@media print{#thm{display:none}}
+header{position:relative}.hr{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:6px}.hr button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}.hr button:hover{background:rgba(255,255,255,.26)}header h1{padding-inline-end:190px}@media (max-width:520px){.hr .tl{display:none}header h1{padding-inline-end:120px}}@media print{.hr{display:none}}.bar .hubb{font-weight:600;border-color:var(--plum)}
 @media screen{:root[data-theme="dark"]{--plum:#e3a6c9;--bg:#16121a;--mute:#a59cab;color-scheme:dark}
 :root[data-theme="dark"] body{color:#ece5ee}
 :root[data-theme="dark"] header{background:#5e2547}
@@ -77,12 +77,12 @@ header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;f
 @media screen{:root[data-theme="dark"] #fq{background:#231c28;border-color:#4a3a52;color:#ece5ee}}
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fq{background:#231c28;border-color:#4a3a52;color:#ece5ee}}
 </style></head><body>
-<header><h1>OB/GYN Image Bank <small>· every exam-relevant image, by lecture</small></h1><button id="thm"><span class="ti">🖥️</span> <span class="tl">System</span></button></header>
-<div class="bar">
+<header><h1>OB/GYN Image Bank <small>· every exam-relevant image, by lecture</small></h1><span class="hr"><button id="acct" data-acct>Sign in</button><button id="thm"><span class="ti">🖥️</span> <span class="tl">System</span></button></span></header>
+<div class="bar"><button data-hub="Sites"></button>
 <button data-m="read" class="on">Read</button><button data-m="flash">Flashcards</button><button data-m="quiz">Questions</button>
 <input id="fq" type="search" autocomplete="off" placeholder="🔍 Search images (diagnosis, finding, word…)"><select id="fl"><option value="">All lectures</option></select>
 <select id="ft"><option value="">All sources</option><option value="1">From the slides</option><option value="2">Said in the lecture</option><option value="3">From outside</option></select>
-<label><input type="checkbox" id="fs"> Stressed in the lecture only</label><button id="pdfb" title="Print or save the filtered images as a PDF">PDF ⤓</button>
+<select id="fa" title="Your answers in Questions mode"><option value="">All images</option><option value="n">Not answered yet</option><option value="w">Answered wrong</option></select><label><input type="checkbox" id="fs"> Stressed in the lecture only</label><button id="pdfb" title="Print or save the filtered images as a PDF">PDF ⤓</button>
 <span id="cnt" class="score"></span></div>
 <div id="grid"></div><div id="one" class="hide"></div><div id="pdfp"><div class="box"><h3>Make a PDF of these images</h3><div id="pcount" style="color:#555;font-size:13px"></div>
 <b>Type</b>
@@ -95,17 +95,21 @@ header{position:relative}#thm{position:absolute;top:10px;inset-inline-end:12px;f
 <div style="font-size:12px;color:#777;margin-top:6px">Opens the print window: choose "Save as PDF" as the printer. Uses the filters you set (lecture, source, stressed).</div>
 <div class="row"><button onclick="document.getElementById('pdfp').style.display='none'">Cancel</button><button class="pri" id="pgo">Make PDF</button></div></div></div><div id="pr"></div><div id="zoom" onclick="this.style.display='none'"><img></div>
 <script src="d1.js?v=20261223b"></script><script src="d2.js?v=20261223c"></script><script src="d3.js?v=20261223c"></script><script src="d4.js?v=20261223d"></script><script src="d5.js?v=20261223d"></script><script src="d6.js?v=20261223d"></script><script src="d7.js?v=20261223e"></script><script src="d8.js?v=20261223c"></script><script src="d9.js?v=20261223"></script><script src="d10.js?v=20261223"></script><script src="d11.js?v=20261222"></script><script src="d12.js?v=20261222"></script><script src="d13.js?v=20261224"></script><script src="d14.js?v=20261220"></script><script>
-const C=window.D||[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};let mode='read',list=[],pos=0,score=[0,0];
+const C=window.D||[];const TN={1:'Slides',2:'Said in lecture',3:'Outside'};/* answers in Questions mode: q[card] = [right or not, time]. Key and card ids never change. */
+const AK='obg-img';let A={v:1,q:{}};const rdA=()=>{try{const x=JSON.parse(localStorage.getItem(AK));if(x&&x.q)A=x}catch(e){}};rdA();
+window.HUBSITE={take(x){if(x&&x.q){A=x;count()}}};
+let mode='read',list=[],pos=0,score=[0,0];
 const $=s=>document.querySelector(s);
 [...new Set(C.map(c=>c.lec))].forEach(l=>{const c=C.find(x=>x.lec==l);$('#fl').insertAdjacentHTML('beforeend',`<option value="${l}">${l} · ${c.lt}</option>`)});
 C.forEach(c=>c._q=[c.title,c.dx,c.see,c.key,c.lt,c.mod,'L'+c.lec,TN[c.tier]].join(' ').toLowerCase());
-function filt(){const l=$('#fl').value,t=$('#ft').value,s=$('#fs').checked,q=$('#fq').value.toLowerCase().split(/\s+/).filter(Boolean);return C.filter(c=>(!l||c.lec==l)&&(!t||c.tier==t)&&(!s||c.st)&&q.every(w=>c._q.includes(w)))}
+function filt(){const a=$('#fa').value,l=$('#fl').value,t=$('#ft').value,s=$('#fs').checked,q=$('#fq').value.toLowerCase().split(/\s+/).filter(Boolean);return C.filter(c=>(!l||c.lec==l)&&(!t||c.tier==t)&&(!s||c.st)&&(!a||(a==='n'?c.quiz&&!A.q[c.id]:A.q[c.id]&&!A.q[c.id][0]))&&q.every(w=>c._q.includes(w)))}
 function tags(c){return `<span class="tag">${c.lec} · ${c.lt}</span><span class="tag">${TN[c.tier]}</span><span class="tag">${c.mod}</span>${c.st?'<span class="tag st">Stressed</span>':''}`}
 function links(c){return `<div class="lnk">${c.sheet?`<a target="_blank" href="${c.sheet}">Sheet</a>`:''}${c.slides?`<a target="_blank" href="${c.slides}">Slides</a>`:''}</div>`}
 function back(c){return `<h3>${c.dx}</h3><div><b>See:</b> ${c.see}</div>${c.key?`<div class="k"><b>Key:</b> ${c.key}</div>`:''}${c.pp.length?`<div class="pp">Past papers: ${c.pp.join(', ')}</div>`:''}${links(c)}`}
 function zoom(src){$('#zoom img').src=src;$('#zoom').style.display='flex'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function render(){const f=filt();$('#cnt').textContent=f.length+' images';
+function count(){const v=filt(),n=v.filter(c=>A.q[c.id]);$('#cnt').textContent=v.length+' images'+(n.length?` · ${n.length} answered, ${n.filter(c=>A.q[c.id][0]).length} right`:'')}
+function render(){const f=filt();count();
  if(mode==='read'){$('#grid').classList.remove('hide');$('#one').classList.add('hide');
   $('#grid').innerHTML=f.map((c,i)=>`<div class="card"><img loading="lazy" src="${c.img}" onclick="zoom(this.src)"><div class="b">${tags(c)}${back(c)}</div></div>`).join('');return}
  $('#grid').classList.add('hide');$('#one').classList.remove('hide');list=shuffle(f.filter(c=>mode!=='quiz'||c.quiz));pos=0;score=[0,0];show()}
@@ -115,7 +119,7 @@ function show(){const c=list[pos];if(!c){$('#one').innerHTML='<p>No images for t
  if(mode==='flash'){$('#one').innerHTML=nav+`<div class="card"><img src="${front(c)}" onclick="zoom(this.src)"><div class="b">${tags(c)}<p style="margin:6px 0">What is this?</p><button onclick="this.parentElement.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=list[pos].img;this.remove()" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--plum);background:#fff;color:var(--plum)">Show answer</button><div class="ans hide">${back(c)}</div></div></div>`;return}
  const others=shuffle(C.filter(x=>x.dx.slice(0,14)!==c.dx.slice(0,14)));const same=others.filter(x=>x.mod===c.mod);const pool=[...same,...others.filter(x=>x.lec===c.lec),...others];const opts=[c.dx];for(const x of pool){if(opts.length>=4)break;if(!opts.includes(x.dx))opts.push(x.dx)}
  $('#one').innerHTML=nav+`<div class="card"><img src="${front(c)}" onclick="zoom(this.src)"><div class="b">${tags(c)}<p style="margin:6px 0"><b>What is the diagnosis / name of what is shown?</b></p><div class="opts">${shuffle(opts).map(o=>`<button>${o}</button>`).join('')}</div><div class="ans hide">${back(c)}</div></div></div>`;
- document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.done)return;b.parentElement.dataset.done=1;const ok=b.textContent===c.dx;score[1]++;if(ok)score[0]++;
+ document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.done)return;b.parentElement.dataset.done=1;const ok=b.textContent===c.dx;score[1]++;if(ok)score[0]++;rdA();A.q[c.id]=[ok?1:0,Date.now()];try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}count();
   document.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===c.dx)x.classList.add('ok')});if(!ok)b.classList.add('no');document.querySelector('.ans').classList.remove('hide');document.querySelector('#one img').src=c.img;document.querySelector('.nav .score').textContent=`${pos+1} / ${list.length} · ✓ ${score[0]} of ${score[1]}`})}
 function go(d){pos=Math.max(0,Math.min(list.length-1,pos+d));show()}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;render()});
@@ -132,5 +136,5 @@ $('#pgo').onclick=()=>{let f=filt();const t=document.querySelector('[name=pt]:ch
  $('#pr').innerHTML=t==='study'?study():t==='quiz'?quiz()+key():quiz()+'<div class="key"></div>'+study();
  $('#pdfp').style.display='none';
  const imgs=[...$('#pr').querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>window.print(),200))};
-['#ft','#fs'].forEach(s=>$(s).onchange=render);$('#fl').onchange=()=>{history.replaceState(null,'',$('#fl').value===''?location.pathname+location.search:'#L:'+$('#fl').value);render()};const fromLink=()=>{const m=/^#L:(\d+)$/.exec(location.hash);if(m&&[...$('#fl').options].some(o=>o.value===m[1])){$('#fl').value=m[1];return true}};fromLink();addEventListener('hashchange',()=>{if(fromLink()){$('#ft').value='';$('#fs').checked=false;$('#fq').value='';render();scrollTo(0,0)}});{let tm;$('#fq').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,250)}}render();
+['#ft','#fs','#fa'].forEach(s=>$(s).onchange=render);$('#fl').onchange=()=>{history.replaceState(null,'',$('#fl').value===''?location.pathname+location.search:'#L:'+$('#fl').value);render()};const fromLink=()=>{const m=/^#L:(\d+)$/.exec(location.hash);if(m&&[...$('#fl').options].some(o=>o.value===m[1])){$('#fl').value=m[1];return true}};fromLink();addEventListener('hashchange',()=>{if(fromLink()){$('#ft').value='';$('#fa').value='';$('#fs').checked=false;$('#fq').value='';render();scrollTo(0,0)}});{let tm;$('#fq').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,250)}}render();
 </script><script>(function(){var K='obg-theme',O=['system','light','dark'],I={system:'🖥️',light:'☀️',dark:'🌙'},L={system:'System',light:'Light',dark:'Dark',title:'Theme'};function g(){try{var t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'system'}catch(e){return 'system'}}function s(t){var r=document.documentElement;if(t==='system'){r.removeAttribute('data-theme');try{localStorage.removeItem(K)}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}}u()}function u(){var b=document.getElementById('thm');if(!b)return;var t=g(),i=b.querySelector('.ti'),l=b.querySelector('.tl');if(i)i.textContent=I[t];if(l)l.textContent=L[t];b.title=L.title+': '+L[t];b.setAttribute('aria-label',b.title)}window.thmIcon=function(){return I[g()]};window.thmLabel=function(){return L[g()]};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#thm');if(b){e.preventDefault();s(O[(O.indexOf(g())+1)%3])}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',u);else u()})()</script></body></html>
