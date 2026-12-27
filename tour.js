@@ -24,6 +24,7 @@ const STEPS={
 bank:()=>[
  {t:'Your numbers',p:'home',e:one('.stats'),h:'How many questions there are, how many you answered, and how many of them were right.'},
  {t:'Search',p:'home',e:one('.searchbox'),h:'Type any word, or a question number like <b>F123</b>. Open one result, or press <b>Practise these</b> to solve them all as a set.'},
+ {t:'F, M, R, G, H',p:'home',e:one('.cdb'),h:'What the letter before each question number means, and which questions belong to older batches. In a question, press its number to see the same explanation.'},
  {t:'Mini OSCE papers',p:'home',e:()=>[box(has('Mini OSCE papers')).querySelector('h2'),$('#mini .tile')],h:'Past Mini OSCE questions arranged in stations. <b>Hayat recalls</b> are the ones this batch wrote after its exam. A set you started opens where you stopped.'},
  {t:'Final papers',p:'home',e:()=>[$('#final h2'),$('#final .tile')],h:'Papers of about 50 questions from all topics together. Good near the exam.'},
  {t:'PDF of any set',p:'home',e:()=>$('#final .tile [data-pdf]'),h:'Makes a file of the whole set to print or save: the question, an empty space, then the answer. When you have answered questions in a set, <b>Reset</b> appears here too, to solve it again from the start.'},
